@@ -1,0 +1,107 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "quickstart",
+ "CELL": "simplicity-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19520",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4Y7JD6eVbFH3FKG72eQSyRp2QMazesqhFTAmf6N6LZGK1CRiLULCb43uxAxgecgQfzY5uaCSMWySxyW9ri485Uv2jyyHfsEZ",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19504",
+ "steps": [
+  {
+   "step": "board",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "funding txid 24eb9870535484a5e7b132a7dd58390344ff898275dee622f4753015f360e2cf "
+  },
+  {
+   "step": "arkoor-send",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":50000,\"spendable_sat\":350000,\"to\":\"tark1pjztcuqpzqqpea5yq0u3439mz9rsllxm0g3sdq3970dmpsjq4g67pjceg6hm5883zqypnhvqk5satgdjv60sy9ljegfg70l8grhkz0p0zlls5att4ggwke6snmkrmh\"} "
+  },
+  {
+   "step": "bob-received-50000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "round-refresh",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "98b925d8d228bad507669e1f0ff4aebb4afdd2b7176aeb3383c57f685323a07a:0 -> b28ef5a287aca9640ca76693a53b74605ee7ea90259fb9e73c09609fe61a717d:0 50000 "
+  },
+  {
+   "step": "program-board",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "co-signed board, funding txid 0dcdaecd1f19f72474ac0878dfd466b715c408f2f0afa5db8f9389c0f1bcc427 "
+  },
+  {
+   "step": "program-coin-recoverable",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "sd carol recoverable "
+  },
+  {
+   "step": "program-send",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":30000,\"spendable_sat\":170000,\"to\":\"tark1pjztcuqpzqqpvjtdfk3t7afs4thtkeeq4evlf667rafk4tv7ncnguangrcq2ywdfzqyp3eddaw9drdppstssdqznssfud4me0xscfe4w38zhpfqufx25h3pcrveses\"} "
+  },
+  {
+   "step": "bob-has-80000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "80000 == 80000 "
+  },
+  {
+   "step": "program-refuses-below-floor",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/prepare: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"} "
+  },
+  {
+   "step": "carol-unchanged-after-refusal",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "170000 == 170000 "
+  }
+ ],
+ "facts": {
+  "board_txid": "24eb9870535484a5e7b132a7dd58390344ff898275dee622f4753015f360e2cf",
+  "refresh": "98b925d8d228bad507669e1f0ff4aebb4afdd2b7176aeb3383c57f685323a07a:0 -> b28ef5a287aca9640ca76693a53b74605ee7ea90259fb9e73c09609fe61a717d:0 50000",
+  "program": {
+   "cosigner": "http://127.0.0.1:19520",
+   "program_id": "908a56fa099eb42ddd48244a0522cd3919d6be10d87ffcf2389d85e3cc1c81de",
+   "root": "tpubD6NzVbkrYhZ4Y7JD6eVbFH3FKG72eQSyRp2QMazesqhFTAmf6N6LZGK1CRiLULCb43uxAxgecgQfzY5uaCSMWySxyW9ri485Uv2jyyHfsEZ",
+   "topology": "Single",
+   "wallet": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/run/runs/quickstart/simplicity-off-20261102-155932/wallets/carol"
+  }
+ },
+ "passed": 10,
+ "total": 10,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19504",
+  "bitcoind_rpc": "http://127.0.0.1:19500",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-02T15:59:18+0900"
+ },
+ "finished_at": "2026-11-02T15:59:54+0900"
+}

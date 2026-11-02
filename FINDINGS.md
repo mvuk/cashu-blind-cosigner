@@ -6,10 +6,22 @@ _2026-11-02. Read from fresh clones: `cashubtc/cdk` (main 8006cc30 and branch
 `shepherd-cosigner`, `shepherd-simplicityos`, `shepherd-demos` (2026-10-20 heads).
 It builds on `shepherd-demos/CASHU.md` (2026-10-19)._
 
-**Short answer:** partly, and not without new plumbing. One spend can carry the
-check today: the arkoor transfer that creates the Lightning HTLC, when the
-reserve coin sits under a **solo** program key (`S'`). The rest of the melt
-path, and binding issuance, need the changes listed at the end.
+**Short answer:** on Ark, yes, and it now runs (see `DEMOS.md`). On
+Lightning, not yet. Binding issuance needs CDK work.
+
+> **Correction (2026-11-02, after building).** This document first said joint
+> keys can't enforce melt-only, because the co-signer only sees the checkpoint
+> transaction. That holds for a plain joint key, but not for shepherd's
+> **RECUR binding**. There:
+> - the parties sign the *logical* payment;
+> - the program recomputes it and checks the signature on every checkpoint
+>   stage;
+> - the change goes to the next state's key, which the program derives itself.
+>
+> The `cashu-reserve` program uses this. Melt-only, caps, velocity and the
+> solvency floor all run on regtest through a real CDK mint, with no changes
+> to shepherd's co-signer or allocator. Sections 2, 3 and 5 below describe
+> the solo-key and Lightning paths, and still apply there.
 
 ## 1. The melt path, as the code runs it
 
@@ -92,7 +104,9 @@ a second arkoor spend signed by `htlc_key`.
   `K = K_fed + K_out` (wallet combine, keyset ID and DKG changes), or giving
   the outsider several share IDs.
 
-## 5. What C1 needs, in order
+## 5. What C1 over Lightning still needs, in order
+
+(For Ark melts, the RECUR binding already does it; see the correction at the top.)
 
 1. Keep reserve change solo (a `ChangePolicy` that keeps the program and mode),
    or give joint keys a logical view.

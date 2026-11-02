@@ -1,0 +1,218 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "cashu-reserve",
+ "CELL": "simplicity-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": "dealer",
+ "COSIGNER_URL": "http://127.0.0.1:19520",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4Y7JD6eVbFH3FKG72eQSyRp2QMazesqhFTAmf6N6LZGK1CRiLULCb43uxAxgecgQfzY5uaCSMWySxyW9ri485Uv2jyyHfsEZ",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19504",
+ "steps": [
+  {
+   "step": "r0-mint-quote-deposit-into-reserve",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1pjztcuqpzqqppw9gp6a3hxeajw53xh6x885ww7pwr74xltxmu602s7f7lvxacx4p52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338y6rqvp0wfjkxetfwejsakdfw7\",\"amount_sat\":1000000,\"key\":\"02171501d7637367b275226be8c73d1cef05c3f54df59b7cd3d50f27df61bb8354\",\"mode\":\"Joint\",\"program_id\":\"8ad4ca20da30a20968484776034aff1f0586b8ccb808c10939c85b29ae921952\",\"vtxo\":\"8ec0f4a5a206e29f34815133d262bcc61bb4565b4b0c1d4cc56b4ab2de11c13f:0\",\"vtxos\":[\"8ec0f4a5a206e29f34815133d262bcc61bb4565b4b0c1d4cc56b4ab2de11c13f:0\"]} "
+  },
+  {
+   "step": "r0-reserve-recoverable",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "sd rholder recoverable "
+  },
+  {
+   "step": "r1-drain-without-quote",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "r1-quote-for-D1-replayed-to-EVIL",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "r1-quote-for-100k-used-for-150k",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "r1-melt-150k-to-D1",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":150000,\"spendable_sat\":850000,\"to\":\"tark1pjztcuqpzqqphhxsu8jhg4wkp4g563shulflgl7pql0pk3wu89tzj8mpct8hnaupzqyp9qrq84qupetl85dsn5me9vwkjnr7m9pxu26aq70ysw9zm4qzjjyqh7y6r4\"} "
+  },
+  {
+   "step": "r1-D1-received-150k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "r1-reserve-850k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "850000 == 850000 "
+  },
+  {
+   "step": "r2-melt-200k-over-velocity",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "r2-melt-150k-after-window-rolled",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":150000,\"spendable_sat\":700000,\"to\":\"tark1pjztcuqpzqqplzgf4uxgy2hvda3smulygchlxpaq359rzw8uzzx8mnn7dsgwl2xpzqyp9l3nkjcdjgkvm5elxwwsuxxakvj0ysgmf3kngcqv68ku72xj4z5g6l4qkd\"} "
+  },
+  {
+   "step": "r2-reserve-700k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "700000 == 700000 "
+  },
+  {
+   "step": "r3-sweep-below-floor",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "r3-sweep-to-EVIL",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "r3-sweep-100k-above-floor",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":100000,\"spendable_sat\":600000,\"to\":\"tark1pjztcuqpzqqpj99j487ahntugy2u08cywws7v56kun5593dws3d99pxkn5pd57kfzqypn7n3cfg2rsz8a4ptm9mefr2q80p3tpd8ydcean2hyz526z804wrqv4r99w\"} "
+  },
+  {
+   "step": "r3-cold-vault-100k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "100000 == 100000 "
+  },
+  {
+   "step": "r3-reserve-600k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "600000 == 600000 "
+  },
+  {
+   "step": "r3-reserve-recoverable",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "sd rholder recoverable "
+  },
+  {
+   "step": "r4-reserve-exits-offline",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "co-signer and captaind stopped; {\"done\":true,\"progress\":[{\"progress\":{\"state\":\"claimed\",\"txid\":\"ab6e9671117bd21df5b259d2d3007f41d35da9b45ebbc453746d3bf90874077e\"},\"vtxo\":\"5aea42c4aea07925cc461710793e67bf884eae7914b2b7da041661616fad74ce:0\"}]} "
+  },
+  {
+   "step": "r4-claim-paid-l1",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "600000 >= 600000 "
+  }
+ ],
+ "facts": {
+  "recur_program": {
+   "cmr": "19d7b275d795d7a2211d1dd4660d3a4bde725cb07bfd97e99d6d8f456a6bdf2e",
+   "parameters_hex": "73686570686572642d64656d6f732f63617368752d726573657276652f7265637572",
+   "s": "021c533d62b2926849535768a84c065188360102e9c8cd45d742ab2e646dc135ee",
+   "admission_bound_milliweight": 2314625
+  },
+  "reserve_states": [
+   [
+    0,
+    1800000000,
+    1000000
+   ],
+   [
+    150000,
+    1800000000,
+    850000
+   ],
+   [
+    150000,
+    1800003700,
+    700000
+   ],
+   [
+    250000,
+    1800003700,
+    600000
+   ]
+  ],
+  "recur_evidence_log": [
+   "{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))\",\"local_cost\":2186000}",
+   "{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))\",\"local_cost\":2186000}",
+   "{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))\",\"local_cost\":2186000}",
+   "{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"accept\",\"local_cost\":2186000}",
+   "{\"path\":\"melt@s2.0\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage2\",\"vout\":0},\"local_verdict\":\"accept\",\"local_cost\":2081000}",
+   "{\"path\":\"melt@s2.1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage2\",\"vout\":1},\"local_verdict\":\"accept\",\"local_cost\":2093000}",
+   "{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))\",\"local_cost\":2186000}",
+   "{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"accept\",\"local_cost\":2186000}",
+   "{\"path\":\"melt@s2.0\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage2\",\"vout\":0},\"local_verdict\":\"accept\",\"local_cost\":2081000}",
+   "{\"path\":\"melt@s2.1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage2\",\"vout\":1},\"local_verdict\":\"accept\",\"local_cost\":2093000}",
+   "{\"path\":\"sweep@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))\",\"local_cost\":2315000}",
+   "{\"path\":\"sweep@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))\",\"local_cost\":2315000}",
+   "{\"path\":\"sweep@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"accept\",\"local_cost\":2315000}",
+   "{\"path\":\"sweep@s2.0\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage2\",\"vout\":0},\"local_verdict\":\"accept\",\"local_cost\":2210000}",
+   "{\"path\":\"sweep@s2.1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage2\",\"vout\":1},\"local_verdict\":\"accept\",\"local_cost\":2221000}"
+  ],
+  "recur_claim": {
+   "done": true,
+   "progress": [
+    {
+     "progress": {
+      "state": "claimed",
+      "txid": "ab6e9671117bd21df5b259d2d3007f41d35da9b45ebbc453746d3bf90874077e"
+     },
+     "vtxo": "5aea42c4aea07925cc461710793e67bf884eae7914b2b7da041661616fad74ce:0"
+    }
+   ]
+  }
+ },
+ "passed": 19,
+ "total": 19,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19504",
+  "bitcoind_rpc": "http://127.0.0.1:19500",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-02T16:00:55+0900"
+ },
+ "finished_at": "2026-11-02T16:00:55+0900"
+}

@@ -16,11 +16,18 @@ Russell O'Connor and Andrew Poelstra. Cashu is by Calle.
 |---|---|
 | [FINDINGS.md](FINDINGS.md) | what the code allows today, with file:line references, and what's missing |
 | [RESTRICTIONS.md](RESTRICTIONS.md) | every way to restrict the reserve, and which work today |
-| [DEMO-PLAN.md](DEMO-PLAN.md) | the simplest demo, milestone by milestone (M0 → M3) |
-| `flake.nix` | Nix dev shell with pinned sources |
+| [DEMOS.md](DEMOS.md) | the demos (M0 → M3), what each step shows, results, how to run |
+| `overlay/` | the `cashu-reserve` SimplicityOS program and its scenario, applied to a pinned shepherd checkout |
+| `processor/` | a CDK gRPC payment processor for the `arkoor` method whose wallet is the reserve |
+| `ark-cashu/` | a minimal CDK wallet that mints and melts over `arkoor` |
+| `scripts/` | setup, build, up, demo-all, down |
+| `receipts/` | JSON receipts of the passing runs |
+| `flake.nix` | Nix dev shell: Rust 1.90 + 1.98.1, bitcoind, postgres, grpc |
 
 ```sh
-nix develop      # toolchain + bitcoind, postgres, grpcurl; pinned sources in $SHEPHERD_SRC etc.
+nix develop
+scripts/setup.sh && scripts/build.sh && scripts/up.sh && scripts/demo-all.sh
 ```
 
-Status: research and plan. Nothing runs end to end yet; M0 is next.
+Status (2026-11-02): M0–M3 pass on regtest, on macOS, with one co-signer and
+with a 2-of-3 FROST panel. Ark only; Lightning melts are not built.

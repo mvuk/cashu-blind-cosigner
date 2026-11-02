@@ -1,0 +1,53 @@
+{
+  "format": "shepherd-demos/vectors/v1",
+  "recipe": "cashu-reserve",
+  "recipe_version": "0.1.0",
+  "fixtures": {
+    "key_derivation": "secret key = [byte; 32] (synthetic test keys only)",
+    "keys": {
+      "Q": "d1",
+      "Op": "d2",
+      "L": "d3",
+      "K": "c8",
+      "D1": "d5",
+      "D2": "d6",
+      "ColdVault": "d7",
+      "treasury": "d8",
+      "EVIL": "cf",
+      "SERVER": "43"
+    },
+    "params": {
+      "mint_id": "ca5aca5aca5aca5aca5aca5aca5aca5aca5aca5aca5aca5aca5aca5aca5aca5a",
+      "melt_cap": 200000,
+      "velocity_cap": 300000,
+      "window_len": 3600,
+      "liab_max_age": 600,
+      "clock_src": "attestor:K",
+      "spent_in_window": 0,
+      "window_start": 1800000000,
+      "exit_delta": 12,
+      "checkpoint_expiry": 700
+    },
+    "roles": {
+      "Q": "the mint's melt-quote key: signs each accepted melt quote over the exact logical payment",
+      "Op": "the mint operator: requests sweeps to the cold vault",
+      "L": "the liabilities attestor: signs the outstanding ecash total (issued minus redeemed)",
+      "K": "the clock attestor",
+      "D1, D2": "Ark addresses users melt to",
+      "ColdVault": "the mint's committed cold vault",
+      "EVIL": "anyone else"
+    },
+    "messages": {
+      "melt": "tagged_hash('CashuReserve/melt/v1', mint_id || outputs_hash(logical payment) || sha256(quote_id))",
+      "sweep": "tagged_hash('CashuReserve/sweep/v1', mint_id || outputs_hash(logical payment))",
+      "liabilities": "tagged_hash('CashuReserve/liabilities/v1', mint_id || u64le(liabilities) || u64le(t))",
+      "clock": "tagged_hash('SaplingClock/v1', u64le(t))"
+    },
+    "destinations": {
+      "ark:<P>": "bark PubkeyVtxoPolicy(user=P) under SERVER with exit_delta",
+      "self(s=<n>,w=<t>)": "the reserve program with melted_in_window=n, window_start=t",
+      "l1:treasury": "the reserve's pre-signed recovery destination"
+    }
+  },
+  "vectors": []
+}

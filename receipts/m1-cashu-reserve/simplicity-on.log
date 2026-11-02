@@ -1,0 +1,38 @@
+# shepherd-demos run: demo=cashu-reserve cell=simplicity-on (SimplicityOS 🌸 × FROST ❄️ on)
+# started 2026-11-02T16:15:50+09:00; co-signer http://127.0.0.1:19525 mode=frost-panel root=tpubD6NzVbkrYhZ4WsjxbbGVFfW3eadD9Ce5zadKZRTvQxJeFP3iLqXGWxfXaNUDmZWjQTvdc55wEi6QsCTmgPr6mooJe4ZFpqBjLK3bwtDojGM
+# stack: { "ark_url": "http://127.0.0.1:19504", "bitcoind_rpc": "http://127.0.0.1:19500", "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind", "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd", "up_at": "2026-11-02T16:15:48+0900"}
+# demos rev: 6fb6cd4
+[16:15:54 cashu-reserve simplicity-on] fact recur_program = {"cmr": "829de7faa9171c49bc74b992ba01f9a0d4849d7bc25d2f00a9fca37b391d5bab", "parameters_hex": "73686570686572642d64656d6
+[16:15:54 cashu-reserve simplicity-on] fact reserve_states = [[0, 1800000000, 1000000], [150000, 1800000000, 850000], [150000, 1800003700, 700000], [250000, 1800003700, 600000]]
+[16:16:07 cashu-reserve simplicity-on] STEP r0-mint-quote-deposit-into-reserve: expect accept, got accept -> PASS  ({"address":"tark1pjztcuqpzqqp2s39axmahwatd502a0ycde9mccqcvjqg9uvan04pk4z0ratcagv352dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338y6rqvp0wfjkxe)
+[16:16:07 cashu-reserve simplicity-on] STEP r0-reserve-recoverable: expect accept, got accept -> PASS  (sd rholder recoverable)
+[16:16:08 cashu-reserve simplicity-on] STEP r1-drain-without-quote: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: prog)
+[16:16:10 cashu-reserve simplicity-on] STEP r1-quote-for-D1-replayed-to-EVIL: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: prog)
+[16:16:11 cashu-reserve simplicity-on] STEP r1-quote-for-100k-used-for-150k: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: prog)
+[16:16:13 cashu-reserve simplicity-on] STEP r1-melt-150k-to-D1: expect accept, got accept -> PASS  ({"sent_sat":150000,"spendable_sat":850000,"to":"tark1pjztcuqpzqqpa2l3dewnfdsjyef4shlr4gyrj4tjdvcmkhya77wzgfyy36uhylxfzqypm2v84gtz53vp9x4x3whazyut8s4c2seenshlyth)
+[16:16:14 cashu-reserve simplicity-on] STEP r1-D1-received-150k: expect accept, got accept -> PASS  (150000 == 150000)
+[16:16:14 cashu-reserve simplicity-on] STEP r1-reserve-850k: expect accept, got accept -> PASS  (850000 == 850000)
+[16:16:15 cashu-reserve simplicity-on] STEP r2-melt-200k-over-velocity: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: prog)
+[16:16:18 cashu-reserve simplicity-on] STEP r2-melt-150k-after-window-rolled: expect accept, got accept -> PASS  ({"sent_sat":150000,"spendable_sat":700000,"to":"tark1pjztcuqpzqqprw54y0pz33vnt0gegpetvszwmgmsvxmhzvxaa2azl0vt0whnfk4pzqypmnhyx8lcttj48fzx6n93mc4ajmr4guqtt6qwucj)
+[16:16:18 cashu-reserve simplicity-on] STEP r2-reserve-700k: expect accept, got accept -> PASS  (700000 == 700000)
+[16:16:20 cashu-reserve simplicity-on] STEP r3-sweep-below-floor: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: prog)
+[16:16:21 cashu-reserve simplicity-on] STEP r3-sweep-to-EVIL: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: prog)
+[16:16:24 cashu-reserve simplicity-on] STEP r3-sweep-100k-above-floor: expect accept, got accept -> PASS  ({"sent_sat":100000,"spendable_sat":600000,"to":"tark1pjztcuqpzqqp7htrawytl3uvypqhua76fx4v3lm6lnta6g3z7asc3mfuvvwafu9pzqypeene7z9ctxlptv544guaqnp4dd82yhzwlklul7h)
+[16:16:24 cashu-reserve simplicity-on] STEP r3-cold-vault-100k: expect accept, got accept -> PASS  (100000 == 100000)
+[16:16:24 cashu-reserve simplicity-on] STEP r3-reserve-600k: expect accept, got accept -> PASS  (600000 == 600000)
+[16:16:25 cashu-reserve simplicity-on] STEP r3-reserve-recoverable: expect accept, got accept -> PASS  (sd rholder recoverable)
+[16:16:25 cashu-reserve simplicity-on] fact recur_evidence_log = ["{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program
+[cell simplicity-on] stopped cosigner-simplicity-on (98981)
+[cell simplicity-on] stopped cosigner-simplicity-on-m1 (98947)
+[cell simplicity-on] stopped cosigner-simplicity-on-m2 (98960)
+[cell simplicity-on] stopped cosigner-simplicity-on-m3 (98971)
+[16:16:28 cashu-reserve simplicity-on] captaind stopped
+[16:16:42 cashu-reserve simplicity-on] STEP r4-reserve-exits-offline: expect accept, got accept -> PASS  (co-signer and captaind stopped; {"done":true,"progress":[{"progress":{"state":"claimed","txid":"c6a507d39b1dbf2897109f103f96b0baeb6ef359c62deae3c6d2ca71b0df5948)
+[16:16:42 cashu-reserve simplicity-on] fact recur_claim = {"done":true,"progress":[{"progress":{"state":"claimed","txid":"c6a507d39b1dbf2897109f103f96b0baeb6ef359c62deae3c6d2ca71
+[cell simplicity-on] up: frost-panel 2-of-3 tpubD6NzVbkrYhZ4WsjxbbGV... engines=simplicityos
+[16:16:44 cashu-reserve simplicity-on] STEP r4-claim-paid-l1: expect accept, got accept -> PASS  (600000 >= 600000)
+[16:16:44 cashu-reserve simplicity-on] fact member_decisions = {"member-1": {"commits_approved": 23, "commits_refused": 6}, "member-2": {"commits_approved": 23, "commits_refused": 6},
+[16:16:44 cashu-reserve simplicity-on] STEP two-members-refused-every-program-refusal: expect accept, got accept -> PASS  (2 >= 2)
+RESULT PASS: 20/20 steps
+# exit 0 after 55s
+# panel member decisions this run: {"member-1": {"commits_approved": 23, "commits_refused": 6}, "member-2": {"commits_approved": 23, "commits_refused": 6}, "member-3": {"commits_approved": 0, "commits_refused": 0}}

@@ -1,0 +1,14 @@
+id = "cashu-reserve"
+recipe = "cashu-simplicityos cashu-reserve"
+source = "https://gitlab.com/matthewvuk/cashu-simplicityos (overlay/shepherd-demos/demos/cashu-reserve)"
+vectors = "vectors.json"
+
+[cells.simplicity-off]
+level = "REGTEST"
+env = "btc-env"
+topology = "one co-signer (local-dev key)"
+
+[cells.simplicity-on]
+level = "REGTEST"
+env = "btc-env"
+topology = "2-of-3 FROST panel"

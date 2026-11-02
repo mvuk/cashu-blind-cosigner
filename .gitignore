@@ -2,3 +2,5 @@
 result*
 target/
 .demo/
+ark-cashu/target/
+__pycache__/

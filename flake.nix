@@ -24,6 +24,12 @@
 					name = "1.90.0";
 					sha256 = "sha256-SJwZ8g0zF2WrKDVmHrVG3pD2RGoQeo24MEXnNx5FyuI=";
 				};
+				# The co-signer and plugins pin 1.98.1 (their rust-toolchain.toml).
+				rust198 = fenix.packages.${system}.fromToolchainName {
+					name = "1.98.1";
+					sha256 = "sha256-p8h3Sl/YRByZfZTAKXdsvF6xEenXKrXSVvpphmZENH4=";
+				};
+				rust198Env = pkgs.symlinkJoin { name = "rust-1.98.1"; paths = [ rust198.rustc rust198.cargo rust198.rust-src rust198.rust-std ]; };
 			in {
 				devShells.default = pkgs.mkShell {
 					packages = [
@@ -31,7 +37,10 @@
 						pkgs.stdenv.cc pkgs.llvmPackages.clang pkgs.pkg-config
 						pkgs.openssl pkgs.protobuf pkgs.sqlite
 						pkgs.bitcoind pkgs.postgresql_17 pkgs.grpcurl
-						pkgs.git pkgs.just pkgs.jq pkgs.python3 pkgs.xxd
+						pkgs.git pkgs.just pkgs.jq pkgs.xxd pkgs.sqlite-interactive
+						(pkgs.python3.withPackages (ps: [ ps.grpcio ps.grpcio-tools ps.protobuf ]))
+						# GNU tools the shepherd harness expects (macOS ships BSD ones)
+						pkgs.gnused pkgs.flock pkgs.coreutils pkgs.bashInteractive
 					];
 					LIBCLANG_PATH = "${pkgs.llvmPackages.clang-unwrapped.lib}/lib/";
 					LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.gcc.cc.lib pkgs.openssl.out pkgs.sqlite ];
@@ -39,8 +48,11 @@
 					SHEPHERD_SRC = "${shepherd}";
 					SHEPHERD_BARK_SRC = "${shepherd-bark}";
 					CDK_PP_SRC = "${cdk-payment-processors}";
+					# Prepend to PATH to build the 1.98.1-pinned crates.
+					RUST_1_98_BIN = "${rust198Env}/bin";
 					shellHook = ''
-						echo "cashu-simplicityos dev shell: see DEMO-PLAN.md"
+						export PATH="$PWD/bin:$PATH"   # bin/ss: a macOS stand-in for iproute2's ss
+						echo "cashu-simplicityos dev shell: see DEMOS.md"
 					'';
 				};
 			});
