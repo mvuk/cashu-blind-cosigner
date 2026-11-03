@@ -42,6 +42,47 @@ grace = "\t\t\t\tif !coins.is_empty() {\n"
 if "cashu-simplicityos: grace" not in s:
     assert grace in s, "receive loop moved"
     s = s.replace(grace, grace + "\t\t\t\t\t// cashu-simplicityos: grace for the payer's commit (an ack that can race this exit)\n\t\t\t\t\ttokio::time::sleep(Duration::from_secs(10)).await;\n", 1)
+# signet: SDEMO_NETWORK picks the network; ESPLORA_URL replaces bitcoind RPC (a public Ark server, no local node)
+net_old = "fn network() -> bitcoin::Network {\n\tBarkNetwork::Regtest.as_bitcoin()\n}"
+if "SDEMO_NETWORK" not in s:
+    assert net_old in s, "network() moved"
+    s = s.replace(net_old, '''fn network() -> bitcoin::Network {
+	// cashu-simplicityos: SDEMO_NETWORK=signet for a public signet Ark server
+	match std::env::var("SDEMO_NETWORK").as_deref() {
+		Ok("signet") => BarkNetwork::Signet.as_bitcoin(),
+		_ => BarkNetwork::Regtest.as_bitcoin(),
+	}
+}''', 1)
+    cfg_old = '''	cfg.bitcoind_address = Some(env("BTC_RPC_URL")?);
+	cfg.bitcoind_user = Some(env("BTC_RPC_USER")?);
+	cfg.bitcoind_pass = Some(env("BTC_RPC_PASS")?.into());
+	cfg.bitcoind_cookiefile = None;
+	cfg.esplora_address = None;'''
+    assert cfg_old in s, "config() moved"
+    s = s.replace(cfg_old, '''	if let Ok(e) = std::env::var("ESPLORA_URL") {
+		// cashu-simplicityos: chain data from esplora, no bitcoind
+		cfg.bitcoind_address = None;
+		cfg.bitcoind_user = None;
+		cfg.bitcoind_pass = None;
+		cfg.bitcoind_cookiefile = None;
+		cfg.esplora_address = Some(e);
+	} else {
+		cfg.bitcoind_address = Some(env("BTC_RPC_URL")?);
+		cfg.bitcoind_user = Some(env("BTC_RPC_USER")?);
+		cfg.bitcoind_pass = Some(env("BTC_RPC_PASS")?.into());
+		cfg.bitcoind_cookiefile = None;
+		cfg.esplora_address = None;
+	}''', 1)
+# signet over HTTPS: rustls needs a process-wide crypto provider installed
+main_old = "#[tokio::main]\nasync fn main() {\n"
+if "install_default" not in s:
+    assert main_old in s, "main() moved"
+    s = s.replace(main_old, main_old + "\tlet _ = rustls::crypto::ring::default_provider().install_default(); // cashu-simplicityos: HTTPS (signet)\n", 1)
 d.write_text(s)
+c = demos / "harness/driver/Cargo.toml"
+t = c.read_text()
+if "\nrustls =" not in t:
+    t = t.replace("[dependencies]\n", '[dependencies]\nrustls = { version = "0.23", default-features = false, features = ["ring", "std"] }\n', 1)
+    c.write_text(t)
 PY
 echo "overlay applied to $SHEP"

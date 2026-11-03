@@ -4,3 +4,4 @@ target/
 .demo/
 ark-cashu/target/
 __pycache__/
+.signet/
