@@ -1,0 +1,18 @@
+pragma bithoven version 0.0.1;
+pragma bithoven target bip448;
+
+// cashu-reserve, Bithoven binding. Every spend is two rebindable signatures
+// over the exact logical payment (OP_TEMPLATEHASH): the mint's quote key (melt)
+// or the operator (sweep), and the policy signer that enforces caps, the
+// velocity window, the floor and the successor state.
+(is_melt: bool, sig_quote: signature, sig_policy: signature)
+(is_melt: bool, sig_operator: signature, sig_policy: signature)
+{
+    if is_melt {
+        verify checksigfromstack(sig_quote, templatehash, "0612c5e8c98a9677a2ddd13770e26f5f1e771a088c88ce519a1e1b65872423f9");
+        return checksigfromstack(sig_policy, templatehash, "bfbf53e90a04d0d743fb213adaa57b92ec74d9ca1b3068f5f18733e35eec81a2");
+    } else {
+        verify checksigfromstack(sig_operator, templatehash, "5d1f8700144cd0a31d30a474a10931182fa5017dece7db9c7b78f30ccbadbe60");
+        return checksigfromstack(sig_policy, templatehash, "bfbf53e90a04d0d743fb213adaa57b92ec74d9ca1b3068f5f18733e35eec81a2");
+    }
+}

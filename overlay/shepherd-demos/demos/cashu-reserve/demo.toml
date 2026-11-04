@@ -12,3 +12,17 @@ topology = "one co-signer (local-dev key)"
 level = "REGTEST"
 env = "btc-env"
 topology = "2-of-3 FROST panel"
+
+# BithovenOS 🎼 (shepherd-bithovenos, BIP448 emulated by the co-signer).
+# bithoven/cashu_reserve.bithoven; the 15 vectors as engine-api/1 requests in
+# bithoven/requests.json (harness/oracle.sh). See bithoven/README.md for which
+# rule the script enforces and which the policy signer P does.
+[cells.bithoven-off]
+level = "ORACLE"
+env = "tapscript + BIP448 (emulated)"
+topology = "one co-signer (local-dev key)"
+
+[cells.bithoven-on]
+level = "ORACLE"
+env = "tapscript + BIP448 (emulated)"
+topology = "2-of-3 FROST panel"

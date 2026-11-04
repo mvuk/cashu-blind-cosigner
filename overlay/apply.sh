@@ -6,6 +6,8 @@
 #   - registers the demo in simplicity-runner/src/demos/mod.rs
 #   - adds `sdemo <wallet> address-script ADDR` to the wallet driver
 #   - keeps `sdemo receive` serving 10 s after the coin lands (the payer's commit can race its exit)
+#   - Bithoven 🎼: the bithoven engine in the demo co-signer, bithoven-off/on cells,
+#     oracle.py + run.sh + demo dispatch (same edits as shepherd-demos branch `bithoven`)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHEP="${SHEPHERD_DIR:-$HERE/../.demo/shepherd}"
@@ -86,3 +88,53 @@ if "\nrustls =" not in t:
     c.write_text(t)
 PY
 echo "overlay applied to $SHEP"
+
+# --- Bithoven 🎼 (shepherd-bithovenos) -----------------------------------------
+# The engine is not on gitlab yet: the co-signer build maps its URL to a local
+# clone (BITHOVEN_DIR, default ~/asia-talks/repos/shepherd-bithovenos) with
+# GIT_CONFIG url.insteadOf, see scripts/build.sh.
+BITHOVEN_REV="${BITHOVEN_REV:-$(git -C "${BITHOVEN_DIR:-$HOME/asia-talks/repos/shepherd-bithovenos}" rev-parse HEAD 2>/dev/null || echo "")}"
+python3 - "$DEMOS" "$BITHOVEN_REV" <<'PY'
+import sys, json, glob, pathlib
+demos, rev = pathlib.Path(sys.argv[1]), sys.argv[2]
+def once(path, marker, old, new):
+    s = path.read_text()
+    if marker in s:
+        return
+    assert old in s, f"{path}: anchor moved"
+    path.write_text(s.replace(old, new, 1))
+# co-signer: dependency + registry
+if rev:
+    once(demos / "harness/cosigner/Cargo.toml", "shepherd-bithovenos", "shepherd-simplicityos = { git",
+         f'shepherd-bithovenos = {{ git = "https://gitlab.com/matthewvuk/shepherd-bithovenos.git", rev = "{rev}" }}\nshepherd-simplicityos = {{ git')
+m = demos / "harness/cosigner/src/main.rs"
+once(m, "shepherd_bithovenos::engines()", "shepherd_saplingos::engines().into_iter().chain(shepherd_simplicityos::engines()).collect()",
+     "shepherd_saplingos::engines().into_iter().chain(shepherd_simplicityos::engines()).chain(shepherd_bithovenos::engines()).collect()")
+once(m, '"bithoven" =>', '\t\t"simplicityos" => shepherd_simplicityos::engines(),\n',
+     '\t\t"simplicityos" => shepherd_simplicityos::engines(),\n\t\t"bithovenos" => shepherd_bithovenos::engines(),\n')
+# cells
+c = demos / "harness/cells.json"
+cells = json.loads(c.read_text())
+if "bithoven-off" not in cells["cells"]:
+    cells["cells"]["bithoven-off"] = {"engine": "bithovenos", "frost": "off", "label": "BithovenOS 🎼 × FROST ❄️ off", "engines": "bithovenos", "topology": "single", "port": 19240}
+    cells["cells"]["bithoven-on"] = {"engine": "bithovenos", "frost": "on", "label": "BithovenOS 🎼 × FROST ❄️ on", "engines": "bithovenos", "topology": "panel", "port": 19245, "members": [19246, 19247, 19248], "dkg_members": [19460, 19461, 19462], "t": 2, "n": 3}
+    cells["grid"] += ["bithoven-off", "bithoven-on"]
+    c.write_text(json.dumps(cells, indent=1, ensure_ascii=False) + "\n")
+# oracle.py, run.sh
+o = demos / "harness/lib/oracle.py"
+once(o, '"bithovenos": (', '    "simplicityos": (os.path.join(H, "bin/simplicityos-conformance"), "simplicityos-engine"),\n}',
+     '    "simplicityos": (os.path.join(H, "bin/simplicityos-conformance"), "simplicityos-engine"),\n    "bithovenos": (os.path.join(H, "bin/bithovenos-conformance"), "bithovenos-engine"),\n}')
+once(o, '"bithovenos": "bithoven"', 'SUB = {"saplingos": "sapling", "simplicityos": "simplicity"}',
+     'SUB = {"saplingos": "sapling", "simplicityos": "simplicity", "bithovenos": "bithoven"}\nADAPTER_REV["bithovenos"] = "shepherd-bithovenos"')
+once(o, '"simplicityos", "bithovenos"]', 'engines = ["saplingos", "simplicityos"] if', 'engines = ["saplingos", "simplicityos", "bithovenos"] if')
+# demo dispatch: a bithoven arm in the standard dispatcher, a guard in the bespoke ones
+guard = '# BithovenOS 🎼 (shepherd-bithovenos): its own script when the demo has one.\nif [[ "$ENGINE" == bithovenos ]]; then\n\t[[ -f "$DEMO_DIR/bithoven/e2e.sh" ]] \u0026\u0026 exec bash "$DEMO_DIR/bithoven/e2e.sh"\n\tskip "no BithovenOS e2e for this demo"\nfi\n'
+import re
+for f in demos.glob("demos/*/e2e.sh"):
+    s = f.read_text()
+    m = re.search(r'^\. "\$HARNESS/lib\.sh"[^\n]*\n', s, re.M)
+    if "bithovenos" in s or not m:
+        continue  # txid-change-hazard-d60 delegates to the guarded txid-change-hazard
+    f.write_text(s[:m.end()] + guard + s[m.end():])
+PY
+

@@ -92,6 +92,42 @@ The same run, continued:
 **PASS 25/25** with one co-signer, **26/26** with the FROST panel
 (`receipts/cashu-mint/`).
 
+## M1 on BithovenOS 🎼 (ORACLE)
+
+The same reserve and the same 15 vectors, with the rules written in
+[Bithoven](https://github.com/ChrisCho-H/bithoven) using its BIP448 extension
+pack. The shepherd co-signer runs them through the BithovenOS engine
+([shepherd-bithovenos](https://gitlab.com/matthewvuk/shepherd-bithovenos), not
+published yet), which emulates `OP_TEMPLATEHASH`, `OP_CHECKSIGFROMSTACK` and
+`OP_INTERNALKEY`. Program and notes:
+`overlay/shepherd-demos/demos/cashu-reserve/bithoven/`.
+
+Every spend needs two rebindable signatures over the exact logical payment:
+- **Q or Op**, checked by the script. This stops drains, replays to another
+  payee or amount, and spends by the wrong key.
+- **The policy signer P.** It runs the cap, velocity window, successor-state,
+  cold-vault, freshness and floor checks that the SimplicityOS program does
+  in-script and Script can't, because Script has no amount introspection even
+  with BIP448.
+
+| Cell | Result |
+|---|---|
+| `bithoven-off` (one co-signer) | **PASS 15/15** (3 accept, 12 refuse), 0 disagree |
+| `bithoven-on` (2-of-3 FROST panel, all three members asked) | **PASS 15/15**, 0 disagree |
+
+Receipts: `receipts/m1-cashu-reserve-bithovenos/`. REGTEST (M1 end to end,
+M2/M3 with the mint) isn't built for BithovenOS: the wallet driver doesn't
+yet assemble Bithoven witnesses.
+
+```sh
+overlay/apply.sh   # also wires BithovenOS into .demo (co-signer, cells, oracle)
+# build the co-signer with the local engine until it is published:
+#   GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.$HOME/asia-talks/repos/shepherd-bithovenos.insteadOf \
+#   GIT_CONFIG_VALUE_0=https://gitlab.com/matthewvuk/shepherd-bithovenos.git CARGO_NET_GIT_FETCH_WITH_CLI=true ...
+.demo/shepherd/plugins/shepherd-demos/harness/oracle.sh cashu-reserve bithoven-off
+.demo/shepherd/plugins/shepherd-demos/harness/oracle.sh cashu-reserve bithoven-on
+```
+
 ## Run it
 
 ```sh
