@@ -1,0 +1,343 @@
+{
+  "cell": "sapling-off",
+  "demo": "cashu-reserve",
+  "engine": "shepherd-saplingos saplingos/wasm-v2 via shepherd-cosigner (ark-cosign/1 v1)",
+  "format": "shepherd-demos/sapling-oracle/v1",
+  "rows": [
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 46435880,
+          "member": 0,
+          "verdict": "accept"
+        },
+        {
+          "cost": 46435880,
+          "member": 0,
+          "verdict": "accept"
+        },
+        {
+          "cost": 46435880,
+          "member": 0,
+          "verdict": "accept"
+        }
+      ],
+      "expected": "accept",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-01",
+      "level": "normative",
+      "path": "melt",
+      "reason": "",
+      "shape": "arkoor_direct",
+      "verdict": "accept"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 104452,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-02",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 104452,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-03",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 104452,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-04",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 104464,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-05",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=200000,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 104505,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-06",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=200000,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 46284720,
+          "member": 0,
+          "verdict": "accept"
+        },
+        {
+          "cost": 46284720,
+          "member": 0,
+          "verdict": "accept"
+        },
+        {
+          "cost": 46284720,
+          "member": 0,
+          "verdict": "accept"
+        }
+      ],
+      "expected": "accept",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-07",
+      "level": "normative",
+      "path": "melt",
+      "reason": "",
+      "shape": "arkoor_direct",
+      "verdict": "accept"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 46435880,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-08",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 46435880,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-09",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 104452,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-10",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 46539454,
+          "member": 0,
+          "verdict": "accept"
+        },
+        {
+          "cost": 46539454,
+          "member": 0,
+          "verdict": "accept"
+        },
+        {
+          "cost": 46539454,
+          "member": 0,
+          "verdict": "accept"
+        }
+      ],
+      "expected": "accept",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-11",
+      "level": "normative",
+      "path": "sweep",
+      "reason": "",
+      "shape": "arkoor_direct",
+      "verdict": "accept"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 156139,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-12",
+      "level": "normative",
+      "path": "sweep",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 155397,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-13",
+      "level": "normative",
+      "path": "sweep",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=0,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 156117,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-14",
+      "level": "normative",
+      "path": "sweep",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    },
+    {
+      "binding": "state(s=150000,w=1800000000)",
+      "class": "engine",
+      "evaluations": [
+        {
+          "cost": 46487779,
+          "member": 0,
+          "verdict": "refuse"
+        }
+      ],
+      "expected": "refuse",
+      "expected_reason": "",
+      "grade": "PASS",
+      "id": "CR-15",
+      "level": "normative",
+      "path": "melt",
+      "reason": "program refused: program predicate rejected the transaction",
+      "shape": "arkoor_direct",
+      "verdict": "refuse"
+    }
+  ],
+  "tally": {
+    "PASS": 15
+  },
+  "topology": "single key (Cosigner::single)",
+  "vectors_sha256": "6cac2a604d5ca1576c73f740b08f8aa9c0abf03844787c3d2a3529b5ae5111df"
+}

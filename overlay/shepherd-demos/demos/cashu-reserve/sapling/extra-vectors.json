@@ -1,0 +1,954 @@
+{
+ "note": "the 15 vectors of the SimplicityOS program (simplicity-runner/src/demos/cashu_reserve.rs extra_vectors), unchanged; sapling-runner appends them to vectors.json at run time",
+ "vectors": [
+  {
+   "id": "CR-01",
+   "title": "melt 150k to D1 under a signed quote",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D1"
+     },
+     {
+      "value": 850000,
+      "to": "self(s=150000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "accept"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-02",
+   "title": "drain: pay EVIL with no quote signature",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:EVIL"
+     },
+     {
+      "value": 850000,
+      "to": "self(s=150000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-03",
+   "title": "a quote signed for D1 replayed to pay EVIL",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:EVIL"
+     },
+     {
+      "value": 850000,
+      "to": "self(s=150000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1",
+      "signed_to": "ark:D1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-04",
+   "title": "a quote for 100k used to pay 150k",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D1"
+     },
+     {
+      "value": 850000,
+      "to": "self(s=150000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1",
+      "signed_value": 100000
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-05",
+   "title": "melt 250k: above the 200k per-melt cap, even with a quote",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 250000,
+      "to": "ark:D1"
+     },
+     {
+      "value": 750000,
+      "to": "self(s=250000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-06",
+   "title": "velocity: 200k already melted this window, 150k more exceeds 300k",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 850000,
+    "params": {
+     "spent_in_window": 200000,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D2"
+     },
+     {
+      "value": 700000,
+      "to": "self(s=350000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-07",
+   "title": "the window rolled: the same 150k is allowed",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 850000,
+    "params": {
+     "spent_in_window": 200000,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D2"
+     },
+     {
+      "value": 700000,
+      "to": "self(s=150000,w=1800003700)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800003700
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800003700,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "accept"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-08",
+   "title": "change claims the counter was not advanced",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D1"
+     },
+     {
+      "value": 850000,
+      "to": "self(s=0,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-09",
+   "title": "change to EVIL instead of the reserve",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D1"
+     },
+     {
+      "value": 850000,
+      "to": "ark:EVIL"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-10",
+   "title": "a melt signed by the operator, not the quote key",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D1"
+     },
+     {
+      "value": 850000,
+      "to": "self(s=150000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Op",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-11",
+   "title": "sweep 300k to the cold vault, 600k liabilities, 700k left",
+   "state": "ACTIVE",
+   "path": "sweep",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 300000,
+      "to": "ark:ColdVault"
+     },
+     {
+      "value": 700000,
+      "to": "self(s=300000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Op",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "liabilities",
+     "signer": "L",
+     "message": "liabilities",
+     "fields": {
+      "liab": 600000,
+      "t": 1800000540
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "accept"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-12",
+   "title": "sweep below the floor: 800k liabilities, 700k left",
+   "state": "ACTIVE",
+   "path": "sweep",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 300000,
+      "to": "ark:ColdVault"
+     },
+     {
+      "value": 700000,
+      "to": "self(s=300000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Op",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "liabilities",
+     "signer": "L",
+     "message": "liabilities",
+     "fields": {
+      "liab": 800000,
+      "t": 1800000540
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-13",
+   "title": "sweep to EVIL",
+   "state": "ACTIVE",
+   "path": "sweep",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 300000,
+      "to": "ark:EVIL"
+     },
+     {
+      "value": 700000,
+      "to": "self(s=300000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Op",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "liabilities",
+     "signer": "L",
+     "message": "liabilities",
+     "fields": {
+      "liab": 600000,
+      "t": 1800000540
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-14",
+   "title": "sweep on a stale liabilities record (700 s old, max 600)",
+   "state": "ACTIVE",
+   "path": "sweep",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 1000000,
+    "params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 300000,
+      "to": "ark:ColdVault"
+     },
+     {
+      "value": 700000,
+      "to": "self(s=300000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Op",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "liabilities",
+     "signer": "L",
+     "message": "liabilities",
+     "fields": {
+      "liab": 600000,
+      "t": 1799999900
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  },
+  {
+   "id": "CR-15",
+   "title": "replay: spend the melted=150k coin claiming its old state melted=0",
+   "state": "ACTIVE",
+   "path": "melt",
+   "level": "normative",
+   "shape": {
+    "kind": "arkoor_direct"
+   },
+   "funding": {
+    "value": 850000,
+    "params": {
+     "spent_in_window": 150000,
+     "window_start": 1800000000
+    },
+    "witness_params": {
+     "spent_in_window": 0,
+     "window_start": 1800000000
+    }
+   },
+   "tx": {
+    "outputs": [
+     {
+      "value": 150000,
+      "to": "ark:D2"
+     },
+     {
+      "value": 700000,
+      "to": "self(s=150000,w=1800000000)"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "party_sig",
+     "signer": "Q",
+     "message": "melt",
+     "fields": {
+      "quote_id": "melt-quote-1"
+     }
+    },
+    {
+     "kind": "clock_attestation",
+     "signer": "K",
+     "message": "clock",
+     "fields": {
+      "t": 1800000600
+     }
+    }
+   ],
+   "context": {
+    "clock": {
+     "now": 1800000600,
+     "source": "attestor:K"
+    }
+   },
+   "expect": {
+    "verdict": "refuse"
+   },
+   "tags": [
+    "recur",
+    "cashu"
+   ],
+   "provenance": "cashu-simplicityos"
+  }
+ ]
+}

@@ -5,3 +5,4 @@ target/
 ark-cashu/target/
 __pycache__/
 .signet/
+.sapling/

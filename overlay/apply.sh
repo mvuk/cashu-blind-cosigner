@@ -6,6 +6,8 @@
 #   - registers the demo in simplicity-runner/src/demos/mod.rs
 #   - adds `sdemo <wallet> address-script ADDR` to the wallet driver
 #   - keeps `sdemo receive` serving 10 s after the coin lands (the payer's commit can race its exit)
+#   - SaplingOS 🌱: cashu-reserve/sapling/ (program, binding, vectors), registered in
+#     sapling-runner; sapling-runner appends demos/<id>/sapling/extra-vectors.json
 #   - Bithoven 🎼: the bithoven engine in the demo co-signer, bithoven-off/on cells,
 #     oracle.py + run.sh + demo dispatch (same edits as shepherd-demos branch `bithoven`)
 set -euo pipefail
@@ -138,3 +140,28 @@ for f in demos.glob("demos/*/e2e.sh"):
     f.write_text(s[:m.end()] + guard + s[m.end():])
 PY
 
+
+# --- SaplingOS 🌱 (shepherd-saplingos, sapling-runner) ------------------------
+# cashu-reserve/sapling/ is copied with the demo dir above. Register its binding
+# and the oracle test, and let the runner append sapling/extra-vectors.json (the
+# SimplicityOS program's 15 vectors) the way simplicity-runner appends its own.
+python3 - "$DEMOS" <<'PY'
+import sys, pathlib, subprocess
+demos = pathlib.Path(sys.argv[1])
+r = demos / "sapling-runner"
+subprocess.run([sys.executable, "add_demo.py", "cashu_reserve", "cashu-reserve", "CashuReserve"], cwd=r, check=True)
+lib = r / "src/lib.rs"
+s = lib.read_text()
+old = """	let (doc, sha) = load_vectors(demo.id())?;\n\tlet mut fx = Fixtures::load(&doc)?;"""
+new = """	let (mut doc, sha) = load_vectors(demo.id())?;
+	// cashu-simplicityos: vectors kept beside the program (sapling/extra-vectors.json) are appended.
+	let extra = demos_root().join("demos").join(demo.id()).join("sapling/extra-vectors.json");
+	if extra.exists() {
+		let x: Value = serde_json::from_slice(&std::fs::read(&extra)?)?;
+		doc["vectors"].as_array_mut().context("vectors")?.extend(x["vectors"].as_array().cloned().unwrap_or_default());
+	}
+	let mut fx = Fixtures::load(&doc)?;"""
+if "sapling/extra-vectors.json" not in s:
+    assert old in s, "run_demo moved"
+    lib.write_text(s.replace(old, new, 1))
+PY

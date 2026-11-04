@@ -19,6 +19,7 @@ Russell O'Connor and Andrew Poelstra. Cashu is by Calle.
 | [DEMOS.md](DEMOS.md) | the demos (M0 → M3), what each step shows, results, how to run |
 | `overlay/` | the `cashu-reserve` SimplicityOS program and its scenario, applied to a pinned shepherd checkout |
 | `overlay/.../cashu-reserve/bithoven/` | the same reserve on **BithovenOS 🎼** (Bithoven + BIP448, emulated by the co-signer): ORACLE 15/15 in both cells |
+| `overlay/.../cashu-reserve/sapling/` | the same reserve on **SaplingOS 🌱** (a WASM program, every rule in it): ORACLE 15/15 in both cells |
 | `processor/` | a CDK gRPC payment processor for the `arkoor` method whose wallet is the reserve |
 | `ark-cashu/` | a minimal CDK wallet that mints and melts over `arkoor` |
 | `scripts/` | setup, build, up, demo-all, down |

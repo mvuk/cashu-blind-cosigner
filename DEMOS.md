@@ -128,6 +128,33 @@ overlay/apply.sh   # also wires BithovenOS into .demo (co-signer, cells, oracle)
 .demo/shepherd/plugins/shepherd-demos/harness/oracle.sh cashu-reserve bithoven-on
 ```
 
+## M1 on SaplingOS 🌱 (ORACLE)
+
+The same reserve and the same 15 vectors, with the rules written as a Rust
+program compiled to inline WASM. The shepherd co-signer runs it through the
+SaplingOS engine
+([shepherd-saplingos](https://gitlab.com/matthewvuk/shepherd-saplingos)).
+Program and notes: `overlay/shepherd-demos/demos/cashu-reserve/sapling/`.
+
+Every rule is in the program, as on SimplicityOS: the quote key, the 200k
+per-melt cap, the 300k velocity window, the cold vault, the liabilities floor
+and freshness, and the successor state. The program derives the next state's
+key itself and checks that the change pays it.
+
+| Cell | Offline (sapling-runner) | Live (harness/oracle.sh) |
+|---|---|---|
+| `sapling-off` (one co-signer) | **PASS 15/15** (3 accept, 12 refuse) | **PASS 15/15**, 0 disagree |
+| `sapling-on` (2-of-3 FROST panel) | **PASS 15/15** | **PASS 15/15**, all three members asked, 0 disagree |
+
+Receipts: `receipts/m1-cashu-reserve-saplingos/`. REGTEST (M1 end to end,
+M2/M3 with the mint) isn't built for SaplingOS yet: there's no
+`sapling/e2e.sh` for this demo.
+
+```sh
+overlay/apply.sh          # also registers the demo in sapling-runner
+scripts/sapling-oracle.sh # toolchain, wasm byte check, offline oracle, live cells
+```
+
 ## Run it
 
 ```sh

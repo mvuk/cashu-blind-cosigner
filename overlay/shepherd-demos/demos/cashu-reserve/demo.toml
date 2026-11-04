@@ -26,3 +26,23 @@ topology = "one co-signer (local-dev key)"
 level = "ORACLE"
 env = "tapscript + BIP448 (emulated)"
 topology = "2-of-3 FROST panel"
+
+# SaplingOS 🌱 (shepherd-saplingos, inline WASM v2). sapling/predicate.rs ->
+# sapling/cashu-reserve.wasm (sapling-runner/guest/build.sh); the 15 vectors in
+# sapling/extra-vectors.json; sapling/binding.rs maps them to parameters and
+# witnesses. Every rule is in the program, as on SimplicityOS.
+[cells.sapling-off]
+level = "ORACLE"
+env = "saplingos/wasm-v2 via shepherd-cosigner (ark-cosign/1)"
+test = "sapling-runner/tests/oracle.rs::cashu_reserve; harness/oracle.sh cashu-reserve sapling-off"
+receipt = "receipts/m1-cashu-reserve-saplingos/sapling-off.oracle.json"
+tally = "PASS 15"
+topology = "one co-signer (Cosigner::single)"
+
+[cells.sapling-on]
+level = "ORACLE"
+env = "saplingos/wasm-v2 via shepherd-cosigner (ark-cosign/1)"
+test = "sapling-runner/tests/oracle.rs::cashu_reserve; harness/oracle.sh cashu-reserve sapling-on"
+receipt = "receipts/m1-cashu-reserve-saplingos/sapling-on.oracle.json"
+tally = "PASS 15"
+topology = "2-of-3 FROST panel (all three members asked live)"

@@ -1,0 +1,16 @@
+== cashu-reserve × sapling-on: PASS  15 engine calls replayed on member-1, member-2, member-3; tally {'PASS': 15}; fail 0; disagree 0
+  CR-01      saplingos    expect accept   ref accept   live accept/accept/accept       agree PASS
+  CR-02      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-03      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-04      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-05      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-06      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-07      saplingos    expect accept   ref accept   live accept/accept/accept       agree PASS
+  CR-08      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-09      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-10      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-11      saplingos    expect accept   ref accept   live accept/accept/accept       agree PASS
+  CR-12      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-13      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-14      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
+  CR-15      saplingos    expect refuse   ref refuse   live refuse/refuse/refuse       agree PASS
