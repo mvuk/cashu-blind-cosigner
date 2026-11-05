@@ -1,0 +1,15 @@
+{
+ "test": "l2_unlinkable",
+ "level": 2,
+ "shows": "for every (session, signature) pairing there are blinding factors that explain it, so the co-signer cannot match them",
+ "verdict": {
+  "accepted": true,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}
