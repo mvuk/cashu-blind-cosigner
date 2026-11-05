@@ -20,6 +20,26 @@ one app from another. At the last level, it doesn't even see the transaction it 
 The Ark server already sees every VTXO and still does. What improves is what the client
 reveals to everyone else.
 
+## Where it sits: Christian Lewe's SimplicityOS architecture
+
+This builds on the architecture Christian Lewe designed, as shown in the Seoul deck
+("Architecture of SimplicityOS 🌸") and specified in shepherd's `OS-DESIGN.md`:
+
+- **One OS core** (keys, exits, signing, the Ark view);
+- **swappable engine cartridges** behind `engine-api/1`, with the contract
+  `evaluate(commitment, view, witness) → accept / refuse + cost`. Engines hold no keys,
+  do no I/O and are deterministic;
+- **the libsimplicity C kernel** underneath the 🌸 engine.
+
+`OS-DESIGN.md` §5 already anticipates this project: *"A third engine (another covenant
+language, a zkVM verifier) would plug in exactly the same way."*
+
+| Level | Where it lands in the architecture |
+|---|---|
+| 0 and 1 | **Inside the 🌸 engine, unchanged.** The commitment is the CMR of a Groth16-verifier Simplicity program; at level 1, that program plus a salted policy commitment. The OS core, keys and engine API stay as they are; only the cost ceiling is tiered. |
+| 1, fast path | **A new engine cartridge** (`zk/groth16-bn254`), whose commitment is a hash of the verifying key and the policy commitment. It evaluates natively (0.93 ms measured) under the same `engine-api/1` contract. Alternatively, a pairing-check jet in the libsimplicity kernel, which gives a new 🌸 engine ID. |
+| 2 | **A new `engine-api` version and `ark-cosign` routes.** The OS core no longer builds a view for the engine: it passes a blinded challenge and the policy commitment, and signs a blind partial. Keys stay in the OS core, and the engine stays pure (it checks the proof). See `projects/15-blind-cosigner/DESIGN.md`. |
+
 ## Roadmap
 
 Each level builds on the one before.
