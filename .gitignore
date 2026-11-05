@@ -11,3 +11,4 @@ third_party/
 *.sym
 *_js/
 *_cpp/
+__pycache__/

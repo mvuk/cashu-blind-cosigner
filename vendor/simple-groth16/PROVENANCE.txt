@@ -1,2 +1,3 @@
 BlockstreamResearch/simple-groth16 f15fee08eda4d328a38cecc6e7ae967c31c1e48c
 + simplicityos-zk patch: GROTH_BINDING_JET (binding.py), outputs_hash cost (sym.py)
++ simplicityos-zk patch: GROTH_PIN_SIBLINGS (groth16/verifier.py): binding siblings as program constants

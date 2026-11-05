@@ -29,6 +29,8 @@ with no siblings.  The circuit needs no hash, for circuits that cannot compute S
 
 from __future__ import annotations
 
+import os
+
 from collections.abc import Sequence
 from typing import Any
 
@@ -179,7 +181,17 @@ class Groth16:
             sighash, sibs = siblings
             ensure(bound_signal(sighash, sibs) == a1, 'transaction binding failed')
             return 0
-        out = root_check(be, a1, siblings)
+        pins = [x for x in os.environ.get('GROTH_PIN_SIBLINGS', '').split(',') if x]
+        if pins:
+            # simplicityos-zk: the siblings of leaf 0 are program constants (e.g. a salted policy
+            # commitment), so a spender cannot prove against leaves of their own choosing. The witness's
+            # copies must equal them.
+            ensure(len(pins) == len(siblings), 'one pinned sibling per tree level')
+            consts = [be.const(256, int(h, 16)) for h in pins]
+            pin_checks = [be.verify(be.eq256(s, c)) for s, c in zip(siblings, consts)]
+            out = be.checks([root_check(be, a1, consts)] + pin_checks)
+        else:
+            out = root_check(be, a1, siblings)
         self.parts['binding'] = out.c
         return out
 
