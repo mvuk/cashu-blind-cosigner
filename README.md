@@ -1,0 +1,77 @@
+# simplicityos-zk
+
+A blind, universal co-signer for Bark: SimplicityOS 🌸 runs a Groth16 verifier
+(BlockstreamResearch `simple-groth16`), and the co-signer signs only when a valid
+proof is given.
+
+Only the Bark client side changes: the wallet, shepherd-bark, the shepherd co-signer, and
+the SimplicityOS engine and its extensions. **The Ark server (captaind) stays stock.**
+
+## Why
+
+Today a SimplicityOS co-signer reads the program it enforces. It sees every rule of a
+Cashu mint's reserve, a payroll or an auction, and every coin and transaction it signs
+for.
+
+Here, each app's rules become a zero-knowledge proof. The co-signer checks the proof
+without learning the rules. It becomes one generic, lightweight service that can't tell
+one app from another. At the last level, it doesn't even see the transaction it signs.
+
+The Ark server already sees every VTXO and still does. What improves is what the client
+reveals to everyone else.
+
+## Roadmap
+
+Each level builds on the one before.
+
+| Level | What the co-signer can't see | What gets built | Status |
+|---|---|---|---|
+| **0. groth16-gate** | nothing new: it checks a proof, and the program is visible | A Groth16 verifier in Bitcoin-environment Simplicity, bound to the spend, run by our engine with a raised cost ceiling. The basic piece every program can include. | 🚧 building |
+| **1. App-blind universal verifier** | which app or policy is running | One universal verifier program; the app's verifying key and policy hidden behind a salted commitment, so every coin's program looks alike | planned |
+| **1b. Any-app** | as level 1, and no circuit setup per app | A zkVM (RISC Zero / SP1) with one fixed Groth16 verifying key, checked by the same verifier | to evaluate |
+| **2. Blind signing** | the transaction and the VTXOs too | Blind Schnorr co-signing. A proof shows that the hidden message is the sighash of a transaction satisfying the committed policy, and that the blinded challenge matches it. | research |
+
+**Push rule:** this repo goes to GitLab only once Level 2 works.
+
+### Level 0 steps
+
+1. **Bitcoin pruner:** upstream rust-simplicity, which executes Bitcoin jets, spliced with
+   our Bitcoin jet CMR and cost tables (`vendor/rust-simplicity-btcexec`).
+2. **Binding:** a mode in simple-groth16's generator that ties the proof to the spend's
+   outputs or logical payment, instead of Elements' `sig_all_hash`.
+3. **Real proof:** circom + snarkjs, with the binding value as public leaf 0.
+4. **Engine:** run in the shepherd C engine with a ZK cost-ceiling tier. The measured
+   cost is 48.96M mWU against today's 40M ceiling.
+5. **Test cases:** accept, tampered proof, wrong payment, over the default ceiling.
+
+### After level 0
+
+- **Applications** (`projects/`): pay-for-a-proof, private proof of solvency for Cashu
+  mints, anonymous guardians, hidden drain limits, an unlinkable per-user rate limit,
+  sealed-bid auctions, credentials, private collateral, and others. Each folder has a
+  first-look README and a skeleton circuit.
+- **Speed:** a pairing-check jet. Every coin runs the same verifier, so one jet speeds up
+  everyone: about 68 ms interpreted vs about 1 ms native.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `FEASIBILITY.md` | Feasibility of Bark + SimplicityOS + simple-groth16: general, Cashu mints, other apps, upstream, roadmap |
+| `flake.nix` | `nix develop`: circom, snarkjs, circomlib (pinned to simple-groth16's lockfile), node 22, python3, Rust |
+| `toolchain/` | npm lockfile for snarkjs and circomlib |
+| `vendor/rust-simplicity-btcexec/` | rust-simplicity with Bitcoin jets that execute (see PROVENANCE.txt) |
+| `experiments/g16port/` | The first port test: toy verifier in our Bitcoin C engine |
+| `projects/` | One folder per application or design |
+
+## Sources
+
+**Local:**
+- `~/simple-groth16`
+- `~/cashu-simplicityos`
+- `~/asia-talks/repos/shepherd/plugins/shepherd-simplicityos`
+- `~/asia-talks/source/matthewvuk_shepherd-*`
+
+**Upstream:**
+- https://github.com/BlockstreamResearch/simple-groth16
+- https://github.com/BlockstreamResearch/rust-simplicity

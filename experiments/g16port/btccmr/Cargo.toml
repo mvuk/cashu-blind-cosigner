@@ -1,0 +1,8 @@
+[package]
+name = "btccmr"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+simplicity = { package = "simplicity-lang", path = "../rust-simplicity-btc", default-features = false, features = ["bitcoin"] }
+hex = "0.4"
+[workspace]
