@@ -29,7 +29,7 @@
   "budget_wu": 60000,
   "accepted": false,
   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-  "ms": 33.8,
+  "ms": 33.6,
   "cosigner_signature": null
  },
  "secrets": [

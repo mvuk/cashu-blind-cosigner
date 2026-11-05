@@ -1,0 +1,15 @@
+{
+ "test": "l1_policy_violation",
+ "level": 1,
+ "shows": "a spend outside the hidden policy cannot be proven",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "no witness: Assert Failed (value <= cap)"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}
