@@ -47,8 +47,8 @@ Each level builds on the one before.
 | Level | What the co-signer can't see | What gets built | Status |
 |---|---|---|---|
 | **0. groth16-gate** | nothing new: it checks a proof, and the program is visible | A Groth16 verifier in Bitcoin-environment Simplicity, bound to the spend, run by our engine with a raised cost ceiling. The basic piece every program can include. | 🚧 building |
-| **1. App-blind universal verifier** | which app or policy is running | One universal verifier program; the app's verifying key and policy hidden behind a salted commitment, so every coin's program looks alike | planned |
-| **1b. Any-app** | as level 1, and no circuit setup per app | A zkVM (RISC Zero / SP1) with one fixed Groth16 verifying key, checked by the same verifier | to evaluate |
+| **1. App-blind universal verifier** | which app or policy is running | **One fixed circuit**: a universal policy circuit (a small policy language, e.g. k-of-n, limits, allow-lists, time windows), with the policy private and committed under a salt. There is one verifying key, so every coin runs the same verifier (48.96M mWU measured). A verifying key placed in the witness does *not* hide the app: the co-signer reads the witness, and δ fingerprints the circuit (projects/14). | planned |
+| **1b. Any-app** | as level 1, for any program | A zkVM (RISC Zero / SP1) with one fixed Groth16 key, plus a wrapper guest that publishes only `H(salt‖imageID)` and `vh`. Real RISC Zero and SP1 test proofs verified against converted keys; about 55.2M mWU (RISC Zero, 2 inputs). Proving is heavy: minutes, x86/docker. | evaluated |
 | **2. Blind signing** | the transaction and the VTXOs too | Blind Schnorr co-signing. A proof shows that the hidden message is the sighash of a transaction satisfying the committed policy, and that the blinded challenge matches it. | research |
 
 **Push rule:** this repo goes to GitLab only once Level 2 works.

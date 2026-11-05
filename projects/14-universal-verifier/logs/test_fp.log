@@ -1,0 +1,10 @@
+fp_basic_0                   cost     511853  estimate     511853  ok  prog 1387 B  (0.5s)
+fp_chain_0                   cost     325706  estimate     325706  ok  prog 946 B  (0.0s)
+fp_dot_0                     cost     200975  estimate     200975  ok  prog 667 B  (0.0s)
+fp_basic_1                   cost     511853  estimate     511853  ok  prog 1387 B  (0.0s)
+fp_chain_1                   cost     325706  estimate     325706  ok  prog 946 B  (0.0s)
+fp_dot_1                     cost     200975  estimate     200975  ok  prog 667 B  (0.0s)
+fp_basic_edge                cost     511853  estimate     511853  ok  prog 1352 B  (0.0s)
+fp_chain_edge                cost     325706  estimate     325706  ok  prog 946 B  (0.0s)
+fp_dot_edge                  cost     200975  estimate     200975  ok  prog 667 B  (0.0s)
+all ok

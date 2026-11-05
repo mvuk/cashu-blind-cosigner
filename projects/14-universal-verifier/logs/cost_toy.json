@@ -1,0 +1,15 @@
+{
+ "vk": "sg16/examples/multiplier/verification_key.json",
+ "n": 1,
+ "depth": 1,
+ "cost_mwu": 48646805,
+ "text_bytes": 2760058,
+ "secs": 20,
+ "parts": {
+  "setup": 2061315,
+  "loop": 43853342,
+  "final": 2676830,
+  "range checks": 11934,
+  "binding": 13562
+ }
+}

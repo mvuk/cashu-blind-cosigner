@@ -5,3 +5,9 @@ node_modules/
 *.zkey
 result
 .DS_Store
+third_party/
+*.wtns
+*.r1cs
+*.sym
+*_js/
+*_cpp/

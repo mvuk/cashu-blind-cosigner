@@ -1,0 +1,5 @@
+each witness node is read once
+all 23 checks of the verifier are reachable, none under a branch of its 8,226 cases
+loop bounds that do not hold are refused
+projections of part of a subtree are refused
+all ok

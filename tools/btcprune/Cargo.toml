@@ -1,0 +1,11 @@
+[package]
+name = "btcprune"
+version = "0.1.0"
+edition = "2021"
+description = "Parse a Simplicity text program with Bitcoin jets, prune it against a Bitcoin transaction, write consensus bytes"
+
+[dependencies]
+simplicity = { package = "simplicity-lang", path = "../../vendor/rust-simplicity-btcexec", default-features = false, features = ["bitcoin", "human_encoding"] }
+bitcoin = "0.32"
+serde_json = "1"
+hex = "0.4"

@@ -1,0 +1,14 @@
+{
+ "vk": "zkvm/sp1/vk_folded.json",
+ "n": 3,
+ "depth": 0,
+ "cost_mwu": 61431643,
+ "text_bytes": 7932461,
+ "secs": 75,
+ "parts": {
+  "setup": 2084367,
+  "loop": 55734874,
+  "final": 3541430,
+  "range checks": 39302
+ }
+}

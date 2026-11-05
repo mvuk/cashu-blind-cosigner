@@ -1,0 +1,57 @@
+{
+ "test": "l0_gate_accept",
+ "level": 0,
+ "shows": "a valid proof bound to the payment is accepted and the co-signer signs",
+ "cosigner_view": {
+  "program": {
+   "bytes": 34153,
+   "sha256": "bedf5267e8b85f8fe53b76daf6a0fa45ad63afbe0ed6f7fc218fbcc7d2a4eb75"
+  },
+  "witness": {
+   "bytes": 18432,
+   "sha256": "cd671a420f089b977bc0f0524d430d2cb670d36fa1f64003090dbac6b599ad06"
+  },
+  "transaction": {
+   "bytes": 94,
+   "sha256": "9109ba6bd900ff6977bd96571d347fc136f36ff4d2821e606f1c4d96f00270d9"
+  }
+ },
+ "proof": {
+  "pi_a": [
+   "11370079878749180883512310994741634903499070598669974207362023857374400048419",
+   "3025417413017587789820328168650781848878326292236000469339651205648096168277"
+  ],
+  "public_signal": [
+   "13450360774537526353938709701619706617666574366109252674036530735181962384603"
+  ]
+ },
+ "verdict": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 35.0,
+  "cosigner_signature": {
+   "sighash": "2c3337f209076a061ca2a0a683627b8a7c3558ff1fac5d085d99544c6034c8ce",
+   "cosigner_xonly": "474c9c627ad19d0ae5c70050703dc62ebbee99885d054623f59f8f79a277904e",
+   "sig": "59ed306de2d6f51192812556a940fd56eee28d3b2984736fea70d15e35090f8f856b79c5199b5ca71f16bdfe0a086601c266a4304dbb1f7cc1fb9f06a3f50bf2",
+   "verifies": true
+  }
+ },
+ "secrets": [
+  "app_vk_delta_x",
+  "private_a",
+  "private_b",
+  "public_value_c"
+ ],
+ "blindness": {
+  "hits": [
+   {
+    "secret": "public_value_c:u256be",
+    "found_in": "witness",
+    "bit_offset": 4352
+   }
+  ],
+  "blind": false
+ },
+ "pass": true
+}
