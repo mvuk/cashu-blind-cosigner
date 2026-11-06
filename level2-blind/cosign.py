@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SG = os.path.join(ROOT, 'vendor', 'simple-groth16')
 SNARKJS = os.path.join(ROOT, 'toolchain', 'node_modules', '.bin', 'snarkjs')
+RAPIDSNARK = os.path.join(ROOT, 'tools', 'rapidsnark', 'bin', 'prover')   # opt-in: PROVER=rapidsnark
 PRUNE = os.path.join(ROOT, 'tools', 'btcprune', 'target', 'release', 'btcprune')
 EXEC = os.path.join(ROOT, 'tools', 'gateexec', 'target', 'release', 'gateexec')
 VERIFY = os.path.join(ROOT, 'tools', 'bip340verify', 'target', 'release', 'bip340verify')
@@ -37,7 +38,12 @@ def user_prove(name):
     t = time.time()
     run('node', 'build/blind_policy_js/generate_witness.js', 'build/blind_policy_js/blind_policy.wasm',
         f'build/{name}.input.json', f'build/{name}.wtns')
-    run(SNARKJS, 'groth16', 'prove', 'build/bp.zkey', f'build/{name}.wtns', f'build/{name}.proof.json', f'build/{name}.public.json')
+    if os.environ.get('PROVER') == 'rapidsnark':     # tools/rapidsnark/build.sh; same zkey, same proof JSON
+        run(RAPIDSNARK, 'build/bp.zkey', f'build/{name}.wtns', f'build/{name}.proof.json', f'build/{name}.public.json')
+        pf = os.path.join(HERE, 'build', f'{name}.proof.json')   # rapidsnark omits snarkjs's "curve" field
+        json.dump({**json.load(open(pf)), 'curve': 'bn128'}, open(pf, 'w'))
+    else:
+        run(SNARKJS, 'groth16', 'prove', 'build/bp.zkey', f'build/{name}.wtns', f'build/{name}.proof.json', f'build/{name}.public.json')
     return time.time() - t
 
 

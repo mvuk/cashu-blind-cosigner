@@ -1,0 +1,58 @@
+{
+ "test": "sec_replay_l0_other_tx",
+ "level": 0,
+ "group": "security",
+ "shows": "level 0: the proof is bound to outputs_hash, so any change to the outputs (amount, extra output, split) is refused",
+ "verdict": {
+  "accepted": true,
+  "ms": 110.19999999999999,
+  "error": "4 refusals as expected"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "cases": [
+  {
+   "case": "control: pay.tx",
+   "accepted": true,
+   "expected": true,
+   "error": "",
+   "ms": 17.5,
+   "pass": true
+  },
+  {
+   "case": "same destination, 1 sat more",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 23.2,
+   "pass": true
+  },
+  {
+   "case": "same destination, 1 sat less",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 23.2,
+   "pass": true
+  },
+  {
+   "case": "pay output plus a second output",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 22.9,
+   "pass": true
+  },
+  {
+   "case": "pay output split in two",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 23.4,
+   "pass": true
+  }
+ ]
+}

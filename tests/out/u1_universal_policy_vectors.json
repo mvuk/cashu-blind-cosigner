@@ -1,0 +1,234 @@
+{
+ "test": "u1_universal_policy_vectors",
+ "level": 1,
+ "group": "unit",
+ "shows": "universal_policy: 11 witness vectors (positive and negative) per constraint group",
+ "verdict": {
+  "accepted": null,
+  "ms": 8017.8,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "vectors": [
+  {
+   "vector": "l1_ok_cashu_melt",
+   "group": "statement",
+   "why": "cashu_melt as apps.py builds it",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "8093219897550047786937863772055825809200040972433974114609629291059617406284"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_ok_payroll",
+   "group": "statement",
+   "why": "payroll as apps.py builds it",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "1381185976688646580644461608444048058051921742670035135350358915714004044188"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_wrong_outputs_hash",
+   "group": "outputs_hash",
+   "why": "claimed vh is not outputs_hash(value, spk)",
+   "expect": [
+    "assert",
+    "UniversalPolicy",
+    "vhLo.out === sighash[1]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "UniversalPolicy",
+    "file": "level1-universal/circuit/universal_policy.circom",
+    "line": 78,
+    "source": "vhLo.out === sighash[1];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_value_over_cap",
+   "group": "policy.cap",
+   "why": "60,000 > 50,000 cap",
+   "expect": [
+    "assert",
+    "UniversalPolicy",
+    "le.out === 1"
+   ],
+   "got": {
+    "ok": false,
+    "template": "UniversalPolicy",
+    "file": "level1-universal/circuit/universal_policy.circom",
+    "line": 86,
+    "source": "le.out === 1;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_cap_overflow",
+   "group": "policy.cap",
+   "why": "cap >= 2^64 (would make LessEqThan(64) wrap): range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "cb.in <== cap"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "UniversalPolicy",
+     "file": "level1-universal/circuit/universal_policy.circom",
+     "line": 82,
+     "source": "cb.in <== cap;"
+    }
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_value_overflow",
+   "group": "policy.cap",
+   "why": "value >= 2^64: range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "b.in <== in"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "BitsBE",
+     "file": "level1-universal/circuit/universal_policy.circom",
+     "line": 27,
+     "source": "b.in <== in;"
+    }
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_wrong_destination",
+   "group": "policy.destination",
+   "why": "pays a spk whose SHA-256 is not the allowed one",
+   "expect": [
+    "assert",
+    "UniversalPolicy",
+    "aHi.out === allowHi"
+   ],
+   "got": {
+    "ok": false,
+    "template": "UniversalPolicy",
+    "file": "level1-universal/circuit/universal_policy.circom",
+    "line": 95,
+    "source": "aHi.out === allowHi;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_own_allow_list",
+   "group": "commitment",
+   "why": "spender swaps in an allow-list of their own: C changes",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "3261730241497100369782906697551249247828578013406329821461354673053117643016"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_wrong_salt",
+   "group": "commitment",
+   "why": "right policy, wrong salt: C changes",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "13552054620671502311438493582429729141861730119415328710647174403970462160921"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_wrong_C",
+   "group": "commitment",
+   "why": "payroll spend under a looser cap (200,000): proves, but C is not the pinned one",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "3144546571880059267254418659122085499184133446605966972489503249371057831123"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1_spk_byte_overflow",
+   "group": "outputs_hash",
+   "why": "an spk \"byte\" of 256: range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "b.in <== in"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "BitsBE",
+     "file": "level1-universal/circuit/universal_policy.circom",
+     "line": 27,
+     "source": "b.in <== in;"
+    }
+   },
+   "pass": true
+  }
+ ],
+ "n_vectors": 11,
+ "n_failed": 0
+}

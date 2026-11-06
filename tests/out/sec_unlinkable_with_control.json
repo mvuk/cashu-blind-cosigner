@@ -1,0 +1,26 @@
+{
+ "test": "sec_unlinkable_with_control",
+ "level": 2,
+ "group": "security",
+ "shows": "8 sessions: the naive linker matches all 8 unblinded sessions (control) and none of the blinded ones",
+ "verdict": {
+  "accepted": null,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "blinded": {
+  "naive_links": 0,
+  "linkable()": false
+ },
+ "control_unblinded": {
+  "naive_links": 8,
+  "linkable()": false
+ },
+ "all_signatures_verify": true,
+ "finding": "blind.linkable() also reports \"unlinkable\" for the UNBLINDED control (every pairing of valid signatures is algebraically consistent), so l2_unlinkable on its own does not show blindness; this test adds the control."
+}

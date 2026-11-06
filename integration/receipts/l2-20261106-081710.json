@@ -1,0 +1,190 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "l2",
+ "CELL": "zk-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19739",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19704",
+ "steps": [
+  {
+   "step": "s1-blind-view-accept",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"cost\": 48959000, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"verdict\": \"accept\"} "
+  },
+  {
+   "step": "s1-stock-engine-ceiling",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"engine\": \"simplicity-btc\", \"engine_called\": true, \"reason\": \"cost bound 48959000 exceeds the ceiling 40000000\", \"verdict\": \"error\"} "
+  },
+  {
+   "step": "s1-tampered-c",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"cost\": 48959000, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"reason\": \"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\", \"verdict\": \"refuse\"} "
+  },
+  {
+   "step": "s1-cross-session-proof",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"cost\": 0, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"reason\": \"Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)\", \"verdict\": \"refuse\"} "
+  },
+  {
+   "step": "n1-blind-view-accept",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"cost\": 48959000, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"verdict\": \"accept\"} "
+  },
+  {
+   "step": "n1-stock-engine-ceiling",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"engine\": \"simplicity-btc\", \"engine_called\": true, \"reason\": \"cost bound 48959000 exceeds the ceiling 40000000\", \"verdict\": \"error\"} "
+  },
+  {
+   "step": "n1-tampered-c",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"cost\": 48959000, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"reason\": \"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\", \"verdict\": \"refuse\"} "
+  }
+ ],
+ "facts": {
+  "run_dir": "/Users/matthew/simplicityos-zk/integration/build/runs/l2-20261106-081710",
+  "cosigner": "http://127.0.0.1:19739",
+  "route": "POST /engine/evaluate (engine-api/1, same registry the /v1 signing routes use)",
+  "session_s1": {
+   "app_hidden_from_cosigner": "cashu_melt",
+   "program": {
+    "bitcoin_cmr": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+    "cost_mwu": "48958857",
+    "prog_bytes": 34205,
+    "wit_bytes": 18432
+   },
+   "signed": true,
+   "libsecp256k1_verifies": true,
+   "cosigner_saw": {
+    "c": "92b8c71d93b78c3833e0b8414444407ce1b24c78796f5d03e214078f9f70e63f",
+    "R": [
+     "b55954c3bb8803d145e51de89c69a1f0866b905213327a5d28101f7728f07409",
+     "29fdbae1eec631f07a71e7e578f89537a781357042ff34d84ed77fe672215687"
+    ],
+    "s": "3ff873f582a0a982cfeeba7742ef400680496481b740c2800fc3f5028209f9d2",
+    "program_cmr": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+    "view_outputs_hash": "5e75683574347ab4831e2d5017607a61a5377d836ec8ac4b245e829af1692397"
+   },
+   "server_saw": null
+  },
+  "verdict_s1-blind-view-accept": {
+   "cost": 48959000,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "verdict": "accept"
+  },
+  "verdict_s1-stock-engine-ceiling": {
+   "engine": "simplicity-btc",
+   "engine_called": true,
+   "reason": "cost bound 48959000 exceeds the ceiling 40000000",
+   "verdict": "error"
+  },
+  "verdict_s1-tampered-c": {
+   "cost": 48959000,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "reason": "Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)",
+   "verdict": "refuse"
+  },
+  "verdict_s1-cross-session-proof": {
+   "cost": 0,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "reason": "Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)",
+   "verdict": "refuse"
+  },
+  "blind_view_s1": {
+   "outputs": 1,
+   "only_op_return": true,
+   "bytes": 159
+  },
+  "session_n1": {
+   "app_hidden_from_cosigner": "cashu_melt",
+   "program": {
+    "bitcoin_cmr": "f444cecc58becb82886845bc1021c40a7783bc6127064f52995b813853eac43f",
+    "cost_mwu": "48958857",
+    "prog_bytes": 34195,
+    "wit_bytes": 18432
+   },
+   "signed": true,
+   "libsecp256k1_verifies": true,
+   "cosigner_saw": {
+    "R_S1": "d6c2cfab4e2775d16bbc77467e1fd89fe5a38d5ca61798e009ebf323042f6f580ab4bb8b3ae5876eebf4f9d44e7bc5483dbacc7e83fc42d3abeddec3e7330312",
+    "R_S2": "963863d89a139f639a4d9b9c886aefa28baa4d8ce617f6d5417f889ba8e8d457c1de682ae568532babdfd138af3fb12969bac26427d3a7d67d8037081b68c1f6",
+    "c": "437ece5a0a78b73b865e0f6e6b57f45e4707b11761032f710edb06baf775e789",
+    "Com": "211ddfc26234e7f496dc3177a26162b7bf2e7fde599eefc420c4cbf786c025c1",
+    "s": "2b146d8545207af1ecdc073e84e5dd8f310d3b60ff515557575c07b6d91d82af",
+    "program_cmr": "f444cecc58becb82886845bc1021c40a7783bc6127064f52995b813853eac43f",
+    "view_outputs_hash": "604fc9d84fdfb1eb8f26ac62772aceb24976f5c56e357fe98346d4a2c4d81617"
+   },
+   "server_saw": {
+    "m": "6aa0a2f7ffe14e6c4f5a70cf7cc14e3fb6d48525bc0f6097e9a58811e21da932",
+    "client_nonce": [
+     "03de8bced1071fe1f5bc572d618272a19dacefb229d2deede0cecb2844f887b64e",
+     "027e865ecfbe82470084dfe615f6328f0b2166fa4985d65cd0abefce822207a094"
+    ],
+    "server_nonce": [
+     "02d94722a424232e22f0684709149fddf277533c8de71ca70ed5fd11134c0390a0",
+     "023fee5978658e0a0325af364d7fd549778556f06b5f0b0346c642e00a639b8ed2"
+    ],
+    "s_A": "209216425f527980fa01a82d6b0520bc4990201e9d65cc3a9245ae2757cca362"
+   }
+  },
+  "verdict_n1-blind-view-accept": {
+   "cost": 48959000,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "verdict": "accept"
+  },
+  "verdict_n1-stock-engine-ceiling": {
+   "engine": "simplicity-btc",
+   "engine_called": true,
+   "reason": "cost bound 48959000 exceeds the ceiling 40000000",
+   "verdict": "error"
+  },
+  "verdict_n1-tampered-c": {
+   "cost": 48959000,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "reason": "Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)",
+   "verdict": "refuse"
+  },
+  "blind_view_n1": {
+   "outputs": 1,
+   "only_op_return": true,
+   "bytes": 287
+  },
+  "signing_route": "not wired: see integration/INTEGRATION-L2.md"
+ },
+ "passed": 7,
+ "total": 7,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19704",
+  "bitcoind_rpc": "http://127.0.0.1:19700",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-06T07:45:05+0900"
+ },
+ "finished_at": "2026-11-06T08:17:13+0900"
+}

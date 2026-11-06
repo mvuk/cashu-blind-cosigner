@@ -1,0 +1,199 @@
+{
+ "_about": "The artifact manifest (tests/expected.json): SHA-256 of every artifact, CMRs and public signals, in three",
+ "cached": {
+  "cmr": {
+   "l0_gate_pay": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+   "l1_cashu_melt": "57d3d651a2d762e82dfeee95cfceb2c6e071dba04c69432a076d587ef0cdca29",
+   "l1_payroll": "608fb0305d5e3100965767f18967fa39098f31eefc3d7417d5c32a59e5582be6",
+   "l2_s1": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+   "l2_s2": "db6e6e224ba9d15aea39bb10f87dd19a493e6c475d8e27703027217fe60cd542"
+  },
+  "cost_mwu": {
+   "l1_cashu_melt": "48958857",
+   "l1_payroll": "48958857",
+   "l2_s1": "48958857",
+   "l2_s2": "48958857"
+  },
+  "generated_programs": {
+   "level1-universal/build/cashu_melt.simpl": "16a53962271c375cfc220c0b054cd895056c0fb832cf67c5a6059b5b3ca1097b",
+   "level1-universal/build/payroll.simpl": "4d61cf059bca2fb4129a3f1eea85d4bc7a66dccf373e3cab4eb07a19f9ab4a64",
+   "level2-blind/build/prog_00b485ab8130b733.simpl": "9896588549e418349348e8fec9625370b98dc89cd8135d85d89cd5151dcc3d79",
+   "level2-blind/build/prog_13a8aab542f8c9b2.simpl": "08610656b79962d7846576117325cb07da740e8e65c46a29b716c57d65f2e01b",
+   "stage0-gate/build/gate.simpl": "f3cd148ef8368c7bed8f9b090ef5db7323dce44ee95d70371e36d809571a0c69"
+  },
+  "pruned_programs": {
+   "level1-universal/build/cashu_melt.prog": "7d2824c0c01c0a7ea5d20b57cb965497460aaa38bce6a6ae83afca1d153006d1",
+   "level1-universal/build/payroll.prog": "0f11eb3a033624fcbc6e2eec015c46cb5bcc39084260d526398dec6d1742644a",
+   "level2-blind/build/s1.prog": "dca3ce2d0ae65202bd134fb3c37ee8271eb6a764a0b97ef8b1dd604d17a8d0a5",
+   "level2-blind/build/s2.prog": "21b74e182c6b1305f4f8c102abb4b7db473addfeed16ce25556ddad977b17135",
+   "stage0-gate/build/gate_pay.prog": "bedf5267e8b85f8fe53b76daf6a0fa45ad63afbe0ed6f7fc218fbcc7d2a4eb75"
+  },
+  "vk": {
+   "level1-universal/build/verification_key.json": "d9ce8b9d7a1b264127b8521ab283b497f0a71e6752e3bd348f7aec44000e6a09",
+   "level2-blind/build/bp_vk.json": "8f1958cc9dc2bd2384ab54a7504d4759a081547ee08b74d88f41f97fa721aa33",
+   "stage0-gate/build/verification_key.json": "f9a307344671b25c71089f04caeca3c489f68d029e0b2ec0542ca7939d220cdf"
+  }
+ },
+ "deterministic": {
+  "circuit_sources": {
+   "level1-universal/circuit/public_merkle.circom": "83293a1e7aac3f3ec42f510105881401cff07f5ec45be781282544450b83a899",
+   "level1-universal/circuit/universal_policy.circom": "cfe5024e36a33055c5ee581d1724a9af14e1ed6c04599632440a505336af2aa8",
+   "level2-blind/circuit/blind_policy.circom": "2853e3bc67060365fab7d889f87e28c06a9263083403a7d08880b46cb6149c1b",
+   "level2-blind/circuit/constants.circom": "5298b83d4ff9488a97f1d99d95b19074500cd2754e51a8ad593cb31e67532dd5",
+   "level2-blind/circuit/public_merkle.circom": "83293a1e7aac3f3ec42f510105881401cff07f5ec45be781282544450b83a899",
+   "level2-blind/circuit/xtable.circom": "66b61bba6c521bf061c20ee6f22f7e5da003045279e8a4d93a25eb1a12eb9c8e",
+   "stage0-gate/circuit/multiplier.circom": "91ae5014a9848764f18ece48fd954a373396ed777d1a1dc179d0194a955eba94",
+   "stage0-gate/circuit/public_merkle.circom": "83293a1e7aac3f3ec42f510105881401cff07f5ec45be781282544450b83a899"
+  },
+  "inputs": {
+   "level1-universal/build/cashu_melt.input.json": "2ee71514e52085ee329d0a17f4c319bdf27b5fc8e41c5ee69ea716651e7ee690",
+   "level1-universal/build/cashu_melt.leaves.json": "b3357bcf3556c7247c3f3190426ffe55704407020efb79f8fbbeda0316529d3d",
+   "level1-universal/build/cashu_melt.policy.json": "3b44c2f604d8d24e38968636ee5d9d2cebe8ef5c982d4eb8dd92999f6bbe907a",
+   "level1-universal/build/cashu_melt.tx.json": "74aced08dc69badcceeee96214dfe07aae66a1eb648cd67e35a598288b308de5",
+   "level1-universal/build/payroll.input.json": "3f5bc254d3913f735a63bbcdfc0d56beb0734c1bd8a2b436cf2a83ca000b4b6c",
+   "level1-universal/build/payroll.leaves.json": "98f432f4695aa19384938e22820304c02b9c3460296023b5007c9f6fd99e03d0",
+   "level1-universal/build/payroll.policy.json": "439fbe458b2ee8e7546f52a7cd4c54907aa0a7cf849045b5cfa44fe9e858ac1c",
+   "level1-universal/build/payroll.tx.json": "1b9c35c067c6645de8ba3ce8d2e3cf038d0c20b76d4354d5bd4e039cc06ff2cd",
+   "level1-universal/build/payroll_over.input.json": "0bc07c72ce7945c1c543a5b22364863bd5f86a5c92508c64736c9a5073fc1111",
+   "level1-universal/build/payroll_over.leaves.json": "dc1c527c5e67a50d73a6519d7c0b286ff83cceede53ec5afee127946dc5fa987",
+   "level1-universal/build/payroll_over.policy.json": "439fbe458b2ee8e7546f52a7cd4c54907aa0a7cf849045b5cfa44fe9e858ac1c",
+   "level1-universal/build/payroll_over.tx.json": "ced3f516ae4a7c63e01441411dc349a28eedf7f66ea9e61698b8913dd0debf72",
+   "stage0-gate/build/input.json": "ab8a65ce07d1f523139f785b018ce6f15050d8b6721c8afa15c4af36dadee5e9",
+   "stage0-gate/build/leaves.json": "6be83bca554e907c2195e53dc80fc58803002ebe57615094c7ea653c0de9a178",
+   "stage0-gate/build/pay.tx.json": "1bb8aafa932f78a5a6d9234d305d6cf81afdcc1d6e55fff4de6d97913f348507",
+   "stage0-gate/build/redirect.tx.json": "03d6b741c9e38ca1f6aad186a5dab69b4dc1b85ac2d0ddf5e9eb7a2a61f99aa6"
+  },
+  "l2_policy_commitments": {
+   "cashu_melt": "00b485ab8130b733f9863c1509b488d46849e1fd70e6cfdc42e15550e1ab1da1",
+   "payroll": "13a8aab542f8c9b2db67cebc73203a5d6719b06b9c8e586d8f050ef716f701f1"
+  },
+  "l2_seeded_instance": {
+   "C": "13a8aab542f8c9b2db67cebc73203a5d6719b06b9c8e586d8f050ef716f701f1",
+   "c": "cc130c06accd1a61f126a44b9769587c58c64327007d1fbd33b9607defe73a25",
+   "input_sha256": "55f680a324f0d000b0e0f2142eb202af05673062b7aebe1ad9edddee01901ea2",
+   "root": "1057972019897737009810649059871839142711664917790094140063579539600427165964"
+  },
+  "policy_commitments": {
+   "cashu_melt": "03682d4da070999ce3ebd7fdeb79dcae00f47cc0fb7972e7050061dfde291e1b",
+   "payroll": "0c9d0f1f90aab2e1e9f5902a8be0df3615598d78c350f2b899485247a590dfd3"
+  },
+  "ptau": {
+   "ppot_0080_18.ptau": {
+    "bytes": 302083218,
+    "etag_matches_s3": true,
+    "s3_etag": "3819bfa533260b6f5dca926c7063d57e-37",
+    "sha256": "9693220206afab749e3d88d4ab5fdf5d36120ea102e7e587ccea0e7a5208e711"
+   },
+   "ppot_0080_20.ptau": {
+    "bytes": 1208052882,
+    "etag_matches_s3": true,
+    "s3_etag": "6ff9d2ec863c7a598dee80836c38ebb6-145",
+    "sha256": "560412532a1205145d5f21585274fb2cef61273496ddc7186aec855aab01a8cd"
+   }
+  },
+  "public_signals": {
+   "level1-universal/build/cashu_melt.public.json": [
+    "8093219897550047786937863772055825809200040972433974114609629291059617406284"
+   ],
+   "level1-universal/build/payroll.public.json": [
+    "1381185976688646580644461608444048058051921742670035135350358915714004044188"
+   ],
+   "stage0-gate/build/public.json": [
+    "13450360774537526353938709701619706617666574366109252674036530735181962384603"
+   ]
+  },
+  "r1cs": {
+   "level1-universal/build/universal_policy.r1cs": "3ae00167b5ddcf795c90c88c7fc879395c923260fb119edcf1bd21eb3907c697",
+   "level2-blind/build/blind_policy.r1cs": "7531184d3928209ea5bbbc71f887b1dedfba4b4e21673ba739199bc4b8b9c109",
+   "stage0-gate/build/multiplier.r1cs": "f498680e7ebaff51fa9d24680573bef9c006f2da191e6bd6dcb2088afb7261c2"
+  },
+  "wasm": {
+   "level1-universal/build/universal_policy_js/universal_policy.wasm": "3485320063d6dc665740a2b38091dab1d56b99ce5add4efc90c02d846adf0187",
+   "level2-blind/build/blind_policy_js/blind_policy.wasm": "01312af3bf3d8816af208ef6b0bfe484a60572adf7013756b1b86da35587d9d4",
+   "stage0-gate/build/multiplier_js/multiplier.wasm": "d53d4cad8cd6b6ae2eb312b15de93b284e9d77109e13600b91b8c405ff9a2c7c"
+  }
+ },
+ "scratch": {
+  "level0": {
+   "beacon": "10d5a3255c7a1e3a8ce2fe2882280e2736bf5602916ca9866acb49babd991386",
+   "r1cs_sha256": "f498680e7ebaff51fa9d24680573bef9c006f2da191e6bd6dcb2088afb7261c2",
+   "runs": {
+    "bitcoin_cmr": "2e542f367b494a9ab3f172b1d8c24a91807200122671cbb2a958f23c666d4749",
+    "cost_mwu": "48956200",
+    "engine_accepted": true,
+    "generated_program_sha256": "1ff9267d0048700aea7d13a78ed6930bfccfa69e0669583aec357e81cecf6081",
+    "groth16_verify": true,
+    "prog_bytes": 34153,
+    "pruned_program_sha256": "616884058c5e0f68ec83399a4474fb7d0082f02a1c6a8f91f79efea6468dc9ae",
+    "public": [
+     "13450360774537526353938709701619706617666574366109252674036530735181962384603"
+    ],
+    "wit_bytes": 18432
+   },
+   "vk_sha256": "733e6fb7cf3b31f534b1dd92f410e51e76e5e04277982438d453701d3d91b571",
+   "wasm_sha256": "d53d4cad8cd6b6ae2eb312b15de93b284e9d77109e13600b91b8c405ff9a2c7c"
+  },
+  "level1": {
+   "beacon": "10d5a3255c7a1e3a8ce2fe2882280e2736bf5602916ca9866acb49babd991386",
+   "r1cs_sha256": "3ae00167b5ddcf795c90c88c7fc879395c923260fb119edcf1bd21eb3907c697",
+   "runs": {
+    "cashu_melt": {
+     "C": "03682d4da070999ce3ebd7fdeb79dcae00f47cc0fb7972e7050061dfde291e1b",
+     "bitcoin_cmr": "563a4c4334bec34ee333adad01a708607ee01fe19ed7c463330f3b612148a1c3",
+     "cost_mwu": "48958857",
+     "engine_accepted": true,
+     "generated_program_sha256": "d1dd33533c528b83695c7e280e8e271b6eb7872c9c3f950705d2acf2c00af9fc",
+     "groth16_verify": true,
+     "prog_bytes": 34193,
+     "pruned_program_sha256": "067267ac4f5be7343dd2afb2f2b21a7417d0e94a03ed98db5810eb071972b653",
+     "public": [
+      "8093219897550047786937863772055825809200040972433974114609629291059617406284"
+     ],
+     "wit_bytes": 18432
+    },
+    "payroll": {
+     "C": "0c9d0f1f90aab2e1e9f5902a8be0df3615598d78c350f2b899485247a590dfd3",
+     "bitcoin_cmr": "cf9a880adfcf95d0ae0cce325e9a3b1e52c46ab1064847717ee754acae31c8d9",
+     "cost_mwu": "48958857",
+     "engine_accepted": true,
+     "generated_program_sha256": "d9e2dadfa97e6595021e1584c952b548067bec04be3b19cdf75ee17c0baeec02",
+     "groth16_verify": true,
+     "prog_bytes": 34202,
+     "pruned_program_sha256": "4f0b85cbebb3b4c646b9d08f8db31dd7ad60064a01b87c74145b980d74d0c856",
+     "public": [
+      "1381185976688646580644461608444048058051921742670035135350358915714004044188"
+     ],
+     "wit_bytes": 18432
+    }
+   },
+   "vk_sha256": "71f8d86f3b02ec7209cebe975c2e362b9234dbd8d8c2547b5d02431073e0a285",
+   "wasm_sha256": "3485320063d6dc665740a2b38091dab1d56b99ce5add4efc90c02d846adf0187"
+  },
+  "level2": {
+   "beacon": "10d5a3255c7a1e3a8ce2fe2882280e2736bf5602916ca9866acb49babd991386",
+   "r1cs_sha256": "7531184d3928209ea5bbbc71f887b1dedfba4b4e21673ba739199bc4b8b9c109",
+   "runs": {
+    "payroll": {
+     "C": "13a8aab542f8c9b2db67cebc73203a5d6719b06b9c8e586d8f050ef716f701f1",
+     "bitcoin_cmr": "24f5d3c0c1094a195de2073db1836f3c2813730494603800442b260292de6df1",
+     "c": "2d3a7e586c1b7e89373884262d512669182fb058180240b62b000f53fa44547c",
+     "cost_mwu": "48958857",
+     "engine_accepted": true,
+     "generated_program_sha256": "63c49937caaaa310ce39d020befa87b129c74646d6b25721a99cc6f3ccac0fbe",
+     "groth16_verify": true,
+     "libsecp256k1_verifies": true,
+     "prog_bytes": 34203,
+     "pruned_program_sha256": "03f8d207523fd3b42c8fdc5398e1e7ccee1779f0d1a8b67dd35c680ce10f3d6d",
+     "public": [
+      "12177193473838337769040582437872685806234397243357798418545695653655392051586"
+     ],
+     "public_matches_model": true,
+     "signature": "df2844d97ef3ad89cca9cf83a4e3f333589abf37363a1ef4ddb04a20afaea4679e7f735ea34678929ebf1a477396bfcd1c2986571232e22633f8dcd88c612c3e",
+     "wit_bytes": 18432
+    }
+   },
+   "vk_sha256": "c77d8bea697bb8a3e49befb896e199a06be8c5045519e6e5a916250119d59262",
+   "wasm_sha256": "01312af3bf3d8816af208ef6b0bfe484a60572adf7013756b1b86da35587d9d4"
+  }
+ }
+}

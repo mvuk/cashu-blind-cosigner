@@ -1,0 +1,46 @@
+{
+ "test": "sec_replay_l2_policy_swap",
+ "level": 2,
+ "group": "security",
+ "shows": "a proof under policy P1 cannot spend a coin whose program pins P2 (the coin commits to the CMR, the CMR contains C)",
+ "verdict": {
+  "accepted": true,
+  "ms": 28.2,
+  "error": "2 refusals as expected"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "cases": [
+  {
+   "case": "control: s2 (payroll) proof on a payroll coin",
+   "accepted": true,
+   "expected": true,
+   "error": "",
+   "ms": 23.2,
+   "pass": true
+  },
+  {
+   "case": "s1 (Cashu, C1) program+proof on a coin committed to the payroll program (C2)",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)\")",
+   "ms": 2.5,
+   "pass": true
+  },
+  {
+   "case": "s2 (payroll, C2) program+proof on a coin committed to the Cashu program (C1)",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)\")",
+   "ms": 2.5,
+   "pass": true
+  }
+ ],
+ "apps": [
+  "cashu_melt",
+  "payroll"
+ ]
+}

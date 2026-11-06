@@ -1,0 +1,42 @@
+{
+ "test": "integration_l1_regtest",
+ "level": 1,
+ "shows": "universal policy circuit, two apps, real coins: pinned C, cross-app and over-cap refused, policy secrets absent from the co-signer view",
+ "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l1-20261106-081441.json",
+ "steps": [
+  "PASS verifiers-differ-only-in-C (expect accept, got accept)",
+  "PASS prove-cashu-melt-150000 (expect accept, got accept)",
+  "PASS prove-payroll-40000 (expect accept, got accept)",
+  "PASS two-apps-look-alike (expect accept, got accept)",
+  "PASS over-cap-cannot-be-proven (expect refuse, got refuse)",
+  "PASS fund-cashu-150000 (expect accept, got accept)",
+  "PASS fund-payroll-40000 (expect accept, got accept)",
+  "PASS fund-payover-60000 (expect accept, got accept)",
+  "PASS cashu-redirect-to-evil (expect refuse, got refuse)",
+  "PASS cashu-melt-to-gateway (expect accept, got accept)",
+  "PASS gateway-received-150000 (expect accept, got accept)",
+  "PASS cashu-proof-on-payroll-coin (expect refuse, got refuse)",
+  "PASS payroll-to-employee (expect accept, got accept)",
+  "PASS employee-received-40000 (expect accept, got accept)",
+  "PASS over-cap-payout (expect refuse, got refuse)",
+  "PASS payover-coin-unchanged (expect accept, got accept)",
+  "PASS employee-still-40000 (expect accept, got accept)",
+  "PASS policy-secret-cashu (expect accept, got accept)",
+  "PASS policy-secret-payroll (expect accept, got accept)"
+ ],
+ "passed": "19/19",
+ "verdict": {
+  "accepted": true,
+  "ms": 149159.36517715454,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true,
+  "scanned": [
+   "blindscan_cashu",
+   "blindscan_payroll"
+  ]
+ },
+ "pass": true
+}

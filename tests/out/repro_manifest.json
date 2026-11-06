@@ -1,0 +1,22 @@
+{
+ "test": "repro_manifest",
+ "level": null,
+ "group": "repro",
+ "shows": "artifacts match tests/expected.json (r1cs, wasm, ptau SHA-256 + S3 ETag, inputs, C, public signals, VKs, CMRs, programs, pruned bytes)",
+ "verdict": {
+  "accepted": null,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "report": {
+  "deterministic": [],
+  "cached": [],
+  "scratch": []
+ },
+ "ptau_etags_match_s3": true
+}

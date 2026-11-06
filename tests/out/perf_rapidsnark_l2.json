@@ -1,0 +1,24 @@
+{
+ "test": "perf_rapidsnark_l2",
+ "level": 2,
+ "shows": "rapidsnark proves the level 2 circuit (647,257 constraints); the proof verifies with snarkjs and passes the unchanged co-signing pipeline",
+ "timing_s": {
+  "witness_plus_prove": 21.96,
+  "rapidsnark_prove_only": 6.41
+ },
+ "snarkjs_verify": true,
+ "verdict": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 53.5,
+  "cosigner_signature": null
+ },
+ "signed": true,
+ "libsecp256k1_verifies": true,
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

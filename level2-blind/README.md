@@ -41,9 +41,16 @@ nix develop -c python3 cosign.py s1     # prove → blind view → engine → bl
 
 ## Not yet (honest list)
 
-- **Security review.** This is the algebra and the plumbing. Concurrent-session security (ROS) rests on the
-  proof of well-formedness, as in Fuchsbauer–Wolf, but this composition has not been reviewed by a
-  cryptographer. See `projects/15-blind-cosigner/DESIGN.md` §6.
+- **ROS: the proof alone is NOT enough in this ordering** (found by `tests/security`,
+  `sec_ros_wellformed_queries`). Here the co-signer hands out R before the user is bound to (m, α, β). With
+  256 or more concurrently open nonces, an attacker's queries can each be honestly blinded, and so each has a
+  valid proof, yet together they forge a 257th signature on any message. Fixes: at most one open nonce per
+  co-signer key (sequential sessions), or commit-before-nonce (the user binds to its statement before
+  receiving R, as in Fuchsbauer–Wolf's ordering). The regtest co-signer route implements the first. A
+  cryptographer still needs to review the whole composition. See `projects/15-blind-cosigner/DESIGN.md` §6.
+- **Free input-side digests.** The circuit takes the BIP341 input digests as private inputs, so a proof
+  checked under one coin's policy can sign a spend of any coin under the same co-signer key. Shepherd
+  derives a key per program, which limits this to coins with the same program.
 - **Bark's nested MuSig2.** Here X is the whole output key. In Bark the co-signer's key sits inside
   `KeyAgg(KeyAgg(U,S),A)`, with captaind as a non-blind signer. The algebra for that is checked in
   `projects/15-blind-cosigner/experiments/blind_nested_musig2.py`; it is not wired in yet.

@@ -1,0 +1,58 @@
+{
+ "test": "sec_replay_l2_session_mix",
+ "level": 2,
+ "group": "security",
+ "shows": "a proof is bound to the co-signer's own (c, R): any other session, nonce or challenge is refused by the engine",
+ "verdict": {
+  "accepted": true,
+  "ms": 111.3,
+  "error": "4 refusals as expected"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "cases": [
+  {
+   "case": "control: s1 proof, s1 view (c1, R1)",
+   "accepted": true,
+   "expected": true,
+   "error": "",
+   "ms": 21.8,
+   "pass": true
+  },
+  {
+   "case": "s1 proof, s2 view (c2, R2): replay into another session",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 21.9,
+   "pass": true
+  },
+  {
+   "case": "s1 proof, (c1, R2): same c, another nonce",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 22.3,
+   "pass": true
+  },
+  {
+   "case": "s1 proof, (c2, R1): another challenge on s1's nonce",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 23.1,
+   "pass": true
+  },
+  {
+   "case": "s1 proof, (c1 + 1, R1): challenge tweaked after proving",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 22.2,
+   "pass": true
+  }
+ ]
+}

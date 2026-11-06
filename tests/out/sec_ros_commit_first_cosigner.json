@@ -1,0 +1,17 @@
+{
+ "test": "sec_ros_commit_first_cosigner",
+ "level": 2,
+ "group": "security",
+ "shows": "illustration: when (m, alpha, beta) are committed before R, each session admits ONE challenge, so the attacker has no per-session choice to solve the ROS equation with; uncommitted candidates are refused",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "4/4 uncommitted candidate challenges refused"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "note": "illustrates the ordering only; the security argument (extraction, NIZK soundness) is for the cryptographer (DESIGN.md \u00a76 Q3)"
+}

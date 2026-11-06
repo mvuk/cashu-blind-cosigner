@@ -1,0 +1,17 @@
+{
+ "test": "sec_ros_sequential_cosigner",
+ "level": 2,
+ "group": "security",
+ "shows": "illustration: a co-signer with one open nonce at a time cannot be driven into the l-session attack (it refuses the 2nd nonce); sequential blind Schnorr has a security argument, concurrent does not",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "a session is already open"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "nonces_open_when_refused": 1
+}

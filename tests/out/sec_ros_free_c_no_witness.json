@@ -1,0 +1,29 @@
+{
+ "test": "sec_ros_free_c_no_witness",
+ "level": 2,
+ "group": "security",
+ "shows": "a freely chosen c, or an honest c for a policy-violating m*, has no witness: the co-signer never sees a valid proof for it",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "no witness"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "free_c": "0xacebac528cd948f104cdfadd3573971b20e5df9f82b5ff03970ac366300e1990",
+ "free_c_fails_at": {
+  "template": "BlindPolicy",
+  "file": "level2-blind/circuit/blind_policy.circom",
+  "line": 196,
+  "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+ },
+ "forged_m_fails_at": {
+  "template": "BlindPolicy",
+  "file": "level2-blind/circuit/blind_policy.circom",
+  "line": 110,
+  "source": "le.out === 1;"
+ }
+}

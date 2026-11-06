@@ -1,0 +1,16 @@
+{
+ "test": "sec_nonce_single_use",
+ "level": 2,
+ "group": "security",
+ "shows": "one signature per nonce, ever: a second challenge on the same R is refused, and a refused proof burns the nonce",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "second sign: refused (KeyError); bad proof: refused (bad proof); retry: refused (KeyError)"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

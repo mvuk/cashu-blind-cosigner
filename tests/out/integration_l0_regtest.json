@@ -1,0 +1,35 @@
+{
+ "test": "integration_l0_regtest",
+ "level": 0,
+ "shows": "Groth16 gate as a real program coin: funded by arkoor, refused at 40k, tampered and redirected proofs refused, the valid proof co-signed and bob paid",
+ "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l0-20261106-081353.json",
+ "steps": [
+  "PASS prove-payment-to-bob (expect accept, got accept)",
+  "PASS fund-stock-key (expect accept, got accept)",
+  "PASS stock-engine-ceiling (expect refuse, got refuse)",
+  "PASS ceiling-is-the-reason (expect accept, got accept)",
+  "PASS fund-zk-key (expect accept, got accept)",
+  "PASS zk-coin-50000 (expect accept, got accept)",
+  "PASS tampered-proof (expect refuse, got refuse)",
+  "PASS zk-coin-unchanged-after-tamper (expect accept, got accept)",
+  "PASS redirect-to-evil (expect refuse, got refuse)",
+  "PASS zk-coin-unchanged-after-redirect (expect accept, got accept)",
+  "PASS evil-got-nothing (expect accept, got accept)",
+  "PASS valid-proof-to-bob (expect accept, got accept)",
+  "PASS bob-received-50000 (expect accept, got accept)",
+  "PASS zk-coin-spent (expect accept, got accept)",
+  "PASS engine-judged-the-bound-view (expect accept, got accept)"
+ ],
+ "passed": "15/15",
+ "verdict": {
+  "accepted": true,
+  "ms": 180882.91573524475,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true,
+  "scanned": []
+ },
+ "pass": true
+}
