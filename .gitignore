@@ -13,3 +13,8 @@ third_party/
 *_cpp/
 __pycache__/
 integration-frost/tools/prunesrv/prunesrv
+toolchain/ptau/part.*
+toolchain/ptau/*.log
+integration-mint/ark/route/build/
+integration-mint/ark/build/
+integration-mint/ark/dev/
