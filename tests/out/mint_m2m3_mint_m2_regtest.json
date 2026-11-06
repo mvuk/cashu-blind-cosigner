@@ -1,0 +1,29 @@
+{
+ "test": "mint_m2_regtest",
+ "level": "regtest",
+ "shows": "a real CDK mint mints and melts over the blind reserve; a drain without Q is refused",
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "receipt": "/Users/matthew/simplicityos-zk/integration-mint/m2m3/receipts/zk-mint-20261106-120814.json",
+ "run_passed": "25/25",
+ "passed": "13/13",
+ "steps": [
+  "PASS mint-up (expect accept, got accept)",
+  "PASS m2-mint-400k (expect accept, got accept)",
+  "PASS m2-minted-400k (expect accept, got accept)",
+  "PASS m2-reserve-holds-400k (expect accept, got accept)",
+  "PASS m2-reserve-recoverable (expect accept, got accept)",
+  "PASS m2-melt-100k-to-bob (expect accept, got accept)",
+  "PASS m2-melt-paid (expect accept, got accept)",
+  "PASS m2-bob-received-100k (expect accept, got accept)",
+  "PASS m2-alice-ecash-300k (expect accept, got accept)",
+  "PASS m2-reserve-300k (expect accept, got accept)",
+  "PASS m2-drain-refused (expect refuse, got refuse)",
+  "PASS m2-evil-got-nothing (expect accept, got accept)",
+  "PASS m2-reserve-unchanged (expect accept, got accept)"
+ ],
+ "pass": true,
+ "error": ""
+}

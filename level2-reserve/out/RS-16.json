@@ -1,0 +1,13 @@
+{
+ "case": "RS-16",
+ "what": "dust: melt 100 sat (under the 330 sat floor)",
+ "expect": "refuse",
+ "reserve_before": 600000,
+ "window_before": {
+  "melted": 250000,
+  "start": 1794003700
+ },
+ "result": "refuse",
+ "stage": "no proof exists",
+ "detail": "Error: Error: Assert Failed."
+}

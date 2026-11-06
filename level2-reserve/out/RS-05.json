@@ -1,0 +1,13 @@
+{
+ "case": "RS-05",
+ "what": "rug: sweep 50k to EVIL (not the cold vault)",
+ "expect": "refuse",
+ "reserve_before": 850000,
+ "window_before": {
+  "melted": 150000,
+  "start": 1794000000
+ },
+ "result": "refuse",
+ "stage": "no proof exists",
+ "detail": "Error: Error: Assert Failed."
+}

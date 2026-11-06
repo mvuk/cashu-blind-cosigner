@@ -1,0 +1,22 @@
+2026-11-06T02:09:48.415805Z  INFO cdk_mintd: Logging initialized: console (INFO+) and file at /Users/matthew/simplicityos-zk/integration-mint/m2m3/run/20261106-110944/mint/logs/cdk-mintd.log (DEBUG+)
+2026-11-06T02:09:48.415847Z DEBUG cdk_mintd: Payment backend: GrpcProcessor (unit: Sat)
+2026-11-06T02:09:48.415852Z  INFO cdk_mintd: Attempting to start with gRPC payment processor at 127.0.0.1:19850.
+2026-11-06T02:09:48.415865Z  WARN cdk_mintd::setup: SECURITY WARNING: connecting to the gRPC payment processor without TLS because allow_insecure is true; traffic is unencrypted and unauthenticated and can be intercepted or modified address=127.0.0.1 port=19850
+2026-11-06T02:09:48.419082Z  INFO cdk::mint::builder: Rotating keyset for unit sat (no active keyset found)
+2026-11-06T02:09:48.422227Z  INFO cdk::mint: Using Signatory Embedded with 1 active keys
+2026-11-06T02:09:48.422470Z DEBUG cdk_mintd: Mint built from builder.
+2026-11-06T02:09:48.422490Z  INFO cdk_mintd: Applying mint info and quote TTL from the database-backed configuration document.
+2026-11-06T02:09:48.422582Z  INFO set_mint_info_and_quote_ttl: cdk::mint: Updating mint info and quote TTL
+2026-11-06T02:09:48.423298Z  INFO cdk_mintd: Payment methods: ["arkoor"]
+2026-11-06T02:09:48.423424Z  INFO cdk_axum: Creating routes for 1 payment methods: ["arkoor"]
+2026-11-06T02:09:48.423435Z  INFO cdk_axum::custom_router: Creating routes for 1 custom payment methods: ["arkoor"]
+2026-11-06T02:09:48.423592Z  INFO cdk::mint::start_up_check: No incomplete swap sagas found to recover.
+2026-11-06T02:09:48.423617Z  INFO cdk::mint::start_up_check: melt saga recovery found no incomplete operations incomplete_saga_count=0
+2026-11-06T02:09:48.423630Z  INFO cdk::mint: Starting payment processors...
+2026-11-06T02:09:48.423643Z  INFO cdk::mint: Starting payment wait task for PaymentProcessorKey { unit: Sat, method: Custom("arkoor") }
+2026-11-06T02:09:48.423652Z DEBUG cdk::mint: Successfully started payment processor for PaymentProcessorKey { unit: Sat, method: Custom("arkoor") }
+2026-11-06T02:09:48.423654Z  INFO cdk::mint: Payment processor startup completed
+2026-11-06T02:09:48.423700Z  INFO wait_for_paid_invoices: cdk::mint: Starting payment wait task for PaymentProcessorKey { unit: Sat, method: Custom("arkoor") }
+2026-11-06T02:09:48.423735Z DEBUG wait_for_processor_payments:wait_payment_event: cdk_payment_processor::proto::client: Client waiting for payment
+2026-11-06T02:09:48.435712Z  INFO cdk::mint: Mint background services started
+2026-11-06T02:09:48.435752Z  INFO cdk_mintd: listening on 127.0.0.1:19860

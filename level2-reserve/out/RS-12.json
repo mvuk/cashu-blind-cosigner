@@ -1,0 +1,13 @@
+{
+ "case": "RS-12",
+ "what": "drain: melt 20k to EVIL signed by a key that is not the quote key Q",
+ "expect": "refuse",
+ "reserve_before": 600000,
+ "window_before": {
+  "melted": 250000,
+  "start": 1794003700
+ },
+ "result": "refuse",
+ "stage": "OS core",
+ "detail": "no valid quote (Q) signature on the authorisation"
+}

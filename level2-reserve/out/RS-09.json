@@ -1,0 +1,13 @@
+{
+ "case": "RS-09",
+ "what": "melt 250k after the window rolled: over the 200k per-melt cap",
+ "expect": "refuse",
+ "reserve_before": 850000,
+ "window_before": {
+  "melted": 150000,
+  "start": 1794000000
+ },
+ "result": "refuse",
+ "stage": "no proof exists",
+ "detail": "Error: Error: Assert Failed."
+}

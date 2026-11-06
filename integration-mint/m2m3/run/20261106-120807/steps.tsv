@@ -1,0 +1,25 @@
+mint-up	accept	accept	PASS	True == True 
+m2-mint-400k	accept	accept	PASS	{"ark_address":"bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3","balance_sat":400000,"minted_sat":400000,"quote":"01a1aed4-148a-708b-9c3b-0e4e1048d24d"} 
+m2-minted-400k	accept	accept	PASS	400000 == 400000 
+m2-reserve-holds-400k	accept	accept	PASS	400000 == 400000 
+m2-reserve-recoverable	accept	accept	PASS	{"status": "presigned", "locktime": 219, "amount_sat": 400000, "to": "bcrt1pezx6egpky4yyvu8uxup60g9drntxehfzr7auurp6r4fse3v74gts3srkkd"} 
+m2-melt-100k-to-bob	accept	accept	PASS	{"amount_sat":100000,"balance_sat":300000,"fee_paid_sat":0,"quote":"01a1aed4-2c94-70d7-8f5c-ebab98c3a570","state":"Paid"} 
+m2-melt-paid	accept	accept	PASS	Paid == Paid 
+m2-bob-received-100k	accept	accept	PASS	100000 == 100000 
+m2-alice-ecash-300k	accept	accept	PASS	300000 == 300000 
+m2-reserve-300k	accept	accept	PASS	300000 == 300000 
+m2-drain-refused	refuse	refuse	PASS	os-core: no valid quote (Q) signature on the authorisation 
+m2-evil-got-nothing	accept	accept	PASS	0 == 0 
+m2-reserve-unchanged	accept	accept	PASS	300000 == 300000 
+m3-melt-over-cap	refuse	refuse	PASS	reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed. 
+m3-refused-by-program	accept	accept	PASS	reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed. 
+m3-alice-ecash-kept	accept	accept	PASS	300000 == 300000 
+m3-reserve-unchanged	accept	accept	PASS	300000 == 300000 
+m3-melt-150k-in-window	accept	accept	PASS	{"amount_sat":150000,"balance_sat":150000,"fee_paid_sat":0,"quote":"01a1aed5-8627-7224-bcf7-93cc32f9cfef","state":"Paid"} 
+m3-bob-received-250k	accept	accept	PASS	250000 == 250000 
+m3-melt-over-velocity	refuse	refuse	PASS	reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed. 
+m3-reserve-150k	accept	accept	PASS	150000 == 150000 
+m3-alice-ecash-150k	accept	accept	PASS	150000 == 150000 
+m3-liabilities-from-mint-db	accept	accept	PASS	150000 == 150000 
+m3-sweep-below-liabilities	refuse	refuse	PASS	no-proof: no proof can exist: Error: Error: Assert Failed. 
+m3-reserve-still-covers-liabilities	accept	accept	PASS	150000 == 150000 

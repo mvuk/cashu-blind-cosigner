@@ -1,0 +1,50 @@
+{
+ "reserve": "m2m3-20261106-120807",
+ "requests": 22,
+ "other_reserves_requests": 0,
+ "routes": {
+  "/v1/reserve/info": 9,
+  "/v1/reserve/recovery": 1,
+  "/v1/reserve/commit": 6,
+  "/v1/reserve/sign": 3,
+  "/v1/reserve/cancel": 3
+ },
+ "secrets_searched": {
+  "melt destination": 2,
+  "liabilities": 44,
+  "payment txid": 4,
+  "melt/sweep amount": 55,
+  "reserve balance / change": 55,
+  "window state (melted in window)": 22,
+  "destination x-only key": 2
+ },
+ "hits": [
+  {
+   "line": 3,
+   "route": "/v1/reserve/recovery",
+   "secret": "liabilities",
+   "match": ": 400000}"
+  },
+  {
+   "line": 3,
+   "route": "/v1/reserve/recovery",
+   "secret": "liabilities",
+   "match": "801a060000000000"
+  },
+  {
+   "line": 3,
+   "route": "/v1/reserve/recovery",
+   "secret": "reserve balance / change",
+   "match": ": 400000}"
+  },
+  {
+   "line": 3,
+   "route": "/v1/reserve/recovery",
+   "secret": "reserve balance / change",
+   "match": "801a060000000000"
+  }
+ ],
+ "hits_total": 4,
+ "hits_on_spend_routes": 0,
+ "blind": true
+}

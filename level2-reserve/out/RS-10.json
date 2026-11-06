@@ -1,0 +1,53 @@
+{
+ "case": "RS-10",
+ "what": "sweep 100k to the cold vault after the window rolled; liabilities 650k (750k left)",
+ "expect": "accept",
+ "reserve_before": 850000,
+ "window_before": {
+  "melted": 150000,
+  "start": 1794000000
+ },
+ "prove_s": 1.2,
+ "views_match": true,
+ "program": {
+  "bitcoin_cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0",
+  "cost_mwu": "48958857",
+  "prog_bytes": 34209,
+  "wit_bytes": 18432
+ },
+ "engine": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 18.4
+ },
+ "libsecp256k1_verifies": true,
+ "hidden_tx_outputs": [
+  [
+   100000,
+   "51208caf0e62164efcbd3b08fc1358008125b07326555e4584ee7c3f75ce665ba170"
+  ],
+  [
+   750000,
+   "5120bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18"
+  ]
+ ],
+ "cosigner_saw": {
+  "R": "b19580321f9bed33e4aa1bb04a1aa441c0fbc9d98dab2a0b4264e2a0490ee62d",
+  "c": "b71ebad4a9780712f0e18235cd9af46e69decd2710f6dd4c4011b39578ec4160",
+  "s": "6409073c681f3fd996c0538fca22d2de5bd1f48ba2cad8303ebf29069aaad5e0",
+  "now": 1794003700,
+  "S_old": "185389811c98d6c0cdf6329719f8a6a961a7a6fa2fe05785d01e18303ccdbd3d",
+  "S_new": "199473dc0ba18a599193cb1f7ac31410518a0c5a4908a4fdda8406c1e4793fa3",
+  "Lc": "17d9ccd8367289d348c8316403d2c43e3dc92b348ce5c301b93cad91a28c1f97",
+  "Ac": "2fbdfc6ef508fd21fc407a44fb2f284b9825e3ed985effb84d2a10470bb6a029",
+  "path": 1,
+  "program_cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0"
+ },
+ "result": "accept",
+ "reserve_after": 750000,
+ "window_after": {
+  "melted": 100000,
+  "start": 1794003700
+ }
+}

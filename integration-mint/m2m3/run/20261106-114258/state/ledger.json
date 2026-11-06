@@ -1,0 +1,12 @@
+{
+ "deposited": 400000,
+ "melted": 0,
+ "events": [
+  {
+   "kind": "deposit",
+   "amount": 400000,
+   "quote": "01a1aec0-688f-7304-b326-c58d062cdf1b",
+   "t": 1793933210
+  }
+ ]
+}

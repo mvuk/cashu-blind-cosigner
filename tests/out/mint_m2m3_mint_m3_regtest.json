@@ -1,0 +1,61 @@
+{
+ "test": "mint_m3_regtest",
+ "level": "regtest",
+ "shows": "cap, velocity window and the liabilities floor enforced through the mint; co-signer blind",
+ "blindness": {
+  "hits": [
+   {
+    "line": 3,
+    "route": "/v1/reserve/recovery",
+    "secret": "liabilities",
+    "match": ": 400000}"
+   },
+   {
+    "line": 3,
+    "route": "/v1/reserve/recovery",
+    "secret": "liabilities",
+    "match": "801a060000000000"
+   },
+   {
+    "line": 3,
+    "route": "/v1/reserve/recovery",
+    "secret": "reserve balance / change",
+    "match": ": 400000}"
+   },
+   {
+    "line": 3,
+    "route": "/v1/reserve/recovery",
+    "secret": "reserve balance / change",
+    "match": "801a060000000000"
+   }
+  ],
+  "blind": true,
+  "requests": 22,
+  "routes": {
+   "/v1/reserve/info": 9,
+   "/v1/reserve/recovery": 1,
+   "/v1/reserve/commit": 6,
+   "/v1/reserve/sign": 3,
+   "/v1/reserve/cancel": 3
+  }
+ },
+ "receipt": "/Users/matthew/simplicityos-zk/integration-mint/m2m3/receipts/zk-mint-20261106-120814.json",
+ "run_passed": "25/25",
+ "passed": "12/12",
+ "steps": [
+  "PASS m3-melt-over-cap (expect refuse, got refuse)",
+  "PASS m3-refused-by-program (expect accept, got accept)",
+  "PASS m3-alice-ecash-kept (expect accept, got accept)",
+  "PASS m3-reserve-unchanged (expect accept, got accept)",
+  "PASS m3-melt-150k-in-window (expect accept, got accept)",
+  "PASS m3-bob-received-250k (expect accept, got accept)",
+  "PASS m3-melt-over-velocity (expect refuse, got refuse)",
+  "PASS m3-reserve-150k (expect accept, got accept)",
+  "PASS m3-alice-ecash-150k (expect accept, got accept)",
+  "PASS m3-liabilities-from-mint-db (expect accept, got accept)",
+  "PASS m3-sweep-below-liabilities (expect refuse, got refuse)",
+  "PASS m3-reserve-still-covers-liabilities (expect accept, got accept)"
+ ],
+ "pass": true,
+ "error": ""
+}

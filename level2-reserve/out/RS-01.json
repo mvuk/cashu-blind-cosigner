@@ -1,0 +1,53 @@
+{
+ "case": "RS-01",
+ "what": "melt 150k to the Lightning gateway; liabilities 700k (850k left)",
+ "expect": "accept",
+ "reserve_before": 1000000,
+ "window_before": {
+  "melted": 0,
+  "start": 1794000000
+ },
+ "prove_s": 1.6,
+ "views_match": true,
+ "program": {
+  "bitcoin_cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0",
+  "cost_mwu": "48958857",
+  "prog_bytes": 34195,
+  "wit_bytes": 18432
+ },
+ "engine": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 18.1
+ },
+ "libsecp256k1_verifies": true,
+ "hidden_tx_outputs": [
+  [
+   150000,
+   "51201c9c8486e7b61653016f60835c79115a13f28340311e99eae544db0f4f17510c"
+  ],
+  [
+   850000,
+   "5120bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18"
+  ]
+ ],
+ "cosigner_saw": {
+  "R": "f272949ba539af3e0342d7a08c69aa4512ce9e804eb0100f7b278b447206f98b",
+  "c": "652aa14c06fe2e458363e8f2614a240c241af7a6b6c06ef9ce36a87ab7625440",
+  "s": "4ec3b025bd2dbfb730b009c2a27afd4b7de5fb09da5b6144e56587ca3da4c193",
+  "now": 1794000060,
+  "S_old": "0fe6efdccaf1651a61d122707094ea2d016e46272d5cc9aebfa6009d14a77b08",
+  "S_new": "185389811c98d6c0cdf6329719f8a6a961a7a6fa2fe05785d01e18303ccdbd3d",
+  "Lc": "1da400ace00d180da346a875d490f55bce598087edac37bcf7033cf6f644569b",
+  "Ac": "04d6e7d4dcc9fbbab8399f23afdfea7206af5f0ef50950da95826da8fca59eb5",
+  "path": 0,
+  "program_cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0"
+ },
+ "result": "accept",
+ "reserve_after": 850000,
+ "window_after": {
+  "melted": 150000,
+  "start": 1794000000
+ }
+}

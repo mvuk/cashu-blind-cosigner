@@ -1,0 +1,10 @@
+{"event": "mint-quote", "quote": "01a1ae99-1cac-7533-b34f-e85512754b2b", "amount": 400000, "address": "stubark1reserve01a1ae991cac7533", "t": 1793930632.3988411}
+{"event": "deposit", "quote": "01a1ae99-1cac-7533-b34f-e85512754b2b", "amount": 400000, "t": 1793930633.409076}
+{"event": "melt-start", "quote": "01a1ae99-20eb-714c-b60f-830ddc335a12", "amount": 100000, "dest": "bob", "db_liab": 400000, "liab": 300000, "t": 1793930633.460414}
+{"event": "melt-paid", "quote": "01a1ae99-20eb-714c-b60f-830ddc335a12", "amount": 100000, "txid": "60e421ab5b77e16c2a6d26db8b129c13a45f8af178aaa119ff59c4ccfc6f289c", "secs": 200.0, "t": 1793930833.5067039}
+{"event": "melt-start", "quote": "01a1ae9c-2ebb-75bf-98a8-a487ce7bdae4", "amount": 250000, "dest": "bob", "db_liab": 300000, "liab": 50000, "t": 1793930833.6060522}
+{"event": "melt-failed", "quote": "01a1ae9c-2ebb-75bf-98a8-a487ce7bdae4", "amount": 250000, "reason": "{}", "secs": 0.0, "t": 1793930833.651569}
+{"event": "melt-start", "quote": "01a1ae9c-2f3c-706e-b9b0-124371ed098c", "amount": 150000, "dest": "bob", "db_liab": 300000, "liab": 150000, "t": 1793930833.7346392}
+{"event": "melt-failed", "quote": "01a1ae9c-2f3c-706e-b9b0-124371ed098c", "amount": 150000, "reason": "{}", "secs": 0.0, "t": 1793930833.777369}
+{"event": "melt-start", "quote": "01a1ae9c-2f82-7112-a668-0491d4f58b71", "amount": 100000, "dest": "bob", "db_liab": 300000, "liab": 200000, "t": 1793930833.8027442}
+{"event": "melt-failed", "quote": "01a1ae9c-2f82-7112-a668-0491d4f58b71", "amount": 100000, "reason": "{}", "secs": 0.0, "t": 1793930833.844634}

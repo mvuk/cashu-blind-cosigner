@@ -1,0 +1,13 @@
+{
+ "case": "RS-04",
+ "what": "rug: sweep 300k to the cold vault with liabilities 700k (550k left < 700k)",
+ "expect": "refuse",
+ "reserve_before": 850000,
+ "window_before": {
+  "melted": 150000,
+  "start": 1794000000
+ },
+ "result": "refuse",
+ "stage": "no proof exists",
+ "detail": "Error: Error: Assert Failed."
+}

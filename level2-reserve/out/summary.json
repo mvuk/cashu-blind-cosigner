@@ -1,0 +1,142 @@
+{
+ "pass": 17,
+ "of": 17,
+ "cases": [
+  {
+   "case": "RS-01",
+   "expect": "accept",
+   "result": "accept",
+   "stage": "signed",
+   "pass": true,
+   "what": "melt 150k to the Lightning gateway; liabilities 700k (850k left)"
+  },
+  {
+   "case": "RS-02",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "no proof exists",
+   "pass": true,
+   "what": "velocity: melt 200k more in the same hour (350k > 300k)"
+  },
+  {
+   "case": "RS-03",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "no proof exists",
+   "pass": true,
+   "what": "rug: melt 100k, but send the 750k change to EVIL instead of the reserve"
+  },
+  {
+   "case": "RS-04",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "no proof exists",
+   "pass": true,
+   "what": "rug: sweep 300k to the cold vault with liabilities 700k (550k left < 700k)"
+  },
+  {
+   "case": "RS-05",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "no proof exists",
+   "pass": true,
+   "what": "rug: sweep 50k to EVIL (not the cold vault)"
+  },
+  {
+   "case": "RS-06",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "engine",
+   "pass": true,
+   "what": "rug: L attests 700k, the mint proves with liabilities 0 to sweep 300k"
+  },
+  {
+   "case": "RS-07",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "OS core",
+   "pass": true,
+   "what": "stale liabilities: L signed 900 s ago"
+  },
+  {
+   "case": "RS-08",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "engine",
+   "pass": true,
+   "what": "rewind: prove from the genesis window state to dodge the 150k already melted"
+  },
+  {
+   "case": "RS-09",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "no proof exists",
+   "pass": true,
+   "what": "melt 250k after the window rolled: over the 200k per-melt cap"
+  },
+  {
+   "case": "RS-10",
+   "expect": "accept",
+   "result": "accept",
+   "stage": "signed",
+   "pass": true,
+   "what": "sweep 100k to the cold vault after the window rolled; liabilities 650k (750k left)"
+  },
+  {
+   "case": "RS-11",
+   "expect": "accept",
+   "result": "accept",
+   "stage": "signed",
+   "pass": true,
+   "what": "melt 150k in the new window; liabilities 500k (600k left; 250k \u2264 300k this hour)"
+  },
+  {
+   "case": "RS-12",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "OS core",
+   "pass": true,
+   "what": "drain: melt 20k to EVIL signed by a key that is not the quote key Q"
+  },
+  {
+   "case": "RS-13",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "engine",
+   "pass": true,
+   "what": "a quote Q signed for D1, replayed to pay EVIL"
+  },
+  {
+   "case": "RS-14",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "engine",
+   "pass": true,
+   "what": "a quote for 10k used to pay 40k"
+  },
+  {
+   "case": "RS-15",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "engine",
+   "pass": true,
+   "what": "a sweep signed by Q (a melt key) instead of the operator Op"
+  },
+  {
+   "case": "RS-16",
+   "expect": "refuse",
+   "result": "refuse",
+   "stage": "no proof exists",
+   "pass": true,
+   "what": "dust: melt 100 sat (under the 330 sat floor)"
+  },
+  {
+   "case": "RS-17",
+   "expect": "accept",
+   "result": "accept",
+   "stage": "signed",
+   "pass": true,
+   "what": "melt 30k to D1 under its quote; liabilities 400k (420k left; 280k \u2264 300k this hour)"
+  }
+ ]
+}

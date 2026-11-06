@@ -1,0 +1,43 @@
+cashu-simplicityos dev shell: see DEMOS.md
+
+[1m== 0. the reserve, the mint, wallets[0m
+STEP mint-up: expect accept, got accept -> PASS (True == True)
+
+[1m== M2.1 alice mints 400,000 sat of ecash by paying the reserve[0m
+STEP m2-mint-400k: expect accept, got accept -> PASS ({"ark_address":"bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3","balance_sat":400000,"minted_sat":400000,"quote":"01a1aec0-688f-7304-b326-c58d)
+STEP m2-minted-400k: expect accept, got accept -> PASS (400000 == 400000)
+STEP m2-reserve-holds-400k: expect accept, got accept -> PASS (400000 == 400000)
+STEP m2-reserve-recoverable: expect accept, got refuse -> FAIL ({"status": "refused", "reason": "unknown reserve"})
+
+[1m== M2.2 alice melts 100,000 sat to bob[0m
+STEP m2-melt-100k-to-bob: expect accept, got refuse -> FAIL ({"error":"Payment failed"})
+STEP m2-melt-paid: expect accept, got refuse -> FAIL (None != Paid)
+STEP m2-bob-received-100k: expect accept, got refuse -> FAIL (0 != 100000)
+STEP m2-alice-ecash-300k: expect accept, got refuse -> FAIL (400000 != 300000)
+STEP m2-reserve-300k: expect accept, got refuse -> FAIL (400000 != 300000)
+
+[1m== M2.3 someone with the reserve wallet pays themselves (no quote key): refused[0m
+STEP m2-drain-refused: expect refuse, got refuse -> PASS (os-core: unknown reserve)
+STEP m2-evil-got-nothing: expect accept, got accept -> PASS (0 == 0)
+STEP m2-reserve-unchanged: expect accept, got refuse -> FAIL (400000 != 300000)
+
+[1m== M3.1 a 250,000 sat melt is above the 200,000 cap: it fails, the ecash stays[0m
+STEP m3-melt-over-cap: expect refuse, got refuse -> PASS ({"error":"Payment failed"})
+STEP m3-refused-by-program: expect accept, got accept -> PASS (reserve refused (os-core): unknown reserve)
+STEP m3-alice-ecash-kept: expect accept, got refuse -> FAIL (400000 != 300000)
+STEP m3-reserve-unchanged: expect accept, got refuse -> FAIL (400000 != 300000)
+
+[1m== M3.2 velocity: 150,000 more fits the 300,000-per-hour window; another 100,000 does not[0m
+STEP m3-melt-150k-in-window: expect accept, got refuse -> FAIL ({"error":"Payment failed"})
+STEP m3-bob-received-250k: expect accept, got refuse -> FAIL (0 != 250000)
+STEP m3-melt-over-velocity: expect refuse, got refuse -> PASS ({"error":"Payment failed"})
+STEP m3-reserve-150k: expect accept, got refuse -> FAIL (400000 != 150000)
+STEP m3-alice-ecash-150k: expect accept, got refuse -> FAIL (400000 != 150000)
+
+[1m== M3.3 the operator sweeps 40,000 to the cold vault: refused, the reserve would fall below the mint's liabilities[0m
+STEP m3-liabilities-from-mint-db: expect accept, got refuse -> FAIL (400000 != 150000)
+STEP m3-sweep-below-liabilities: expect refuse, got refuse -> PASS (os-core: unknown reserve)
+STEP m3-reserve-still-covers-liabilities: expect accept, got refuse -> FAIL (400000 != 150000)
+
+[1m== summary[0m
+FAIL m2m3: 10/25 steps (/Users/matthew/simplicityos-zk/integration-mint/m2m3/receipts/zk-mint-20261106-114645.json)

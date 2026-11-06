@@ -1,0 +1,19 @@
+--- 12:08:19 ('address',) rc=0
+I1106 12:08:18.900357 5625796 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(11, generation: 1)
+I1106 12:08:18.900398 5625796 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(6, generation: 1)
+--- 12:08:21 ('receive', '--amount') rc=0
+I1106 12:08:19.592600 5625928 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(11, generation: 1)
+I1106 12:08:19.592644 5625928 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(6, generation: 1)
+address bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3
+--- 12:09:01 ('pay', '--path') rc=0
+I1106 12:08:23.071315 5626607 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(11, generation: 1)
+I1106 12:08:23.071360 5626607 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(6, generation: 1)
+--- 12:09:48 ('pay', '--path') rc=3
+I1106 12:09:44.017638 5630892 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(11, generation: 1)
+I1106 12:09:44.017672 5630892 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(6, generation: 1)
+--- 12:10:30 ('pay', '--path') rc=0
+I1106 12:09:51.540363 5631627 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(11, generation: 1)
+I1106 12:09:51.540442 5631627 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(6, generation: 1)
+--- 12:10:34 ('pay', '--path') rc=3
+I1106 12:10:30.860450 5633459 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(11, generation: 1)
+I1106 12:10:30.860497 5633459 ev_poll_posix.cc:593] FD from fork parent still in poll list: fd(6, generation: 1)

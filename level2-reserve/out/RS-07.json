@@ -1,0 +1,13 @@
+{
+ "case": "RS-07",
+ "what": "stale liabilities: L signed 900 s ago",
+ "expect": "refuse",
+ "reserve_before": 850000,
+ "window_before": {
+  "melted": 150000,
+  "start": 1794000000
+ },
+ "result": "refuse",
+ "stage": "OS core",
+ "detail": "L's record is 900 s old (limit 600 s)"
+}

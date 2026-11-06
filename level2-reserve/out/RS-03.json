@@ -1,0 +1,13 @@
+{
+ "case": "RS-03",
+ "what": "rug: melt 100k, but send the 750k change to EVIL instead of the reserve",
+ "expect": "refuse",
+ "reserve_before": 850000,
+ "window_before": {
+  "melted": 150000,
+  "start": 1794000000
+ },
+ "result": "refuse",
+ "stage": "no proof exists",
+ "detail": "Error: Error: Assert Failed."
+}

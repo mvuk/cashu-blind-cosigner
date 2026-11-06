@@ -1,0 +1,17 @@
+[zk-arkoor-processor] listening on 127.0.0.1:19850; blind pay via /Users/matthew/simplicityos-zk/integration-mint/m2m3/stub_blindpay.py
+I1106 11:07:47.296165 5452236 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1106 11:07:47.332514 5452236 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] mint quote 01a1ae9c-b25f-71f2-a681-3d52f9236bcb: 400000 sat to stubreserve1
+[zk-arkoor-processor] deposit 01a1ae9c-b25f-71f2-a681-3d52f9236bcb: 400000 sat landed in the reserve
+[zk-arkoor-processor] melt 01a1ae9c-b6bd-77b1-af98-2a29616101f7: 100000 sat to bob; liabilities 400000 in the DB, 300000 after this melt
+I1106 11:07:48.423414 5452416 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae9c-b6bd-77b1-af98-2a29616101f7: PAID 100000 sat, txid d75f483f89f6e0d1adc2a609f640d68b0f2891efcb81f68be0310e585b76e93c (3 s)
+[zk-arkoor-processor] melt 01a1ae9c-c2fd-7729-9798-e22236c00e73: 250000 sat to bob; liabilities 300000 in the DB, 50000 after this melt
+I1106 11:07:51.558779 5452646 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae9c-c2fd-7729-9798-e22236c00e73 FAILED (program refused): program refused (no-proof): program refused: no proof possible (melt 250000 > cap 200000)
+[zk-arkoor-processor] melt 01a1ae9c-cf34-7090-aab7-83eea13805db: 150000 sat to bob; liabilities 300000 in the DB, 150000 after this melt
+I1106 11:07:54.685372 5452983 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae9c-cf34-7090-aab7-83eea13805db: PAID 150000 sat, txid 5a7a4588f98a481790639a039553d6a9243b76116ad1bf725e0aae9f07afcb32 (3 s)
+[zk-arkoor-processor] melt 01a1ae9c-db37-73e8-942c-568995c71d1a: 100000 sat to bob; liabilities 150000 in the DB, 50000 after this melt
+I1106 11:07:57.763247 5453189 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae9c-db37-73e8-942c-568995c71d1a FAILED (program refused): program refused (no-proof): program refused: no proof possible (window 350000 > 300000)

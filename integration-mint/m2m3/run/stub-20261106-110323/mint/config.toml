@@ -1,0 +1,22 @@
+[info]
+url = "http://127.0.0.1:19860/"
+listen_host = "127.0.0.1"
+listen_port = 19860
+mnemonic = "env:CDK_MINTD_MNEMONIC"
+
+[mint_info]
+name = "simplicityos-zk demo mint"
+description = "reserve under the blind ZK reserve program (regtest)"
+
+[database]
+engine = "sqlite"
+
+[payment_backend]
+backend = "grpcprocessor"
+unit = "sat"
+
+[grpc_processor]
+supported_units = ["sat"]
+address = "127.0.0.1"
+port = 19850
+allow_insecure = true

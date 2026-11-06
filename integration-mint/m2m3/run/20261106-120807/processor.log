@@ -1,0 +1,16 @@
+[zk-arkoor-processor] listening on 127.0.0.1:19850; blind pay via /Users/matthew/simplicityos-zk/integration-mint/blindpay.sh
+I1106 12:08:19.591285 5625684 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] mint quote 01a1aed4-148a-708b-9c3b-0e4e1048d24d: 400000 sat to bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3
+[zk-arkoor-processor] deposit 01a1aed4-148a-708b-9c3b-0e4e1048d24d: 400000 sat landed in the reserve
+[zk-arkoor-processor] melt 01a1aed4-2c94-70d7-8f5c-ebab98c3a570: 100000 sat to bcrt1p9wk4fcmhnlf8uqhk98qqynksuv7lfypmy3yr4dapgph9vchnpsyqx5yhsm; liabilities 400000 in the DB, 300000 after this melt
+I1106 12:08:23.069802 5626590 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1aed4-2c94-70d7-8f5c-ebab98c3a570: PAID 100000 sat, txid 2cc079aacad16615d876f911a8ccfd333d466b6e9878b7144a29e09d02f81124 (39 s)
+[zk-arkoor-processor] melt 01a1aed5-68bd-705d-b148-046cbc8495a9: 250000 sat to bcrt1p9wk4fcmhnlf8uqhk98qqynksuv7lfypmy3yr4dapgph9vchnpsyqx5yhsm; liabilities 300000 in the DB, 50000 after this melt
+I1106 12:09:44.016065 5630869 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1aed5-68bd-705d-b148-046cbc8495a9 FAILED: reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed.
+[zk-arkoor-processor] melt 01a1aed5-8627-7224-bcf7-93cc32f9cfef: 150000 sat to bcrt1p9wk4fcmhnlf8uqhk98qqynksuv7lfypmy3yr4dapgph9vchnpsyqx5yhsm; liabilities 300000 in the DB, 150000 after this melt
+I1106 12:09:51.538387 5631610 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1aed5-8627-7224-bcf7-93cc32f9cfef: PAID 150000 sat, txid ac89eaf5c63c6383f5305b3af5ee18c31f162ae46de695841fb0f0b443664538 (39 s)
+[zk-arkoor-processor] melt 01a1aed6-1fc1-7060-99d1-cd3659e95576: 100000 sat to bcrt1p9wk4fcmhnlf8uqhk98qqynksuv7lfypmy3yr4dapgph9vchnpsyqx5yhsm; liabilities 150000 in the DB, 50000 after this melt
+I1106 12:10:30.859023 5633442 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1aed6-1fc1-7060-99d1-cd3659e95576 FAILED: reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed.
