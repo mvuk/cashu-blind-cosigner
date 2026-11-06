@@ -26,10 +26,21 @@ export BITCOIND_EXEC=$(command -v bitcoind)
 export BITCOIN_CLI_EXEC=$(command -v bitcoin-cli)
 export POSTGRES_BINS=$(dirname "$(command -v postgres)")
 QS
-if [[ ! -x "$INT/build/target/demos/release/demo-cosigner" || "$INT/overlay/cosigner/zk_engine.rs" -nt "$INT/build/target/demos/release/demo-cosigner" ]]; then
+if [[ ! -x "$INT/build/target/demos/release/demo-cosigner" || "$INT/overlay/cosigner/blind.rs" -nt "$INT/build/target/demos/release/demo-cosigner" || "$INT/overlay/cosigner/zk_engine.rs" -nt "$INT/build/target/demos/release/demo-cosigner" ]]; then
 	until mkdir "$HOME/simplicityos-zk/.heavy.lock" 2>/dev/null; do echo "waiting for .heavy.lock"; sleep 20; done
-	trap 'rmdir "$HOME/simplicityos-zk/.heavy.lock"' EXIT
 	(cd "$INT/build/shepherd/plugins/shepherd-demos/harness/cosigner" && PATH=$RUST_1_98_BIN:$PATH CARGO_NET_GIT_FETCH_WITH_CLI=true \
 		CARGO_TARGET_DIR="$INT/build/target/demos" cargo build --release --offline 2>&1 | grep -E "^error|Finished" | tail -3)
+	rmdir "$HOME/simplicityos-zk/.heavy.lock"
 fi
+# Level 2 wallet side: the custody overlay on a scratch hub copy, and the driver built against it
+"$INT/overlay/wallet/apply.sh"
+if [[ ! -x "$INT/build/target/demos/debug/sdemo" || "$INT/overlay/wallet/apply.sh" -nt "$INT/build/target/demos/debug/sdemo" ]]; then
+	until mkdir "$HOME/simplicityos-zk/.heavy.lock" 2>/dev/null; do echo "waiting for .heavy.lock"; sleep 20; done
+	(cd "$INT/build/shepherd/plugins/shepherd-demos/harness/driver" && CARGO_NET_GIT_FETCH_WITH_CLI=true \
+		CARGO_TARGET_DIR="$INT/build/target/demos" cargo build --offline 2>&1 | grep -E "^error|Finished" | tail -3)
+	rmdir "$HOME/simplicityos-zk/.heavy.lock"
+fi
+[[ -x "$INT/tools/prunesrv/target/release/prunesrv" ]] || (cd "$INT/tools/prunesrv" && cargo build --release --offline 2>&1 | tail -1)
+# Level 2 circuits (pinned to this co-signer's root key and this captaind's key; ~10 min each under the lock):
+#   l2/gen_tables.py <K> <A>; l2/setup.sh; l2/setup_own.sh   (run from ~/simplicityos-zk's nix shell)
 "$INT/build/target/demos/release/demo-cosigner" engines --engines simplicityos-zk

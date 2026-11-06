@@ -1,0 +1,37 @@
+{
+ "test": "integration_l2_blind_regtest",
+ "level": 2,
+ "shows": "blind co-signing end to end on regtest: real VTXO payment, co-signer never receives tx/outputs/amounts",
+ "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l2blind-20261106-104924.json",
+ "steps": [
+  "PASS fund-blind-coin (expect accept, got accept)",
+  "PASS blind-coin-50000 (expect accept, got accept)",
+  "PASS tampered-proof (expect refuse, got refuse)",
+  "PASS coin-unchanged-after-tamper (expect accept, got accept)",
+  "PASS redirect-to-evil (expect refuse, got refuse)",
+  "PASS redirect-has-no-proof (expect accept, got accept)",
+  "PASS coin-unchanged-after-redirect (expect accept, got accept)",
+  "PASS evil-got-nothing (expect accept, got accept)",
+  "FAIL blind-payment-to-employee (expect accept, got refuse)",
+  "FAIL employee-received-50000 (expect accept, got refuse)",
+  "FAIL blind-coin-spent (expect accept, got refuse)",
+  "FAIL every-cosigner-signature-blind (expect accept, got refuse)",
+  "PASS no-non-blind-cosigner-requests-during-payment (expect accept, got accept)",
+  "PASS cosigner-never-received-tx-outputs-amounts (expect accept, got accept)",
+  "PASS concurrent-nonce-refused (expect accept, got accept)",
+  "PASS restart-open-session-refused (expect accept, got accept)",
+  "PASS used-session-replay-refused (expect accept, got accept)"
+ ],
+ "passed": "13/17",
+ "verdict": {
+  "accepted": false,
+  "ms": 488749.11403656006,
+  "error": "blind-payment-to-employee; employee-received-50000; blind-coin-spent; every-cosigner-signature-blind"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true,
+  "scanned": "6 requests, 318926 bytes: ['/v1/blind/commit', '/v1/blind/sign']"
+ },
+ "pass": false
+}

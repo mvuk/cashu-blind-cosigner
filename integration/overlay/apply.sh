@@ -14,6 +14,7 @@ SHEP="${SHEPHERD_DIR:-$HERE/../build/shepherd}"
 DEMOS="$SHEP/plugins/shepherd-demos"
 [[ -d "$DEMOS/harness/cosigner" ]] || { echo "no scratch shepherd at $SHEP (run integration/setup.sh)" >&2; exit 1; }
 cp "$HERE/cosigner/zk_engine.rs" "$DEMOS/harness/cosigner/src/zk_engine.rs"
+cp "$HERE/cosigner/blind.rs" "$DEMOS/harness/cosigner/src/blind.rs"
 python3 - "$DEMOS" <<'PY'
 import sys, json, pathlib
 demos = pathlib.Path(sys.argv[1])
@@ -36,6 +37,19 @@ once(m, '"simplicityos-zk" =>', '\t\t"simplicityos" => shepherd_simplicityos::en
      '\t\t// simplicityos-zk: the stock engines (unchanged, 40,000 WU) plus the ZK tier (60,000 WU, own id)\n'
      '\t\t"simplicityos-zk" => shepherd_simplicityos::engines().into_iter()\n'
      '\t\t\t.chain([Box::new(zk_engine::SimplicityBtcZk) as Box<dyn Engine>]).collect(),\n')
+# Level 2: the blind tier engine in the same set, the blind routes and the request log on `single`
+once(m, "mod blind;", "mod zk_engine; // simplicityos-zk: the ZK cost tier\n",
+     "mod zk_engine; // simplicityos-zk: the ZK cost tier\nmod blind; // simplicityos-zk: Level 2 blind co-signing route\n")
+once(m, "SimplicityBtcZkBlind) as Box", ".chain([Box::new(zk_engine::SimplicityBtcZk) as Box<dyn Engine>]).collect(),",
+     ".chain([Box::new(zk_engine::SimplicityBtcZk) as Box<dyn Engine>, Box::new(zk_engine::SimplicityBtcZkBlind) as Box<dyn Engine>]).collect(),")
+once(m, "blind::router(", "\tserve(facade_router(facade).merge(engine_router(eval_registry)), &args.need(\"--listen\")?).await\n}",
+     "\t// simplicityos-zk: the blind route (needs ZK_BLIND_STORE) and the verbatim request log (ZK_RECV_LOG)\n"
+     "\tlet mut router = facade_router(facade).merge(engine_router(eval_registry.clone()));\n"
+     "\tif std::env::var(\"ZK_BLIND_STORE\").is_ok() {\n"
+     "\t\trouter = router.merge(blind::router(blind::BlindState::new(root, eval_registry)?));\n"
+     "\t}\n"
+     "\tlet router = router.layer(axum::middleware::from_fn(blind::log_requests));\n"
+     "\tserve(router, &args.need(\"--listen\")?).await\n}")
 cj = demos / "harness/cells.json"
 cells = json.loads(cj.read_text())
 if "zk-off" not in cells["cells"]:

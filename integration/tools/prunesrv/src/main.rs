@@ -75,6 +75,15 @@ fn main() {
         let t = Instant::now();
         let reply = if f.len() == 1 && f[0] == "ping" {
             "{\"ok\":true}".to_string()
+        } else if f.len() == 2 && f[0] == "cmr" {
+            // the commitment CMR of a program, without a witness (it does not depend on one)
+            match programs.get(f[1]) {
+                Some(forest) => simplicity::types::Context::with_context(|ctx| match forest.to_witness_node(&ctx, &HashMap::new()) {
+                    Some(n) => format!("{{\"cmr\":\"{}\"}}", n.cmr()),
+                    None => "{\"error\":\"no main\"}".to_string(),
+                }),
+                None => serde_json::json!({"error": format!("unknown program {}", f[1])}).to_string(),
+            }
         } else if f.len() != 4 {
             "{\"error\":\"request: <name> <witness.json> <tx.json> <out-prefix>\"}".to_string()
         } else if let Some(forest) = programs.get(f[0]) {

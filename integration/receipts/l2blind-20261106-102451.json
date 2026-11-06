@@ -1,0 +1,193 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "FAIL",
+ "DEMO_ID": "l2blind",
+ "CELL": "zk-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19739",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19704",
+ "steps": [
+  {
+   "step": "fund-blind-coin",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1p97umjd3zqqpwg8alp2xhvy2432gk52gnetrayljcqg6mdtvz7pwmdsfgdf5ps0f52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymnqwf0wfjkxetfwejs3d4nn4\",\"amount_sat\":50000,\"key\":\"02e41fbf0a8d7611558a916a2913cac7d27e580235b6ad82f05db6c1286a68183d\",\"mode\":\"Joint\",\"program_id\":\"d10a958445638b7136559a419309b7b70b8c6775547c74c8331191b5f67ef24d\",\"vtxo\":\"35a283530318663f1b31cfc202a317dc9e5ce40d05c242a6bf4e087d528da60f:0\",\"vtxos\":[\"35a283530318663f1b31cfc202a317dc9e5ce40d05c242a6bf4e087d528da60f:0\"]} "
+  },
+  {
+   "step": "blind-coin-50000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "tampered-proof",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"Failed to cosign vtxos: signer refused the request: blind co-signing refused: co-signer: proof refused: no partial signature (Ok(Verdict { decision: Refuse(\\\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\\\"), cost: 48959000 }))\"} "
+  },
+  {
+   "step": "coin-unchanged-after-tamper",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "redirect-to-evil",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: blind co-signing refused: no proof possible: the checkpoint transaction is outside the committed policy (no co-signer request made)\"} "
+  },
+  {
+   "step": "redirect-has-no-proof",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "witness generation failed "
+  },
+  {
+   "step": "coin-unchanged-after-redirect",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "blind-payment-to-employee",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: blind co-signing refused: co-signer: ROS guard: a nonce is already open for this key and stage (session d55b549a4ffd22abc5ed07ed55eff958f806b80c7a9c0b93a1a4c267d7e50786); one open nonce per key and stage\"} "
+  },
+  {
+   "step": "employee-received-50000",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 50000 "
+  },
+  {
+   "step": "blind-coin-spent",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "50000 != 0 "
+  },
+  {
+   "step": "two-blind-signatures",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 blind sessions "
+  },
+  {
+   "step": "cosigner-never-received-tx-outputs-amounts",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"requests_scanned\": 4, \"routes\": [\"/v1/blind/commit\", \"/v1/finish\", \"/v1/info\", \"/v1/prepare\"], \"bytes_scanned\": 3222, \"searched\": [\"dest_spk\"], \"hits\": [], \"blind\": true} "
+  },
+  {
+   "step": "concurrent-nonce-refused",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "first: {\"http\": 409, \"error\": \"ROS guard: a nonce is already open for this key and stage (session d55b549a4ffd22abc5ed07ed55eff958f806b80c7a9c0b93a1a4c267d7e50786); one open nonce per key and stage\", \"protocol\": \"simplicityos-zk/blind/1\"} | second: {\"http\": 409, \"error\": \"ROS guard: a nonce is already open for this key and stage (session d55b549a4ffd22abc5ed07ed55eff958f806b80c7a9c0b93a1a4c267d7e50786); one open nonce per key and stage\", \"protocol\": \"simplicityos-zk/blind/1\"} "
+  },
+  {
+   "step": "restart-open-session-refused",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "{\"http\": 403, \"error\": \"unknown session\", \"protocol\": \"simplicityos-zk/blind/1\"} "
+  },
+  {
+   "step": "used-session-replay-refused",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "{\"http\": 403, \"error\": \"unknown session\", \"protocol\": \"simplicityos-zk/blind/1\"} "
+  }
+ ],
+ "facts": {
+  "run_dir": "/Users/matthew/simplicityos-zk/integration/build/runs/l2blind-20261106-102451",
+  "engine_zk_blind": "9becba1343657a92b38c5e179d920b7dacdb298ce7a0490351a38de9d3fd76b2",
+  "funder_board": "c45fce30cc594d14825034922cc7b5610a1ec1b54ba59c3ab213fdfa91fd85a3",
+  "server_pubkey": "03f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c88136",
+  "verifier_cmr": "2fe77c755a710b4863163dd2ef370ccfdef6cc00abc59cee8b942f46f5cd3534",
+  "policy_commitment_C": "0677796b6fc8d3215a47633f0defd92a36a2533dd047f81583712fa02e058b55",
+  "program_id": "d10a958445638b7136559a419309b7b70b8c6775547c74c8331191b5f67ef24d",
+  "cosigner_said_tampered": {
+   "accepted": false,
+   "op": "blind/sign",
+   "session": "bf71ed22741982f4d79d8b26c07bbbc8f8d624760d0cc2a9477fa3744a099a35",
+   "verdict": "Ok(Verdict { decision: Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"), cost: 48959000 })",
+   "view_outputs_hash": "6b97b57cd1ec7e12c6d66ae61916ec3c9005f5c0e0c71a9503c4c4f3f18b96cf"
+  },
+  "blind_sessions": [],
+  "received_scan": {
+   "requests_scanned": 4,
+   "routes": [
+    "/v1/blind/commit",
+    "/v1/finish",
+    "/v1/info",
+    "/v1/prepare"
+   ],
+   "bytes_scanned": 3222,
+   "searched": [
+    "dest_spk"
+   ],
+   "hits": [],
+   "blind": true
+  },
+  "cosigner_requests_during_payment": [
+   {
+    "path": "/v1/info",
+    "bytes": 0,
+    "body": ""
+   },
+   {
+    "path": "/v1/prepare",
+    "bytes": 2248,
+    "body": "{\"protocol\":\"ark-cosign/1\",\"signing\":{\"mode\":\"joint\",\"key\":{\"program\":{\"evaluator\":\"9becba1343657a92b38c5e179d920b7dacdb298ce7a0490351a38de9d3fd76b2\",\"program\":[47,231,124,117,90,113,11,72,99,22,61,210,239,55,12,207,222,246,204,0,171,197,156,238,139,148,47,70,245,205,53,52],\"parameters\":[0,20,72,209,218,88,36,114,244,170,228,85,148,249,117,22,94,121,139,21,234,40]},\"root\":\"tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP\",\"user_pubkey\":\"03e55c9d6f00fc17a4f1c82649d437346cf89831c43abfcb3127e87deb63cc181d\"},\"action\":{\"type\":\"ownership\",\"request\":{\"input\":\"020050c30000000000006802000003f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c881360c00a385fd91fafd13b23a9ca54bb5c11e0a61b5c72c92345082144d59cc30ce5fc40000000003010202f23381f9dc14fb28f12e4b9f3849ad387785782f9f997c2df3e536527a703df903f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c881368929846564e287ce92ed1a9711beb48587e754dd71b190aeb9289fe16d403542e4abdf65f25d3856041c82af435cb2876e4175f3e0b41683ec86e1c8ef68d73e01000000000000000000020102f23381f9dc14fb28f12e4b9f3849ad387785782f9f997c2df3e536527a703df95eba40f8fb5019219a66f3d878bde190d2c4eb6199c133f76ab3420e062c5e417d3299846a196030ed59f88b194060f2538c86ee1a0e3c001b5c8624f05a3cd395e32f8a373eefc363a2fe1368965b2729f968f90e41e47608caae42f1435270030098ab020000000000225120c7b8607e68ca1d01c92336d856ce8f8ef724a30409ab8000914d04e2e7fafb4098ab020000000000225120c7b8607e68ca1d01c92336d856ce8f8ef724a30409ab8000"
+   },
+   {
+    "path": "/v1/finish",
+    "bytes": 146,
+    "body": "{\"protocol\":\"ark-cosign/1\",\"session\":\"a887a232924a86c8f33d6ba6a7dad2c0dcb2a66930b911e5009b103f12c3c8a2\",\"server_nonce\":null,\"server_partial\":null}"
+   },
+   {
+    "path": "/v1/blind/commit",
+    "bytes": 828,
+    "body": "{\"protocol\": \"simplicityos-zk/blind/1\", \"key\": {\"program\": {\"evaluator\": \"9becba1343657a92b38c5e179d920b7dacdb298ce7a0490351a38de9d3fd76b2\", \"parameters\": [0, 20, 72, 209, 218, 88, 36, 114, 244, 170, 228, 85, 148, 249, 117, 22, 94, 121, 139, 21, 234, 40], \"program\": [47, 231, 124, 117, 90, 113, 11, 72, 99, 22, 61, 210, 239, 55, 12, 207, 222, 246, 204, 0, 171, 197, 156, 238, 139, 148, 47, 70, 245, 205, 53, 52]}, \"root\": \"tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP\", \"user_pubkey\": \"03e55c9d6f00fc17a4f1c82649d437346cf89831c43abfcb3127e87deb63cc181d\"}, \"server\": \"03f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c88136\", \"exit_delta\": 12, \"expiry\": 616, \"stage\": \"vtxo\", \"com\": \"0f3dcdd3146bb1127cb6370d172ff3a803988c476361dcc3fef415440e81ad10\"}"
+   }
+  ],
+  "nonce_store": "7 session records in /Users/matthew/simplicityos-zk/integration/build/blind-store"
+ },
+ "passed": 9,
+ "total": 16,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19704",
+  "bitcoind_rpc": "http://127.0.0.1:19700",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-06T09:32:08+0900"
+ },
+ "finished_at": "2026-11-06T10:27:04+0900"
+}

@@ -117,3 +117,76 @@ impl Engine for SimplicityBtcZk {
 		out
 	}
 }
+
+// ---------------------------------------------------------------------------------------------------
+// Level 2: the blind tier. Same C engine and ceiling. A program under this id is co-signed only:
+//  - on a BLIND VIEW (built by the OS core's blind route, never by the client): the Groth16 verifier in the
+//    witness envelope must accept (its outputs_hash binding ties the proof to the view), or
+//  - on a transaction that pays ONLY the recovery script committed in the program's parameters (the
+//    pre-signed recovery claim at funding time), with no evidence needed.
+// Any other view (an ordinary /v1 spend of a real arkoor transaction) is refused: blind coins move only
+// through the blind route.
+
+pub const ZK_BLIND_ENGINE_TAG: &[u8] = b"SimplicityOS/Engine/v1-simplicity-btc/zk-blind";
+pub const ZK_BLIND_ENGINE_DESCRIPTION: &[u8] =
+	b"libsimplicity C @3f0bb69 Bitcoin application; jets=Bitcoin; static ceiling 60000 WU; views: blind view (OP_RETURN OP_PUSHDATA2 257) -> Groth16 verifier envelope; otherwise only outputs paying parameters (the committed recovery spk) or the P2A anchor";
+
+pub const P2A_SPK: &[u8] = &[0x51, 0x02, 0x4e, 0x73];
+
+#[derive(Clone, Copy, Debug, Default)]
+pub struct SimplicityBtcZkBlind;
+
+/// The blind view's only output script, if `tx` is a blind view.
+pub fn blind_view_spk(tx: &[u8]) -> Option<Vec<u8>> {
+	use bitcoin::consensus::Decodable;
+	let t = bitcoin::Transaction::consensus_decode(&mut &tx[..]).ok()?;
+	if t.output.len() != 1 || t.output[0].value.to_sat() != 0 { return None; }
+	let spk = t.output[0].script_pubkey.as_bytes();
+	(spk.len() == 261 && spk[..4] == [0x6a, 0x4d, 0x01, 0x01]).then(|| spk.to_vec())
+}
+
+impl Engine for SimplicityBtcZkBlind {
+	fn info(&self) -> EngineInfo {
+		EngineInfo {
+			id: EngineId::tagged(ZK_BLIND_ENGINE_TAG, ZK_BLIND_ENGINE_DESCRIPTION),
+			name: "simplicity-btc-zk-blind",
+			version: "simplicityos-zk integration overlay; level 2 blind tier",
+			interface: INTERFACE,
+			cost: CostModel::StaticBound { unit: "milliweight", ceiling: ZK_CEILING_MWU },
+		}
+	}
+
+	fn static_cost_bound(&self, program: &ProgramCommitment, witness: &[u8]) -> Result<Option<u64>, EngineError> {
+		expect_engine(self, program)?;
+		if witness.is_empty() { return Ok(None); }
+		match btc::cost_bound_btc(&cmr_of(program)?, witness) {
+			Ok(c) => Ok(Some(c)),
+			Err(_) => Ok(None),
+		}
+	}
+
+	fn evaluate(&self, program: &ProgramCommitment, view: &ArkView, witness: &[u8]) -> Result<Verdict, EngineError> {
+		expect_engine(self, program)?;
+		let cmr = cmr_of(program)?;
+		let t = Instant::now();
+		let out = if blind_view_spk(&view.tx).is_some() {
+			// the Groth16 verifier, exactly as the ZK tier
+			let inner = ProgramCommitment::new(SimplicityBtcZk.info().id, program.program.clone(), program.parameters.clone())
+				.map_err(|e| EngineError::Malformed(e.to_string()))?;
+			SimplicityBtcZk.evaluate(&inner, view, witness)
+		} else {
+			use bitcoin::consensus::Decodable;
+			let tx = bitcoin::Transaction::consensus_decode(&mut &view.tx[..]).map_err(|e| EngineError::Malformed(e.to_string()))?;
+			let recovery = &program.parameters;
+			let pays_recovery = tx.output.iter().any(|o| o.script_pubkey.as_bytes() == &recovery[..]);
+			let only = tx.output.iter().all(|o| o.script_pubkey.as_bytes() == &recovery[..] || o.script_pubkey.as_bytes() == P2A_SPK);
+			Ok(if !recovery.is_empty() && pays_recovery && only {
+				Verdict::accept(0)
+			} else {
+				Verdict::refuse("blind program: only blind views (the blind route) or claims to the committed recovery script", 0)
+			})
+		};
+		dump(view, witness, &cmr, &out, t.elapsed().as_secs_f64() * 1000.0);
+		out
+	}
+}

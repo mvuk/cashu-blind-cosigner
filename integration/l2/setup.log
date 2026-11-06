@@ -1,0 +1,3038 @@
+[32mtemplate instances[0m: 332
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->Secp256k1PointOnCurve
+        ->CheckCubicModPIsZero
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->prod_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->secp256k1_addunequal_func
+          ->long_sub_mod_p
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->AddUnequalCubicConstraint
+          ->CheckCubicModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+            ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->ECDSAPrivToPub
+        ->Secp256k1AddUnequal
+         ->Secp256k1PointOnLine
+          ->CheckQuadraticModPIsZero
+           ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":265:4
+    [0m[34m│[0m
+[0m[34m265[0m [0m[34m│[0m    [0m[33mvar norm_a[200] = long_scalar_mult(n, k + 1, scale, a)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":267:4
+    [0m[34m│[0m
+[0m[34m267[0m [0m[34m│[0m    [0m[33mvar norm_b[200] = long_scalar_mult(n, k, scale, b)[0m;
+    [0m[34m│[0m    [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+          ->short_div
+
+[0m[1m[38;5;11mwarning[T3001][0m[1m: Typing warning: Mismatched dimensions, assigning to an array an expression of smaller length, the remaining positions are not modified. Initially all variables are initialized to 0.
+  Expected length: 200, given 100[0m
+    [0m[34m┌─[0m "/Users/matthew/simplicityos-zk/vendor/circom-ecdsa/circuits/bigint_func.circom":222:9
+    [0m[34m│[0m
+[0m[34m222[0m [0m[34m│[0m         [0m[33mremainder = long_sub(n, m + k, remainder, subtrahend)[0m;
+    [0m[34m│[0m         [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [0m[33mfound here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m call trace:
+      ->ArkPolicy
+       ->BigMultModP
+        ->BigMod
+         ->long_div
+
+non-linear constraints: 976111
+linear constraints: 0
+public inputs: 0
+private inputs: 67 (37 belong to witness)
+public outputs: 1
+wires: 967578
+labels: 5460185
+[32mWritten successfully:[0m build/ark_policy.r1cs
+[32mWritten successfully:[0m build/ark_policy_js/ark_policy.wasm
+[32mEverything went okay[0m
+
+real	0m38.149s
+user	0m40.146s
+sys	0m3.022s
+[32;22m[INFO]  [39;1msnarkJS[0m: # of Constraints: 976111
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG2
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading alphatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading betatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit hash: 
+		7eba4586 28d08857 1d50dae4 12fa9a44
+		f7a41523 6ad88e3d 089562e2 4009e350
+		f98b2832 b608b90e b01a4990 8cd91938
+		2fd4f2b3 1c61edf2 bf41b00f c2e483c6
+
+real	8m0.165s
+user	49m17.504s
+sys	0m23.654s
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit Hash: 
+		7eba4586 28d08857 1d50dae4 12fa9a44
+		f7a41523 6ad88e3d 089562e2 4009e350
+		f98b2832 b608b90e b01a4990 8cd91938
+		2fd4f2b3 1c61edf2 bf41b00f c2e483c6
+[32;22m[INFO]  [39;1msnarkJS[0m: Contribution Hash: 
+		0d883a72 3ab64c91 bee32333 3dcfb0c8
+		2246efe8 dde65428 7c5e2699 6698ee71
+		e459b38f b1d35896 8c1fb17e f00f325c
+		abb4218c c30e7f1c fa3d372b 22459cc9
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY STARTED
+[32;22m[INFO]  [39;1msnarkJS[0m: > Detected protocol: groth16
+[32;22m[INFO]  [39;1msnarkJS[0m: EXPORT VERIFICATION KEY FINISHED
