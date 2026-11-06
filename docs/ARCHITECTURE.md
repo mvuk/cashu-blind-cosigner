@@ -16,7 +16,7 @@ flowchart LR
     W["Bark wallet + wallet driver<br/>sdemo · ProgramCustody overlay<br/>[built]"]
     BW["blind wallet helper<br/>integration/l2/blindwallet.py<br/>blinds · proves · unblinds<br/>[built]"]
     P["prover<br/>circom witness + rapidsnark / snarkjs<br/>[built]"]
-    MINT["Cashu mint<br/>cdk-mintd + zk_arkoor_processor.py<br/>[in progress]"]
+    MINT["Cashu mint<br/>cdk-mintd + zk_arkoor_processor.py<br/>[built: dev backend] · Ark [in progress]"]
   end
 
   subgraph COS["Co-signer (shepherd, overlaid)"]
@@ -85,8 +85,8 @@ flowchart TB
   L0["Level 0 · groth16-gate<br/>a proof bound to the payment<br/>regtest 15/15 · [built]"]
   L1["Level 1 · app-blind<br/>one universal policy circuit, policy salted and pinned<br/>regtest 19/19 · FROST 2-of-3 26/26 · [built]"]
   L2["Level 2 · blind signing<br/>co-signer never sees the transaction<br/>nested MuSig2 · regtest 17/17 · [built]"]
-  RES["Blind Cashu reserve<br/>melt cap · velocity window · sweep + solvency floor<br/>level2-reserve (standalone 17/17) → on regtest [in progress]"]
-  M23["CDK mint in front (M2/M3)<br/>[in progress]"]
+  RES["Blind Cashu reserve<br/>melt cap · velocity window · sweep + solvency floor<br/>level2-reserve 17/17 · M1 24/24 on regtest (on-chain dev backend) · on Ark VTXOs [in progress]"]
+  M23["CDK mint in front (M2/M3)<br/>25/25 on regtest (on-chain dev backend) · on Ark [in progress]"]
   L0 --> L1 --> L2 --> RES --> M23
 ```
 
@@ -95,7 +95,7 @@ flowchart TB
 ```mermaid
 flowchart LR
   ALICE["ark-cashu wallet (alice)"] -- "mint / melt" --> MINTD["cdk-mintd<br/>gRPC processor backend"]
-  MINTD -- "gRPC" --> PROC["zk_arkoor_processor.py<br/>MakePayment → pending → Paid/Failed<br/>[in progress]"]
+  MINTD -- "gRPC" --> PROC["zk_arkoor_processor.py<br/>MakePayment → pending → Paid/Failed<br/>[built]"]
   PROC -- "blindpay.sh pay / receive / liabilities" --> BP["BLINDPAY<br/>integration-mint/BLINDPAY.md"]
   BP -- "default: Ark route (being switched now)" --> W2["wallet driver → blind route → co-signer"]
   BP -. "onchain-dev fallback [dev shortcut]" .-> DEV["cosignerd.py → regtest L1 tx"]
