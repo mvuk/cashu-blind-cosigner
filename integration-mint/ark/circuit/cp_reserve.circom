@@ -8,7 +8,7 @@ pragma circom 2.0.2;
 //                         for a sweep, stage 2 checked dest = vault)
 //   vout 1 (3b, change):  outKey = Kres, the reserve's own VTXO key (fixed joint key C), written by the co-signer
 // Bound here: sha_prevouts = SHA256(cpTxid || u32le vout) with vout from the view (the session's output index),
-// sha_amounts = SHA256(u64le value), sha_scriptpubkeys from Qx (the checkpoint key that signs).
+// sha_amounts = SHA256(u64le value); sha_scriptpubkeys free (see the input side).
 // Cpol is opened too, so the verifier is pinned per reserve like stage 2's.
 // Public signal: Merkle root of [leaf0, Cpol]; leaf0 = outputs_hash of the blind view
 //   OP_RETURN OP_PUSHDATA2 291 <c><R_S*x><R_S*y><Com><Qx><lamS><lamA><Kres><Ac><vout><path><sigma>
@@ -20,6 +20,7 @@ template CpReserve() {
     signal input value;
     signal input outKey[2];
     signal input cpTxid[2];          // the checkpoint txid (internal byte order, hi/lo), private
+    signal input shaSpks[2];         // free (see below)
     // ---- the authorisation opening (payment role)
     signal input saltA;
     // ---- the policy (committed in Cpol)
@@ -107,10 +108,12 @@ template CpReserve() {
     for (var i = 264; i < 288; i++) hP.in[i] <== 0;
     component sa = ShaAmount();
     sa.v <== value;
-    component qxb = LimbsToBitsBE();          // (ArkSign's outputs are only readable after m is set)
-    for (var i = 0; i < 4; i++) qxb.in[i] <== Qx[i];
-    component ss = ShaSpkP2TR();
-    for (var i = 0; i < 256; i++) ss.key[i] <== qxb.out[i];
+    // sha_scriptpubkeys is left free (as ark_policy): a signature under Qx only verifies in a spend of P2TR(Qx),
+    // whose sighash commits to that script, so another script gives a useless signature. (Computing it here would
+    // cost one SHA block, ~29k constraints, and push this circuit past 2^20.)
+    component ss = HiLoBits();
+    ss.hi <== shaSpks[0];
+    ss.lo <== shaSpks[1];
     component tsh = TapSighashV3();
     for (var i = 0; i < 256; i++) {
         tsh.sp[i] <== hP.out[i]; tsh.sa[i] <== sa.out[i]; tsh.ss[i] <== ss.out[i]; tsh.so[i] <== hOut.out[i];

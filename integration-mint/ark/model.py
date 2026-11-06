@@ -195,7 +195,7 @@ def melt(label='melt', *, bal=1_000_000, x=100_000, path=0, dest=None, liab=500_
     pol_pay = b'\x00' + ser(mul(r(), G))
     pol_chg = b'\x00' + ser(R.C)
     pre = OWN_PREFIX + vtxo_id + (2).to_bytes(4, 'little') + u64(x) + pol_pay + u64(change) + pol_chg
-    pre = witness.get('own_pre', pre)
+    pre = witness['own_pre'](pre) if 'own_pre' in witness else pre
     m1 = sha(pre)
     beta, rho = r(), r() % R_FIELD
     com = commitment(m1, beta, rho)
@@ -246,7 +246,8 @@ def melt(label='melt', *, bal=1_000_000, x=100_000, path=0, dest=None, liab=500_
         m3 = sighash(point, amt, R.cp.spk, o)
         st = R.session(R.cp, m3)
         role = 0 if name == 'cp_pay' else 1
-        w3 = {'value': o[0][0], 'outKey': hilo(o[0][1][2:]), 'cpTxid': hilo(cp_txid), 'saltA': saltA,
+        w3 = {'value': o[0][0], 'outKey': hilo(o[0][1][2:]), 'cpTxid': hilo(cp_txid), 'shaSpks': hilo(sha(bytes([34]) + R.cp.spk)),
+              'saltA': saltA,
               'meltCap': pol['meltCap'], 'velCap': pol['velCap'], 'windowLen': pol['windowLen'], 'minOut': pol['minOut'],
               'vault': [str(vh_), str(vl_)], 'saltP': pol['saltP'],
               'Kres': s4(int.from_bytes(R.Kres, 'big')), 'Ac': V['Ac'], 'vout': vout, 'path': V['path']}
@@ -257,7 +258,7 @@ def melt(label='melt', *, bal=1_000_000, x=100_000, path=0, dest=None, liab=500_
         vdata = (R.view_head(R.cp, st) + R.Kres + f32(V['Ac']) + bytes([vview, V['path'], R.sigma]))
         assert len(vdata) == 291
         out[name] = {'input': inp, 'root': merkle_root(view_hash(vdata), V['Cpol']), 'bip340': st['bip340']}
-    out['_'] = {'reserve': R, 'dest': dest_key, 'cp_txid': cp_txid, 'Ac': Ac, 'pol': pol}
+    out['_'] = {'reserve': R, 'dest': dest_key, 'cp_txid': cp_txid, 'Ac': Ac, 'Lc': Lc, 'S_old': S_old, 'pol': pol}
     return out
 
 
