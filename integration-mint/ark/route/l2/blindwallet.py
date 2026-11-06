@@ -18,6 +18,9 @@ state, regtest: holds the blinding secrets until finish), PRUNESRV_PORT, ZK_BLIN
 """
 import hashlib, json, os, subprocess, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
+# integration-mint/ark/route copy: integration/l2's library (unchanged) + this directory's reserve stages
+L2 = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE)))), 'integration', 'l2')
+sys.path.insert(0, L2)
 sys.path.insert(0, HERE)
 from blindlib import *  # noqa
 from blind import tagged, xb, sha                              # noqa: F401,F403
@@ -25,10 +28,10 @@ from blindlib import Coin, OwnCoin, blind_view_own, own_circuit_input, OWN_PREFI
     commitment, ser, mul, add, G, N, R_FIELD, rnd, policy_commitment
 import keys
 
-ZK = os.path.dirname(os.path.dirname(HERE))
+ZK = os.path.dirname(os.path.dirname(L2))
 SNARKJS = os.path.join(ZK, 'toolchain', 'node_modules', '.bin', 'snarkjs')
 SG = os.path.join(ZK, 'vendor', 'simple-groth16')
-B = os.path.join(HERE, 'build')
+B = os.path.join(L2, 'build')
 LOCK = os.path.join(ZK, '.heavy.lock')
 PROTOCOL = 'simplicityos-zk/blind/1'
 
@@ -77,6 +80,9 @@ def pts(p): return [p[0], p[1]]
 def begin(q):
     key = q['key']
     pid = program_id(key)
+    if json.load(open(os.path.join(os.environ['ZK_BLIND_POLICY_DIR'], pid.hex() + '.json'))).get('reserve'):
+        import reservewallet
+        return reservewallet.begin(q, pid)
     K, T, sigma, S = keys.derive(key['root'], pid)
     U = lift33(bytes.fromhex(key['user_pubkey'])); A = lift33(bytes.fromhex(q['server']))
     u = int(q['user_secret'], 16)
@@ -154,6 +160,9 @@ def prune(name, w0, txj, prefix):
 def finish(q):
     sp = state_path(q['handle'])
     d = json.load(open(sp))
+    if d.get('reserve'):
+        import reservewallet
+        return reservewallet.finish(q, d, sp)
     key = d['q']['key']; pid = program_id(key)
     pol = json.load(open(os.path.join(os.environ['ZK_BLIND_POLICY_DIR'], pid.hex() + '.json')))
     _, T, sigma, S = keys.derive(key['root'], pid)
@@ -229,7 +238,9 @@ def cancel_open(reason, only=None):
             d = json.load(open(os.path.join(d0, f)))
         except ValueError:
             continue
-        if only and (d['stage'], d['q']['key']['user_pubkey']) != only:
+        if only and (d['stage'], d['q']['key']['user_pubkey']) != only[:2]:
+            continue
+        if only and len(only) > 2 and d.get('output', 0) != only[2]:
             continue
         cancel(d['q']['cosigner'], d['session']); os.remove(os.path.join(d0, f))
         log(f'{reason}: cancelled session {d["session"][:12]} ({d["stage"]})')
@@ -240,6 +251,9 @@ def own(q):
     C = KeyAgg(U, S) alone. The co-signer gets Com, c and a proof that m is an attestation (circuit own_policy);
     never the preimage (the VTXO id, the outputs, the amount)."""
     key = q['key']; pid = program_id(key)
+    if json.load(open(os.path.join(os.environ['ZK_BLIND_POLICY_DIR'], pid.hex() + '.json'))).get('reserve'):
+        import reservewallet
+        return reservewallet.own(q, pid)
     _, T, sigma, S = keys.derive(key['root'], pid)
     U = lift33(bytes.fromhex(key['user_pubkey'])); u = int(q['user_secret'], 16)
     assert mul(u, G) == U

@@ -305,7 +305,7 @@ fn sign_inner(st: &BlindState, req: &Value) -> Result<Value> {
 	let cmr = if let Some(c) = reserve_cmr { c } else if o.stage == "ownership" {
 		hex32(&std::env::var("ZK_BLIND_OWN_CMR").context("ZK_BLIND_OWN_CMR is not set")?)?.to_vec()
 	} else { o.key.program.program().to_vec() };
-	let program = ProgramCommitment::new(engine_api::EngineId(SimplicityBtcZkBlind.info_id()), cmr, o.key.program.parameters().to_vec())
+	let program = ProgramCommitment::new(engine_api::EngineId(o.key.program.evaluator().to_byte_array()), cmr, o.key.program.parameters().to_vec())
 		.map_err(|e| anyhow!("{e}"))?;
 	let view = ArkView::new(ViewKind::Native, tx, 0, vec![engine_api::Prevout::new(0, vec![])], [0u8; 32]);
 	let engine = st.registry.get(&program.engine).context("zk-blind/zk-reserve engine not in this registry")?;

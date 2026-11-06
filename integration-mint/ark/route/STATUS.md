@@ -1,44 +1,73 @@
-# integration-mint/ark/route: status at the deadline (13:10)
+# integration-mint/ark/route: status
 
-## Built (source only)
-- `overlay/cosigner/blind.rs` (copied from integration/overlay/cosigner/ and changed):
-  - the ROS guard is keyed by (key, stage, output index). Com is still sent first. Only cp-reserve accepts `output: 1`.
-  - stages `own-reserve`, `vtxo-reserve` and `cp-reserve`, accepted only for keys under the new zk-reserve engine.
-  - the per-reserve record, kept at `$ZK_RESERVE_STATE` (default `$ZK_BLIND_STORE/reserves.json`) and keyed by the joint key: C, S, L_x, Q_x, Op_x, recovery_spk, cmrs{own,vtxo,cp}, ac_used.
-    - `POST /v1/reserve/register` checks that program = SHA256(cmr_own‖cmr_vtxo‖cmr_cp) and parameters = recovery spk. It refuses to re-register unless ZK_RESERVE_DEV_RESET=1.
-    - `POST /v1/reserve/info` and `POST /dev/clock` (only with ZK_RESERVE_DEV_CLOCK=1).
-  - commit returns `now` (the co-signer's clock) and `window_S` for reserve stages.
-  - sign runs native checks ported from cosignerd.py: Q's (path 0) or Op's (path 1) BIP340 signature on tagged(AUTH_TAG, C, path, Ac), L's signature on tagged(LIAB_TAG, C, Lc, t u64le), and t no more than 600 s before the commit-time clock.
-    - It also refuses an Ac that was already spent.
-    - It picks the verifier CMR for each stage from the record.
-    - It hands these fields to the view helper as `q.reserve`: S_old, S_new, Lc, Ac, now, path, output, t.
-    - S advances, and Ac is marked spent, only when vtxo-reserve is signed. cp stages use S_old = S_new = S at commit.
-- `overlay/cosigner/zk_engine.rs` adds the engine `SimplicityBtcZkReserve` (its own tag, so blind-tier keys keep their semantics).
-  - It accepts a reserve view: one 0-sat output, OP_RETURN OP_PUSHDATA2 n with n > 257.
-  - Otherwise it applies the blind tier's rules (blind view, or recovery claim to the committed spk).
-- `overlay/apply.sh` is the copy of the integration overlay, plus the reserve engine in the `simplicityos-zk` engine set. It has been applied to `build/shepherd`.
-- `build/shepherd` and `build/target/demos` are an rsync copy and an APFS clone of integration/build. integration/ is unchanged.
+Updated 13:33. The coordinator committed the first co-signer work as 5c0a679. Nothing here is committed or pushed by me.
 
-## Not done
-- **Not compiled.** Next step:
-  `mkdir ~/simplicityos-zk/.heavy.lock; cd build/shepherd/plugins/shepherd-demos/harness/cosigner && CARGO_TARGET_DIR=<route>/build/target/demos cargo build --release --offline; rmdir ~/simplicityos-zk/.heavy.lock`
-  Run it inside integration's nix shell with RUST_1_98_BIN on PATH, as in integration/setup.sh.
-  - The workspace crates rebuild because the path changed.
-  - Expect small type fixes: `key.program.program()` / `parameters()` slice comparisons, and `tagged(&[&[u8]])` arguments.
-- `l2/cosigner_view.py` is copied but not changed. It must:
-  - build the reserve view from `q.reserve`, with the layout the circuits agent fixes in `../CIRCUITS.md` (not written yet at 13:08);
-  - for cp-reserve, set Kreq = 0 for output 0 and the reserve's own VTXO key, `Coin(U,S,A,exit_delta,expiry,'vtxo').spk[2:]`, for output 1;
-  - treat own-reserve as ownership.
-- `l2/blindwallet.py` is copied but not changed (task 2). It needs:
-  - detection of the four stages from the prevout and the output index;
-  - a 2-output preimage in `own`;
-  - reserve inputs (S_new, Lc, Ac shared across the package);
-  - proving with rapidsnark;
-  - the rec/auth fields sent on sign.
-- blindpay.py `ark` branch (task 3): not started.
-- The wallet custody overlay needs no Rust change: set ZK_BLIND_ENGINE to the zk-reserve engine id for the reserve wallet.
-- Fixed user share for the change, so it pays the same joint key: not started (ARK-BACKEND.md item 1).
-- No circuits or setups were present, so there was no end-to-end melt and no M1. No stack was started and no ports were used.
+## Co-signer (Rust overlay): compiled, route-tested
+- `overlay/cosigner/blind.rs`:
+  - stages `own-reserve`, `vtxo-reserve` and `cp-reserve` for zk-reserve keys;
+  - a nonce guard per (key, stage, output index), with Com still first;
+  - the per-reserve record, at `ZK_RESERVE_STATE`;
+  - routes `/v1/reserve/register` and `/v1/reserve/info`, plus `/dev/clock` (only with ZK_RESERVE_DEV_CLOCK=1);
+  - native checks ported from cosignerd.py: Q's (path 0) or Op's (path 1) BIP340 signature on Ac, L's signature on (C, Lc, t), and t no more than 600 s before the commit-time clock;
+  - a refusal of an Ac that was already spent;
+  - S advancing only when vtxo-reserve is signed;
+  - the verifier CMR for each stage taken from the record. Registration checks that program = SHA256(cmr_own‖cmr_vtxo‖cmr_cp) and parameters = recovery spk.
+- `overlay/cosigner/zk_engine.rs` adds `SimplicityBtcZkReserve`, engine id `00259aca…f372`. It accepts reserve views (OP_RETURN OP_PUSHDATA2 n > 257); otherwise it applies the blind tier's rules.
+- **Bug found by the route test, fixed and rebuilt at 13:30** (no lock, as the coordinator instructed; 10 s): sign_inner hard-coded the zk-blind engine id in its ProgramCommitment, so a reserve view went to the blind engine and was refused ("only blind views"). It now uses the key's own evaluator. The stack's co-signer cell was restarted on the new binary.
+- `tests/test_route.py`: the standalone co-signer on 127.0.0.1:19937, with integration's regtest root seed.
+  - **24/24 PASS on the 5c0a679 binary.** It covers register, refused re-registration, the CMR binding, commits, the ROS-guard refusals per (key, stage, output), payment and change open together, cancel, the OS-core refusals (wrong key on Ac, L 601 s old, L signed by the wrong key), freshness against the dev clock, and S unchanged after refusals.
+  - **24/24 PASS on the rebuilt binary**, with the test tightened: the reserve engine now judges the reserve view (a junk envelope gets "missing SMPL", not "only blind views").
 
-## Open design points
-- cp-reserve does not check that its Ac matches an Ac the vtxo-reserve stage already signed (it can't rely on the order the stages finish in). The binding rests on the checkpoint coin existing, and on the circuits opening the same Ac.
+## View helper: done, checked against model.py
+- `l2/cosigner_view.py` builds the views from ../CIRCUITS.md: own-reserve (257 bytes, MARK2), vtxo-reserve (394 bytes), cp-reserve (291 bytes, Kres = the reserve's own VTXO key).
+- The outputs_hash of all three views is identical to `model.py`'s for the same values.
+
+## Wallet helper: written, not yet run (needs the zkeys)
+- `l2/blindwallet.py` is a copy that routes reserve programs to `l2/reservewallet.py`.
+  - **Stage detection:** from the prevout (VTXO key or checkpoint key) and the input's vout; the 156-byte preimage selects own-reserve.
+  - **Refusal before any nonce:** it refuses any transaction that isn't the authorised melt: [x, bal−x to Kreq, P2A]; [x→dest, P2A]; [bal−x→Kres, P2A].
+  - **Circuit inputs:** built exactly as `model.melt()` builds them.
+  - **Shared values:** one Ac and one Lc for the package; S_new is computed from the co-signer's `now` at commit.
+  - **Proving:** rapidsnark (PROVER=rapidsnark is the default), then simple-groth16's verifier witness, then prunesrv.
+  - **After the VTXO stage is signed:** it writes `window_new` back for blindpay.
+  - **On any refusal:** it cancels every open session.
+
+## blindpay `ark` backend: written; setup/info wiring checked
+- `blindpay.py` is a copy: BLINDPAY_BACKEND=ark goes to `arkpay.py`, onchain-dev is unchanged, and anything else exits 2.
+- `blindpay.sh` enters integration's nix shell and route/env.sh.
+- **setup** has two phases and can be resumed: a fixed share u, the vault (an Ark wallet's VTXO key), Cpol (7 inputs), the three verifier texts with Cpol pinned, their prunesrv names and CMRs, prog.json, the policy file, then registration.
+- **receive:** `sdemo receive --state-secret u`.
+- **pay:**
+  - L signs on the co-signer's clock; Q or Op signs Ac over (path, x, dest key);
+  - `assign-next --state-secret u`, so the change pays the same C;
+  - `SDEMO_CHANGE_SPLIT_FACTOR=1 sdemo send`;
+  - the new window opening is kept.
+- **presign-recovery / recover:** `sdemo bundle`, then `recover-offline`.
+- Checked: `info` without a reserve, `setup` without zkeys, and an unknown backend each give a clean JSON error.
+
+## Run scripts (written, waiting for cp_reserve / own_policy2 zkeys; vtxo_reserve.zkey landed 13:29)
+- `run-ark-melt.sh`: one melt with change, end to end (see Next).
+- `run-m1-ark.sh` + `m1_ark.py`: M1's 11 steps on Ark. Destinations are Ark wallets d1/evil; the dev clock rolls the window; the recovery exit runs with the co-signer and captaind stopped; plus a blindness scan.
+  - **Grading differs from onchain-dev:** a refusal must move nothing, but its stage isn't pinned. On Ark the WALLET refuses misused quotes and a rewound window (no proof exists, so no request is made or the session is cancelled), where the onchain-dev mint proved its own values and the engine refused.
+- `arkpay.py` makes each circuit's verifier text once (placeholder pin 1), then substitutes Cpol. The vtxo_reserve base is generated (2.76 MB, pin found once).
+- `--auth-for` and `--auth-by` are supported, and the vault address is pinned at setup, so sweeps pay the key committed in Cpol.
+
+## Stack: up (route/up.sh), ports 19900–19939
+- bitcoind 19900, postgres 19903, captaind 19904–19906, watchmand 19907, co-signer zk-off 19939, prunesrv 19938.
+- The run dir is fresh but keeps integration's captaind mnemonic and co-signer root seed. **captaind's A = 03f252c4…8136 has been checked to equal the A pinned in the circuits.**
+- `~/simplicityos-zk/.rq` is a symlink to `build/shepherd/.quickstart`, because postgres' socket path must stay under 103 bytes.
+- `route/down.sh` stops everything.
+
+## Next
+1. Done: rebuild, route test, cell restart.
+2. When `../build/{own_policy2,vtxo_reserve,cp_reserve}.zkey` exist: `./run-ark-melt.sh`. It does setup, a 300k deposit, the recovery pre-signature, a 100k melt with change and the blindness scan.
+3. Then M1 with BLINDPAY_BACKEND=ark through this blindpay.sh.
+
+## Risks not yet exercised
+- That the change lands on the same C. Read in code, not yet run:
+  - `assign-next --state-secret u` sets StateKeys[last+1] = u and only records the assignment; the key is not derived.
+  - bark's change derivation takes index last+1, and the allocator assigns the inherited program to it (an overwrite).
+  - StateKeys' `derive_public_key` and `local_keypair` return u for that index, so the change user share is U and the change key is C.
+  - Still open: bark with two key indices that share one pubkey.
+- One reserve VTXO per melt (CIRCUITS.md). After the first melt there is one change VTXO, so this holds.
+- cp-reserve does not check that its Ac equals the Ac the vtxo-reserve stage signed. It relies on the checkpoint coin existing and on both circuits opening the same Ac.
