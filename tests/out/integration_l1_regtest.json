@@ -2,7 +2,7 @@
  "test": "integration_l1_regtest",
  "level": 1,
  "shows": "universal policy circuit, two apps, real coins: pinned C, cross-app and over-cap refused, policy secrets absent from the co-signer view",
- "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l1-20261106-081441.json",
+ "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l1-20261106-094306.json",
  "steps": [
   "PASS verifiers-differ-only-in-C (expect accept, got accept)",
   "PASS prove-cashu-melt-150000 (expect accept, got accept)",
@@ -27,7 +27,7 @@
  "passed": "19/19",
  "verdict": {
   "accepted": true,
-  "ms": 149159.36517715454,
+  "ms": 121400.71320533752,
   "error": ""
  },
  "blindness": {

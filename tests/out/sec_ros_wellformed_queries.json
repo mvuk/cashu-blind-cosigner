@@ -2,18 +2,24 @@
  "test": "sec_ros_wellformed_queries",
  "level": 2,
  "group": "security",
- "shows": "BLLOR with every query well formed (the level-2 relation holds; sampled query proven in the real circuit): the forgery still verifies, so the proof alone does not stop concurrent-session ROS",
+ "shows": "BLLOR with every query well formed: against the pre-fix concurrent co-signer the forgery verifies (control; sampled query proven in the real circuit); against the fixed co-signer (one open nonce per key) the attack is refused at its 2nd nonce and gets no signature",
  "verdict": {
-  "accepted": true,
-  "ms": 17000.0,
-  "error": ""
+  "accepted": false,
+  "ms": 16300.0,
+  "error": "fixed co-signer: a nonce is already open for this key: one session at a time (open: 0)"
  },
  "blindness": {
   "hits": [],
   "blind": true
  },
  "pass": true,
- "attack": {
+ "fixed": {
+  "refused_at_nonce": 2,
+  "nonces_open_when_refused": 1,
+  "forgery": null,
+  "error": "a nonce is already open for this key: one session at a time (open: 0)"
+ },
+ "control_concurrent": {
   "sessions": 256,
   "signing_queries_answered": 256,
   "refused": 0,
@@ -25,13 +31,12 @@
   "forgery_verifies_python": true,
   "forgery_verifies_libsecp256k1": true,
   "signatures_obtained": 257,
-  "seconds": 17.0
+  "seconds": 16.3
  },
- "queries_wellformed": 256,
+ "control_queries_wellformed": 256,
  "sampled_query": {
   "session": 7,
   "circuit_witness": true,
   "root_matches_cosigner_view": true
- },
- "finding": "level 2 accepts c after handing out R, with no prior commitment to (m, alpha, beta): a user with >= 256 open sessions gets a 257th signature on any message, bypassing the policy. Needs either one open nonce per key at a time, or the commit-before-nonce step (FW24 style)."
+ }
 }

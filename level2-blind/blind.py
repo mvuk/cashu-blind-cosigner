@@ -97,26 +97,45 @@ def bip341_sighash(prevout_value: int, prevout_spk: bytes, outputs, version=2, l
 
 # ---------------------------------------------------------------------------------------------------
 class CoSigner:
-    """Holds x. Sees R (its own), c and the proof; never the transaction, m, R' or the signature."""
-    def __init__(self, secret: int):
+    """Holds x. Sees R (its own), c and the proof; never the transaction, m, R' or the signature.
+
+    Nonces live in the co-signer's own NonceStore (nonce_store.py), one per key: in memory by default, or a file
+    under `state_dir` (cosign.py: build/cosigner_state/). At most one session is open per key at a time
+    (the ROS attack needs >= 256 open at once), a nonce is burned before the proof is checked, and its single use
+    survives restarts. `com` is the user's statement commitment, given BEFORE R (commit-before-nonce); the flat
+    circuit does not open it yet (README "Not yet"), the nested one does."""
+    def __init__(self, secret: int, state_dir=None, ttl=None):
+        from nonce_store import NonceStore, DEFAULT_TTL
         self.x = secret
         X = mul(secret, G)
         if X[1] % 2: self.x = N - secret; X = neg(X)
         self.X = X
-        self.sessions = {}
+        self.store = NonceStore.for_key(xb(X).hex(), state_dir, ttl=DEFAULT_TTL if ttl is None else ttl)
         self.seen = []          # everything this co-signer received or sent, for the blindness tests
 
-    def commit(self, sid):
+    @property
+    def sessions(self):
+        """Open sessions {sid: r} (a copy: the store is the only place nonces change)."""
+        return self.store.open_sessions()
+
+    def commit(self, sid, com=None):
+        if com is not None:
+            self.seen.append(('received', sid, 'com', com.to_bytes(32, 'big')))
         r = rnd()
         R = mul(r, G)
-        self.sessions[sid] = r
+        self.store.open(sid, [r], xb(R).hex() + '%064x' % R[1], com)     # refuses a 2nd open session
         self.seen.append(('sent', sid, 'R', xb(R) + R[1].to_bytes(32, 'big')))
         return R
 
-    def sign(self, sid, c: int, approve) -> int:
+    def abort(self, sid):
+        return self.store.abort(sid)
+
+    def sign(self, sid, c: int, approve, com=None) -> int:
         """approve(c) is the engine's verdict on the proof (the Groth16 verifier, against the blind view)."""
         self.seen.append(('received', sid, 'c', c.to_bytes(32, 'big')))
-        r = self.sessions.pop(sid)          # one signature per nonce, ever
+        (r,), com_first = self.store.take(sid)          # one signature per nonce, ever (burned before the check)
+        if com_first is not None and com != com_first:
+            raise PermissionError('statement commitment differs from the one given before the nonce')
         if not approve(c):
             raise PermissionError('proof refused: no signature')
         s = (r + c * self.x) % N
@@ -154,16 +173,27 @@ def blind_view_tx(c: int, R) -> dict:
     return {'tx': tx_bytes(outs).hex(), 'outputs': [[0, spk.hex()]], 'outputs_hash': outputs_hash(outs).hex()}
 
 
-def linkable(cosigner: CoSigner, sessions, signatures, m_list) -> bool:
-    """The co-signer's best attempt to match its sessions (R, c, s) to final signatures (R'x, s', m).
-    For blind Schnorr every pairing is consistent: α = s' − s, β = c − e, and R + αG + βX = R'.
-    Returns True if some pairing is INconsistent (i.e. the co-signer could tell them apart)."""
-    for (R, c, s) in sessions:
-        for sig, m in zip(signatures, m_list):
-            rx, sp = sig[:32], int.from_bytes(sig[32:], 'big')
-            e = challenge(rx, xb(cosigner.X), m)
-            a, b = (sp - s) % N, (c - e) % N
-            Rp = add(add(R, mul(a, G)), mul(b, cosigner.X))
-            if Rp is None or xb(Rp) != rx:
-                return True
-    return False
+def naive_link(X, session, sig: bytes, m: bytes) -> bool:
+    """The co-signer's obvious linker for ONE (session, signature) pair: True if the signature carries the session's
+    own nonce (R'x = Rx) or the session's challenge is the signature's challenge (c = H(R'x, Xx, m)). Both hold
+    for an UNBLINDED session (alpha = beta = 0), so this is a real distinguisher; tests/security/unlink.py runs it
+    on a control set. Blinding by uniform alpha, beta makes both relations fail except with negligible chance."""
+    R, c = session[0], session[1]
+    return sig[:32] == xb(R) or c == challenge(sig[:32], xb(X), m)
+
+
+def link_matrix(X, sessions, signatures, m_list):
+    """naive_link for every (session, signature) pairing: rows are sessions, columns signatures."""
+    return [[naive_link(X, ses, sig, m) for sig, m in zip(signatures, m_list)] for ses in sessions]
+
+
+def pairing_consistent(X, session, sig: bytes, m: bytes) -> bool:
+    """Is the pairing explained by SOME blinding? alpha = s' - s, beta = c - e, and R + alpha G + beta X = R'.
+    This holds for every pairing of valid signatures, blinded or not, so it is a necessary condition for
+    unlinkability, not evidence of it (it replaces the old blind.linkable(), which reported only this)."""
+    R, c, s = session
+    rx, sp = sig[:32], int.from_bytes(sig[32:], 'big')
+    e = challenge(rx, xb(X), m)
+    a, b = (sp - s) % N, (c - e) % N
+    Rp = add(add(R, mul(a, G)), mul(b, X))
+    return Rp is not None and xb(Rp) == rx

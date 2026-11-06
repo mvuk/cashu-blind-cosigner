@@ -19,6 +19,10 @@ import glob, hashlib, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from zkt.common import ROOT, TESTS, L0, L1, L2, DetRng, sha_file, result
 
+L1C = os.path.join(ROOT, 'level1-universal', 'change', 'build')            # level 1 with change
+L2NC = os.path.join(ROOT, 'level2-blind', 'nested', 'change', 'build')     # nested level 2 with change
+L1C_SPENDS = ('cashu_melt_change', 'payroll_change', 'payroll_over_change', 'payroll_thief_change')
+
 EXPECTED = os.path.join(TESTS, 'expected.json')
 SCRATCH = os.path.join(TESTS, 'build', 'scratch')
 PTAU = os.path.join(ROOT, 'toolchain', 'ptau')
@@ -45,11 +49,20 @@ def files(paths):
 def deterministic():
     from zkt import l2model as M
     d = {}
-    d['r1cs'] = files([f'{L0}/multiplier.r1cs', f'{L1}/universal_policy.r1cs', f'{L2}/blind_policy.r1cs'])
+    d['r1cs'] = files([f'{L0}/multiplier.r1cs', f'{L1}/universal_policy.r1cs', f'{L2}/blind_policy.r1cs',
+                       f'{L1C}/change_policy.r1cs', f'{L2NC}/nested_change.r1cs'])
     d['wasm'] = files([f'{L0}/multiplier_js/multiplier.wasm', f'{L1}/universal_policy_js/universal_policy.wasm',
-                       f'{L2}/blind_policy_js/blind_policy.wasm'])
+                       f'{L2}/blind_policy_js/blind_policy.wasm', f'{L1C}/change_policy_js/change_policy.wasm',
+                       f'{L2NC}/nested_change_js/nested_change.wasm'])
     d['circuit_sources'] = files(sorted(glob.glob(f'{ROOT}/stage0-gate/circuit/*.circom') + glob.glob(f'{ROOT}/level1-universal/circuit/*.circom')
-                                        + glob.glob(f'{ROOT}/level2-blind/circuit/*.circom')))
+                                        + glob.glob(f'{ROOT}/level2-blind/circuit/*.circom')
+                                        + glob.glob(f'{ROOT}/level1-universal/change/circuit/*.circom')
+                                        + glob.glob(f'{ROOT}/level2-blind/nested/change/circuit/*.circom')))
+    # the change setups use a fixed-beacon phase 2 (setup.sh: `zkey beacon`), so their VKs are deterministic too
+    d['change_vk'] = files([f'{L1C}/cp_vk.json', f'{L2NC}/nc_vk.json'])
+    d['change_inputs'] = files([f'{L1C}/{s}.{k}.json' for s in L1C_SPENDS for k in ('input', 'leaves', 'policy', 'tx')])
+    d['change_policy_commitments'] = {s: json.load(open(f'{L1C}/{s}.policy.json'))['commitment_C'] for s in L1C_SPENDS
+                                      if os.path.exists(f'{L1C}/{s}.policy.json')}
     d['ptau'] = {}
     for name, want in PTAU_ETAG.items():
         p = os.path.join(PTAU, name)
@@ -78,6 +91,19 @@ def cached():
         pr = json.load(open(f'{L1}/{a}.prune.json'))
         c['cmr'][f'l1_{a}'] = pr['bitcoin_cmr']
         c.setdefault('cost_mwu', {})[f'l1_{a}'] = pr['cost_mwu']
+    c['change_generated_programs'] = files(sorted(glob.glob(f'{L1C}/prog_*.simpl') + glob.glob(f'{L2NC}/prog_*.simpl')))
+    c['change_pruned_programs'] = files([f'{L1C}/cashu_melt_change.prog', f'{L1C}/payroll_change.prog',
+                                         f'{L2NC}/nc1.prog', f'{L2NC}/nc2.prog'])
+    for sp in ('cashu_melt_change', 'payroll_change'):
+        if os.path.exists(f'{L1C}/{sp}.prune.json'):
+            pr = json.load(open(f'{L1C}/{sp}.prune.json'))
+            c['cmr'][f'l1c_{sp}'] = pr['bitcoin_cmr']
+            c.setdefault('cost_mwu', {})[f'l1c_{sp}'] = pr['cost_mwu']
+    for s in ('nc1', 'nc2'):
+        if os.path.exists(f'{L2NC}/{s}.result.json'):
+            pr = json.load(open(f'{L2NC}/{s}.result.json'))['program']
+            c['cmr'][f'l2nc_{s}'] = pr['bitcoin_cmr']
+            c.setdefault('cost_mwu', {})[f'l2nc_{s}'] = pr['cost_mwu']
     for s in ('s1', 's2'):
         if os.path.exists(f'{L2}/{s}.result.json'):
             pr = json.load(open(f'{L2}/{s}.result.json'))['program']

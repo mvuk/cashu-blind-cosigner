@@ -5,7 +5,7 @@
  "shows": "level 1: an app's proof works only for its own transaction and its own coin",
  "verdict": {
   "accepted": true,
-  "ms": 51.0,
+  "ms": 40.6,
   "error": "3 refusals as expected"
  },
  "blindness": {
@@ -19,7 +19,7 @@
    "accepted": true,
    "expected": true,
    "error": "",
-   "ms": 23.1,
+   "ms": 18.3,
    "pass": true
   },
   {
@@ -27,7 +27,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 22.9,
+   "ms": 17.3,
    "pass": true
   },
   {

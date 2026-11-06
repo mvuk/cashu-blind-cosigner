@@ -10,10 +10,16 @@ CIRCUITS = {
     'multiplier':       os.path.join(ROOT, 'stage0-gate', 'build'),
     'universal_policy': os.path.join(ROOT, 'level1-universal', 'build'),
     'blind_policy':     os.path.join(ROOT, 'level2-blind', 'build'),
+    'change_policy':    os.path.join(ROOT, 'level1-universal', 'change', 'build'),
+    'nested_change':    os.path.join(ROOT, 'level2-blind', 'nested', 'change', 'build'),
 }
 SOURCE_DIRS = [os.path.join(ROOT, d) for d in ('stage0-gate/circuit', 'level1-universal/circuit', 'level2-blind/circuit',
                                                  'toolchain/node_modules/circomlib/circuits', 'vendor/circom-ecdsa/circuits')]
-_index = None
+# a circuit's own source directory is searched first (helper templates such as BitsBE or LimbsToBitsBE exist in
+# several circuit files, at different lines)
+OWN_SOURCES = {'change_policy': os.path.join(ROOT, 'level1-universal', 'change', 'circuit'),
+               'nested_change': os.path.join(ROOT, 'level2-blind', 'nested', 'change', 'circuit')}
+_index = {}
 
 
 def wasm(circuit):
@@ -21,16 +27,16 @@ def wasm(circuit):
     return os.path.join(base, f'{circuit}_js', f'{circuit}.wasm')
 
 
-def template_index():
+def template_index(circuit=None):
     """template name -> source file (circom reports 'Error in template <Name>_<id> line: <n>')."""
-    global _index
-    if _index is None:
-        _index = {}
-        for d in SOURCE_DIRS:
+    if circuit not in _index:
+        idx = {}
+        for d in ([OWN_SOURCES[circuit]] if circuit in OWN_SOURCES else []) + SOURCE_DIRS:
             for f in glob.glob(os.path.join(d, '**', '*.circom'), recursive=True):
                 for m in re.finditer(r'^\s*template\s+(\w+)\s*\(', open(f, errors='replace').read(), re.M):
-                    _index.setdefault(m.group(1), f)
-    return _index
+                    idx.setdefault(m.group(1), f)
+        _index[circuit] = idx
+    return _index[circuit]
 
 
 def read_wtns(path, upto=2):
@@ -63,7 +69,7 @@ def run(circuit, inp: dict, tag='w'):
     stack = []
     for m in re.finditer(r'Error in template (\w+?)_\d+ line: (\d+)', err):     # innermost first
         tmpl, line = m.group(1), int(m.group(2))
-        f = template_index().get(tmpl)
+        f = template_index(circuit).get(tmpl)
         src = open(f).read().splitlines()[line - 1].strip() if f else None
         stack.append({'template': tmpl, 'file': os.path.relpath(f, ROOT) if f else None, 'line': line, 'source': src})
     if not stack:

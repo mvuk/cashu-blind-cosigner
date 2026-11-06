@@ -10,6 +10,10 @@ hidden, policy-compliant transaction. Runs one session (made by session.py) thro
              checked with libsecp256k1
 
     cosign.py <session>            writes build/<session>.result.json
+    cosign.py <session> --abort    burns the session's open nonce without signing
+
+The co-signer's nonce comes from its own store (build/cosigner_state/, nonce_store.py), where session.py's
+commit() put it; it is burned before the proof is checked, so a session signs at most once, across restarts.
 
 The verifier program for a policy is generated and pruned once per policy commitment C (build/prog_<C>),
 then reused for every session with that policy: only the witness changes.
@@ -27,6 +31,8 @@ EXEC = os.path.join(ROOT, 'tools', 'gateexec', 'target', 'release', 'gateexec')
 VERIFY = os.path.join(ROOT, 'tools', 'bip340verify', 'target', 'release', 'bip340verify')
 ZK_TIER_WU = 60_000
 B = os.path.join(HERE, 'build')
+COSIGNER_STATE = os.path.join(B, 'cosigner_state')   # the co-signer's own state dir (never the user's files)
+COSIGNER_SECRET = int.from_bytes(sha(b'dev co-signer key'), 'big') % N      # dev only
 
 
 def run(*cmd, env=None, **kw):
@@ -80,8 +86,7 @@ def main(name):
     verdict = json.loads(run(EXEC, f'build/{name}', pr['bitcoin_cmr'], f'build/{name}.cosigner_view.json', str(ZK_TIER_WU)).strip())
     verdict.pop('cosigner_signature', None)     # gateexec's own dev signature is for level 0; level 2 signs blind
     res['engine'] = verdict
-    co = CoSigner(int.from_bytes(sha(b'dev co-signer key'), 'big') % N)
-    co.sessions[name] = sess['cosigner_r']      # the nonce it committed to in session.py
+    co = CoSigner(COSIGNER_SECRET, state_dir=COSIGNER_STATE)    # a fresh process: its nonces are in its store
     try:
         s = co.sign(name, c, approve=lambda _c: verdict['accepted'])
     except PermissionError as e:
@@ -102,4 +107,7 @@ def main(name):
 
 
 if __name__ == '__main__':
-    print(json.dumps(main(sys.argv[1]), indent=1))
+    if '--abort' in sys.argv[2:]:
+        print('burned' if CoSigner(COSIGNER_SECRET, state_dir=COSIGNER_STATE).abort(sys.argv[1]) else 'no open nonce')
+    else:
+        print(json.dumps(main(sys.argv[1]), indent=1))

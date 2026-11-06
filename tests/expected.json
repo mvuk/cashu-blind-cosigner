@@ -1,18 +1,38 @@
 {
  "_about": "The artifact manifest (tests/expected.json): SHA-256 of every artifact, CMRs and public signals, in three",
  "cached": {
+  "change_generated_programs": {
+   "level1-universal/change/build/prog_135f2fcecb7f4319.simpl": "e59451167f6cee4c2207763ac7e6278bce8940eb87f9eb6f9508dd2509251451",
+   "level1-universal/change/build/prog_16cdac25dd37051e.simpl": "d673f0ae0af4d47812a55720b3f2bc25ad4f0c14dbe617ed60e71212e15b2423",
+   "level2-blind/nested/change/build/prog_00b485ab8130b733.simpl": "bbdb7d8fb55f4565d2d61c03b35ad25cfe4235932e262e4469d9e84a95081db5",
+   "level2-blind/nested/change/build/prog_13a8aab542f8c9b2.simpl": "67bdd308623786e9e3d2768a4e239f2ddf1067bb723781a22430d15d00171ab6"
+  },
+  "change_pruned_programs": {
+   "level1-universal/change/build/cashu_melt_change.prog": "9d7e3af1d2862b46041f7724f959bbd30f500e38fe291b0dfaeacc5bcbd5b3e1",
+   "level1-universal/change/build/payroll_change.prog": "eed5d89da2852ead9654498302abf480540e46b074a2bf00d78cca31d5ff5b29",
+   "level2-blind/nested/change/build/nc1.prog": "fc95e1d20bd2a275bd4870f4ae2e7c0b9045b18a8c13b868885c9dd9b81a16d5",
+   "level2-blind/nested/change/build/nc2.prog": "070a60972c4542007bd6cd468fa6994fb8d2f22366c1ef703bd5b144fcd45b95"
+  },
   "cmr": {
    "l0_gate_pay": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
    "l1_cashu_melt": "57d3d651a2d762e82dfeee95cfceb2c6e071dba04c69432a076d587ef0cdca29",
    "l1_payroll": "608fb0305d5e3100965767f18967fa39098f31eefc3d7417d5c32a59e5582be6",
+   "l1c_cashu_melt_change": "621f0f6b9029e2445f9a553e713409b7f775129816e000790e29f995abd7c2fc",
+   "l1c_payroll_change": "6cb370b4e001be3b6da24995c2ae76123d37a34c058ec3298d8cb8d26ecdc4ca",
    "l2_s1": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
-   "l2_s2": "db6e6e224ba9d15aea39bb10f87dd19a493e6c475d8e27703027217fe60cd542"
+   "l2_s2": "db6e6e224ba9d15aea39bb10f87dd19a493e6c475d8e27703027217fe60cd542",
+   "l2nc_nc1": "ca5623e8f03fa7346126b57320b49a0d1c69d44327e491173eb3655f9c51e69d",
+   "l2nc_nc2": "7985349285bc8df3867d957eaba26951cd6dbf07ceabdc3caa0c070faf348212"
   },
   "cost_mwu": {
    "l1_cashu_melt": "48958857",
    "l1_payroll": "48958857",
+   "l1c_cashu_melt_change": "48958857",
+   "l1c_payroll_change": "48958857",
    "l2_s1": "48958857",
-   "l2_s2": "48958857"
+   "l2_s2": "48958857",
+   "l2nc_nc1": "48958857",
+   "l2nc_nc2": "48958857"
   },
   "generated_programs": {
    "level1-universal/build/cashu_melt.simpl": "16a53962271c375cfc220c0b054cd895056c0fb832cf67c5a6059b5b3ca1097b",
@@ -35,13 +55,43 @@
   }
  },
  "deterministic": {
+  "change_inputs": {
+   "level1-universal/change/build/cashu_melt_change.input.json": "b113a2465692ab1e821d1e22a893fe939fb1c74d4ab2fe090103c636953f3d45",
+   "level1-universal/change/build/cashu_melt_change.leaves.json": "b4516878bf57ccd7f10e35d3c7174696462f76edefc67979a11f4d1decc6e4a0",
+   "level1-universal/change/build/cashu_melt_change.policy.json": "b73ce77775279336929d5659087f907218065487b70531f02d3dfa406bd891fb",
+   "level1-universal/change/build/cashu_melt_change.tx.json": "d6e484c83faea611d7a5f63c4bbbfa3844b960c24dad2e7b13fa28c509a48b80",
+   "level1-universal/change/build/payroll_change.input.json": "cffe8849359e5083dc40b9f706b05c660d7ef2969b4b31b00be39d848658751b",
+   "level1-universal/change/build/payroll_change.leaves.json": "596119768b091255860536bc80624052c5ef8c36842cb7b6d835afc99fe418ea",
+   "level1-universal/change/build/payroll_change.policy.json": "c5091f5dbf9ac8ba79e60cf024aab491384bab86d5fcbcd3385f5eecdda3f67e",
+   "level1-universal/change/build/payroll_change.tx.json": "746fd1ab3b095155f2a10541cc6f5e4013ffd91e5cdf25502bdc66fbad5d5f5c",
+   "level1-universal/change/build/payroll_over_change.input.json": "7691c40bb16d2b29f76173f846a5ff455fd75faad0919348d22ff4ab42e13487",
+   "level1-universal/change/build/payroll_over_change.leaves.json": "5716225c09cf3b22b56035bf9eb40277e50dd46ff318db32b9680993f0142b0a",
+   "level1-universal/change/build/payroll_over_change.policy.json": "c5091f5dbf9ac8ba79e60cf024aab491384bab86d5fcbcd3385f5eecdda3f67e",
+   "level1-universal/change/build/payroll_over_change.tx.json": "088ed4bbdad944662ca72c272ad1156c76b0bcc8f11916ea8415977c31b3bad8",
+   "level1-universal/change/build/payroll_thief_change.input.json": "29b30cf95646b1ecd35b33ba933ca9799595cef63e613e67026316b600669791",
+   "level1-universal/change/build/payroll_thief_change.leaves.json": "eec9a8e320dc2a3597e67f21fef247aeb6d76dce786090ee2b67f08072f4961c",
+   "level1-universal/change/build/payroll_thief_change.policy.json": "c5091f5dbf9ac8ba79e60cf024aab491384bab86d5fcbcd3385f5eecdda3f67e",
+   "level1-universal/change/build/payroll_thief_change.tx.json": "5ed2306dc10470480672c7d782d28cdc70e0d036fdb0b6b9d697dafcaf0ef3fa"
+  },
+  "change_policy_commitments": {
+   "cashu_melt_change": "135f2fcecb7f4319e62afabecfeaa27cbdc0fc044979e299a65184f423d06896",
+   "payroll_change": "16cdac25dd37051e38127bfe405eed48692344510368cd1e461f978221f7e9e0",
+   "payroll_over_change": "16cdac25dd37051e38127bfe405eed48692344510368cd1e461f978221f7e9e0",
+   "payroll_thief_change": "16cdac25dd37051e38127bfe405eed48692344510368cd1e461f978221f7e9e0"
+  },
+  "change_vk": {
+   "level1-universal/change/build/cp_vk.json": "942da685b171e2f09402884fc42b59ae332e792e2aad24768b19394b56df7b96",
+   "level2-blind/nested/change/build/nc_vk.json": "734887d35a826257be243e708f6a8acc4688c759c91351cde3e1a4d24fbb75b9"
+  },
   "circuit_sources": {
+   "level1-universal/change/circuit/change_policy.circom": "87a37c66fe1381813e0d34f1ce62c41a4b36aab9eac311161ff33a077ee29f61",
    "level1-universal/circuit/public_merkle.circom": "83293a1e7aac3f3ec42f510105881401cff07f5ec45be781282544450b83a899",
    "level1-universal/circuit/universal_policy.circom": "cfe5024e36a33055c5ee581d1724a9af14e1ed6c04599632440a505336af2aa8",
    "level2-blind/circuit/blind_policy.circom": "2853e3bc67060365fab7d889f87e28c06a9263083403a7d08880b46cb6149c1b",
    "level2-blind/circuit/constants.circom": "5298b83d4ff9488a97f1d99d95b19074500cd2754e51a8ad593cb31e67532dd5",
    "level2-blind/circuit/public_merkle.circom": "83293a1e7aac3f3ec42f510105881401cff07f5ec45be781282544450b83a899",
    "level2-blind/circuit/xtable.circom": "66b61bba6c521bf061c20ee6f22f7e5da003045279e8a4d93a25eb1a12eb9c8e",
+   "level2-blind/nested/change/circuit/nested_change.circom": "7550cb977096878377f3ad91fb6486336a6099a1e9591188778714c9322b5c0c",
    "stage0-gate/circuit/multiplier.circom": "91ae5014a9848764f18ece48fd954a373396ed777d1a1dc179d0194a955eba94",
    "stage0-gate/circuit/public_merkle.circom": "83293a1e7aac3f3ec42f510105881401cff07f5ec45be781282544450b83a899"
   },
@@ -104,12 +154,16 @@
   },
   "r1cs": {
    "level1-universal/build/universal_policy.r1cs": "3ae00167b5ddcf795c90c88c7fc879395c923260fb119edcf1bd21eb3907c697",
+   "level1-universal/change/build/change_policy.r1cs": "6d4a4ab6fea0bdb48ad0b473fb11013142b27d25bbb8bd27683399f5d1fc1b92",
    "level2-blind/build/blind_policy.r1cs": "7531184d3928209ea5bbbc71f887b1dedfba4b4e21673ba739199bc4b8b9c109",
+   "level2-blind/nested/change/build/nested_change.r1cs": "7dfa0c1405c89b17a49a5d40bf91ed11f52c503e0f40bc8945703909ba99109c",
    "stage0-gate/build/multiplier.r1cs": "f498680e7ebaff51fa9d24680573bef9c006f2da191e6bd6dcb2088afb7261c2"
   },
   "wasm": {
    "level1-universal/build/universal_policy_js/universal_policy.wasm": "3485320063d6dc665740a2b38091dab1d56b99ce5add4efc90c02d846adf0187",
+   "level1-universal/change/build/change_policy_js/change_policy.wasm": "7389ab7883bf685fbf1b314c88d03358812eab3ba7545a404b63080f3c45fb97",
    "level2-blind/build/blind_policy_js/blind_policy.wasm": "01312af3bf3d8816af208ef6b0bfe484a60572adf7013756b1b86da35587d9d4",
+   "level2-blind/nested/change/build/nested_change_js/nested_change.wasm": "d3e62b67e95156b6a59b8e0cc8363fcbdeecef8de76e4b86d2707e5f15ea4e48",
    "stage0-gate/build/multiplier_js/multiplier.wasm": "d53d4cad8cd6b6ae2eb312b15de93b284e9d77109e13600b91b8c405ff9a2c7c"
   }
  },

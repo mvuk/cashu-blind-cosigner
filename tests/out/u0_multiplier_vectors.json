@@ -5,7 +5,7 @@
  "shows": "multiplier: 3 witness vectors (positive and negative) per constraint group",
  "verdict": {
   "accepted": null,
-  "ms": 1070.7,
+  "ms": 288.3,
   "error": ""
  },
  "blindness": {

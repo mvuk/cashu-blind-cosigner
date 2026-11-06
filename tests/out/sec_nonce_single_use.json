@@ -6,7 +6,7 @@
  "verdict": {
   "accepted": false,
   "ms": 0.0,
-  "error": "second sign: refused (KeyError); bad proof: refused (bad proof); retry: refused (KeyError)"
+  "error": "second sign: refused (NonceRefused); bad proof: refused (bad proof); retry: refused (NonceRefused)"
  },
  "blindness": {
   "hits": [],

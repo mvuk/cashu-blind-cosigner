@@ -2,10 +2,10 @@
  "test": "sec_ros_plain_blind_schnorr",
  "level": 2,
  "group": "security",
- "shows": "plain blind Schnorr: 256 concurrent sessions -> 256+1 BIP340 signatures; the extra one pays the whole coin to the attacker",
+ "shows": "plain blind Schnorr with concurrent sessions (the pre-fix co-signer): 256 sessions -> 256+1 BIP340 signatures; the extra one pays the whole coin to the attacker",
  "verdict": {
   "accepted": true,
-  "ms": 15400.0,
+  "ms": 14900.0,
   "error": ""
  },
  "blindness": {
@@ -25,6 +25,6 @@
   "forgery_verifies_python": true,
   "forgery_verifies_libsecp256k1": true,
   "signatures_obtained": 257,
-  "seconds": 15.4
+  "seconds": 14.9
  }
 }

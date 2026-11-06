@@ -6,7 +6,7 @@
  "verdict": {
   "accepted": false,
   "ms": 0.0,
-  "error": "thread 'main' (5133453) panicked at src/main.rs:44:50: finalize_pruned (the program failed on this transaction): Execution(JetFailed(JetFailed))"
+  "error": "thread 'main' (5272754) panicked at src/main.rs:44:50: finalize_pruned (the program failed on this transaction): Execution(JetFailed(JetFailed))"
  },
  "blindness": {
   "hits": [],

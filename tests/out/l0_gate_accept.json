@@ -29,7 +29,7 @@
   "budget_wu": 60000,
   "accepted": true,
   "error": "",
-  "ms": 26.3,
+  "ms": 18.2,
   "cosigner_signature": {
    "sighash": "2c3337f209076a061ca2a0a683627b8a7c3558ff1fac5d085d99544c6034c8ce",
    "cosigner_xonly": "474c9c627ad19d0ae5c70050703dc62ebbee99885d054623f59f8f79a277904e",

@@ -13,12 +13,12 @@
    "native": {
     "accepted": true,
     "error": "",
-    "first_ms": 4.008209
+    "first_ms": 1.251542
    },
    "simplicity": {
     "accepted": true,
     "error": "",
-    "ms": 56.6
+    "ms": 17.9
    },
    "agree": true
   },
@@ -28,12 +28,12 @@
    "native": {
     "accepted": false,
     "error": "proof does not verify for this view and C",
-    "first_ms": 7.884375000000001
+    "first_ms": 1.2305409999999999
    },
    "simplicity": {
     "accepted": false,
     "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-    "ms": 54.4
+    "ms": 17.7
    },
    "agree": true
   },
@@ -43,12 +43,12 @@
    "native": {
     "accepted": false,
     "error": "proof does not decode: the input buffer contained invalid data",
-    "first_ms": 1.144875
+    "first_ms": 0.392291
    },
    "simplicity": {
     "accepted": false,
     "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-    "ms": 55.0
+    "ms": 17.4
    },
    "agree": true
   },
@@ -58,7 +58,7 @@
    "native": {
     "accepted": false,
     "error": "proof does not verify for this view and C",
-    "first_ms": 4.0505
+    "first_ms": 1.1472920000000002
    },
    "simplicity": null,
    "agree": null
@@ -69,12 +69,12 @@
    "native": {
     "accepted": false,
     "error": "proof does not verify for this view and C",
-    "first_ms": 11.731708000000001
+    "first_ms": 1.127333
    },
    "simplicity": {
     "accepted": false,
     "error": "Rejected(\"assertion failed / hidden branch reached (SIMPLICITY_ERR_EXEC_ASSERT)\")",
-    "ms": 16.3
+    "ms": 5.9
    },
    "agree": true
   },
@@ -84,7 +84,7 @@
    "native": {
     "accepted": false,
     "error": "witness key and C do not hash to the commitment",
-    "first_ms": 0.005292000000000001
+    "first_ms": 0.000833
    },
    "simplicity": null,
    "agree": null
@@ -95,21 +95,21 @@
    "native": {
     "accepted": false,
     "error": "witness key and C do not hash to the commitment",
-    "first_ms": 0.002
+    "first_ms": 0.00075
    },
    "simplicity": null,
    "agree": null
   }
  ],
  "timing_ms": {
-  "native_uncached_key": 5.224,
-  "native_cached_key": 4.54,
-  "simplicity_engine": 56.6,
+  "native_uncached_key": 0.956,
+  "native_cached_key": 0.498,
+  "simplicity_engine": 17.9,
   "iters": 200
  },
  "verdict": {
   "accepted": true,
-  "ms": 5.223695,
+  "ms": 0.9560339599999998,
   "error": ""
  },
  "blindness": {

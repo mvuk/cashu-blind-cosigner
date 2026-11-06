@@ -1,0 +1,204 @@
+{
+ "test": "u2n_nested_change_vectors",
+ "level": 2,
+ "group": "unit",
+ "shows": "nested_change: 10 witness vectors (positive and negative) per constraint group",
+ "verdict": {
+  "accepted": null,
+  "ms": 80339.5,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "vectors": [
+  {
+   "vector": "l2c_ok_cashu_melt",
+   "group": "statement",
+   "why": "honest cashu_melt spend: pay to the allowed key, change back to P2TR(Q)",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "3925622072634571918286881745465629978326749568530383537497904436769250642909"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_ok_payroll",
+   "group": "statement",
+   "why": "honest payroll spend: pay to the allowed key, change back to P2TR(Q)",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "10784019411972212653883312010433764064509797237149756087076217679797054637865"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_pay_over_cap",
+   "group": "policy.cap",
+   "why": "60,000 > 50,000 cap, honest c",
+   "expect": [
+    "assert",
+    "NestedChange",
+    "le.out === 1"
+   ],
+   "got": {
+    "ok": false,
+    "template": "NestedChange",
+    "file": "level2-blind/nested/change/circuit/nested_change.circom",
+    "line": 142,
+    "source": "le.out === 1;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_change_to_wrong_script",
+   "group": "change.script",
+   "why": "honest c for a tx sending the change to SHA256(\"thief\"): the circuit hashes the change to P2TR(Qx), so m differs",
+   "expect": [
+    "assert",
+    "NestedChange",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "NestedChange",
+    "file": "level2-blind/nested/change/circuit/nested_change.circom",
+    "line": 278,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_amounts_dont_sum",
+   "group": "change.sum",
+   "why": "tx pays 40,000 + 150,000 from a 200,000 coin (10,000 to fees)",
+   "expect": [
+    "assert",
+    "NestedChange",
+    "pay + change === inValue"
+   ],
+   "got": {
+    "ok": false,
+    "template": "NestedChange",
+    "file": "level2-blind/nested/change/circuit/nested_change.circom",
+    "line": 143,
+    "source": "pay + change === inValue;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_coin_value_lie",
+   "group": "change.sum",
+   "why": "same tx, the witness claims a 190,000 coin so the sum holds: sha_amounts (in m) differs from the real coin's",
+   "expect": [
+    "assert",
+    "NestedChange",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "NestedChange",
+    "file": "level2-blind/nested/change/circuit/nested_change.circom",
+    "line": 278,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_other_coin",
+   "group": "input_binding",
+   "why": "honest c for a tx spending ANOTHER coin of the same co-signer key (its script P2TR(Q')): sha_scriptpubkeys comes from the view's Qx, so m differs (the fixed finding)",
+   "expect": [
+    "assert",
+    "NestedChange",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "NestedChange",
+    "file": "level2-blind/nested/change/circuit/nested_change.circom",
+    "line": 278,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_two_inputs",
+   "group": "input_binding",
+   "why": "honest c for a 2-input tx (this coin + another): sha_amounts and sha_scriptpubkeys are computed for exactly one input",
+   "expect": [
+    "assert",
+    "NestedChange",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "NestedChange",
+    "file": "level2-blind/nested/change/circuit/nested_change.circom",
+    "line": 278,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_wrong_destination",
+   "group": "policy.destination",
+   "why": "honest c paying another key: C' = Poseidon(cap, key', salt) != pinned C",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "4400339844513072911477928447428736075449195102972424315957421051461704349208"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2c_change_overflow",
+   "group": "change.sum",
+   "why": "change >= 2^64 (with pay + change = inValue in the field): range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "chb.in <== change"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "NestedChange",
+     "file": "level2-blind/nested/change/circuit/nested_change.circom",
+     "line": 134,
+     "source": "chb.in <== change;"
+    }
+   },
+   "pass": true
+  }
+ ],
+ "n_vectors": 10,
+ "n_failed": 0
+}

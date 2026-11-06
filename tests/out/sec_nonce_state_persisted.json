@@ -1,0 +1,64 @@
+{
+ "test": "sec_nonce_state_persisted",
+ "level": 2,
+ "group": "security",
+ "shows": "the co-signer's nonce lives only in its own store: never in the user's session file, single use survives restarts (a 2nd signing request from another process is refused), one open session per key across processes",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "r never reaches the user; reuse refused across processes"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "cases": [
+  {
+   "case": "the nonce secret is in the co-signer store",
+   "pass": true,
+   "store": "cosigner_state/bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18.json"
+  },
+  {
+   "case": "the user's files never contain r",
+   "pass": true,
+   "user_files": [
+    "p1.input.json",
+    "p1.leaves.json",
+    "p1.session.json",
+    "p1.view.json"
+   ],
+   "session_fields": [
+    "C",
+    "R",
+    "Rp",
+    "X",
+    "alpha",
+    "app",
+    "beta",
+    "c",
+    "m",
+    "outputs"
+   ]
+  },
+  {
+   "case": "a second open session for the key (another process) is refused",
+   "pass": true,
+   "error": "a nonce is already open for this key: one session at a time (open: p1)"
+  },
+  {
+   "case": "after a restart the open session signs once, and the signature verifies",
+   "pass": true
+  },
+  {
+   "case": "a second signing request on the used nonce (process 3) is refused",
+   "pass": true,
+   "error": "nonce already used",
+   "key_extracted": false
+  },
+  {
+   "case": "the next session opens once the first is finished",
+   "pass": true
+  }
+ ]
+}

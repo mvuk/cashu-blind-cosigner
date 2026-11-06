@@ -5,7 +5,7 @@
  "shows": "level 0: the proof is bound to outputs_hash, so any change to the outputs (amount, extra output, split) is refused",
  "verdict": {
   "accepted": true,
-  "ms": 110.19999999999999,
+  "ms": 87.9,
   "error": "4 refusals as expected"
  },
  "blindness": {
@@ -19,7 +19,7 @@
    "accepted": true,
    "expected": true,
    "error": "",
-   "ms": 17.5,
+   "ms": 17.3,
    "pass": true
   },
   {
@@ -27,7 +27,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 23.2,
+   "ms": 17.6,
    "pass": true
   },
   {
@@ -35,7 +35,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 23.2,
+   "ms": 17.6,
    "pass": true
   },
   {
@@ -43,7 +43,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 22.9,
+   "ms": 17.7,
    "pass": true
   },
   {
@@ -51,7 +51,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 23.4,
+   "ms": 17.7,
    "pass": true
   }
  ]

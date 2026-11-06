@@ -2,10 +2,11 @@
 """Level 2, nested: a BLIND co-signer S inside Bark's KeyAgg(KeyAgg(U, S), A) + taproot tweak, next to a stock,
 non-blind Ark server A (captaind) that sees m. Variant "private-b" of projects/15-blind-cosigner/DESIGN.md §3.2.
 
-    co-signer S   per session: r1, r2;  R_S1 = r1 G, R_S2 = r2 G                              → (R_S1, R_S2)
     user          m = BIP341 sighash of the hidden tx spending the coin (output key Q);  β, ρ random
-                  Com = Poseidon(m_hi, m_lo, β limbs, ρ)                 (hiding, binding; opened by the proof)
-                  b_S = H_blind/noncecoef(R_S1 ‖ R_S2 ‖ Com);  R_S* = R_S1 + b_S R_S2
+                  Com = Poseidon(m_hi, m_lo, β limbs, ρ)                 (hiding, binding; opened by the proof) → Com
+    co-signer S   commit-before-nonce: keeps Com with the session; at most ONE open session per key
+                  (nonce_store.py); per session: r1, r2;  R_S1 = r1 G, R_S2 = r2 G                → (R_S1, R_S2)
+    user          b_S = H_blind/noncecoef(R_S1 ‖ R_S2 ‖ Com);  R_S* = R_S1 + b_S R_S2
                   α random; own MuSig2 nonce (u1, u2)
                   client nonce = (R_U1 + R_S* + αG + βS,  R_U2)        ← an ordinary BIP327 nonce to captaind
     captaind A    stock BIP327 for keys [C, A] with the tweak: sees m, returns its nonce and partial s_A
@@ -33,8 +34,13 @@ Soundness notes [I: reasoned, not proven or reviewed]
   knows, so it cannot carry S or any co-signer nonce R_S (the ingredient of ROS-style cross-session mixes).
   Producing such W for a chosen R without captaind is a Schnorr forgery for λ_A·A. If the user colludes with
   captaind (knows a), W = wG with w known: then it acts like extra α, which FW24 already allows.
-- Com binds m and β before b_S, hence before R_S*, is known (private-b). Choosing β after the fact would need a
-  hash fixed point. Com is hiding (ρ): without ρ, Com = Poseidon(m, c − nf λ_S e) would link sessions.
+- Com binds m and β before the co-signer draws its nonces (commit-before-nonce: commit() takes Com and the
+  co-signer uses that Com, never a later one, for b_S, the view and the signature). The proof opens Com, so c is
+  derived from the committed m and β. Com is hiding (ρ): without ρ, Com = Poseidon(m, c − nf λ_S e) would link
+  sessions. α* is NOT committed: it contains the user's MuSig2 nonce coefficient b, which depends on captaind's
+  nonce, and captaind answers after the client nonce. So after seeing R_S the user can still vary R (and so c)
+  through α and through fresh captaind rounds; commit-first alone does not remove the per-session choice ROS
+  needs. What does is the store's rule of ONE open nonce per co-signer key (sequential sessions), enforced here.
 - Not done: FW24's extraction (PKE of α, β, m in the proof), and a cryptographer's review of FW24 inside nested
   MuSig2 (DESIGN.md §6 Q1, Q2).
 
@@ -93,42 +99,60 @@ def blind_view_tx(c: int, Rs, com: int, coin: NestedKey) -> dict:
 
 # ---------------------------------------------------------------------------------------------------
 class BlindCoSigner:
-    """Holds x for S. Per session two nonces; signs a blinded challenge only after the engine accepts."""
-    def __init__(self, secret=COSIGNER_SECRET):
+    """Holds x for S. Per session two nonces; signs a blinded challenge only after the engine accepts.
+
+    Nonces live in the co-signer's own NonceStore (../nonce_store.py), keyed by S, in memory or under `state_dir`
+    (cosign.py: ../build/cosigner_state/, the same store as the flat co-signer: one open session per KEY, across
+    protocols). commit() requires the user's Com first; view() and sign() use that Com and refuse another."""
+    def __init__(self, secret=COSIGNER_SECRET, state_dir=None, ttl=None):
+        from nonce_store import NonceStore, DEFAULT_TTL
         X = mul(secret, G)
         self.x, self.S = (secret, X) if even(X) else (N - secret, neg(X))   # program keys are even (DESIGN §1.2)
-        self.sessions, self.used, self.seen = {}, set(), []
+        self.store = NonceStore.for_key(xb(self.S).hex(), state_dir, ttl=DEFAULT_TTL if ttl is None else ttl)
+        self.seen = []
+
+    @property
+    def sessions(self):
+        return self.store.open_sessions()
 
     def coin(self, U, A, exit_delta=EXIT_DELTA) -> NestedKey:
         """The coin record: U arrives with the ProgramKey request, A is the server's key. Public."""
         return NestedKey(U, self.S, A, exit_delta)
 
-    def commit(self, sid):
-        if sid in self.sessions or sid in self.used:
-            raise PermissionError('session id reused')
+    def commit(self, sid, com: int):
+        """Commit-before-nonce: the user's Com arrives first; then the nonce pair is drawn and returned."""
+        if com is None:
+            raise PermissionError('commit-before-nonce: the statement commitment Com comes first')
+        self.seen.append(('received', sid, 'Com', com.to_bytes(32, 'big')))
         r1, r2 = rnd(), rnd()
         R1, R2 = mul(r1, G), mul(r2, G)
-        self.sessions[sid] = (r1, r2, R1, R2)
+        self.store.open(sid, [r1, r2], ser(R1).hex() + ser(R2).hex(), com)     # refuses a 2nd open session
         self.seen.append(('sent', sid, 'R_S1', ser(R1))); self.seen.append(('sent', sid, 'R_S2', ser(R2)))
         return R1, R2
 
-    def restore(self, sid, r1, r2):            # demo plumbing: the nonce secret committed in session.py
-        self.sessions[sid] = (r1, r2, mul(r1, G), mul(r2, G))
+    def abort(self, sid):
+        return self.store.abort(sid)
+
+    def _check_com(self, com, com_first):
+        if com != com_first:
+            raise PermissionError('Com differs from the one committed before the nonce')
 
     def view(self, sid, c: int, com: int, coin: NestedKey):
-        r1, r2, R1, R2 = self.sessions[sid]
-        bS = blind_noncecoef(R1, R2, com)
+        (r1, r2), com_first = self.store.peek(sid)
+        self._check_com(com, com_first)
+        R1, R2 = mul(r1, G), mul(r2, G)
+        bS = blind_noncecoef(R1, R2, com_first)
         Rs = add(R1, mul(bS, R2))
-        return blind_view_tx(c, Rs, com, coin), Rs
+        return blind_view_tx(c, Rs, com_first, coin), Rs
 
     def sign(self, sid, c: int, com: int, approve) -> int:
         self.seen.append(('received', sid, 'c', c.to_bytes(32, 'big')))
-        self.seen.append(('received', sid, 'Com', com.to_bytes(32, 'big')))
-        r1, r2, R1, R2 = self.sessions.pop(sid)                # one partial per nonce pair, ever
-        self.used.add(sid)
+        (r1, r2), com_first = self.store.take(sid)              # one partial per nonce pair, ever (burned first)
+        self._check_com(com, com_first)
         if not approve(c):
             raise PermissionError('proof refused: no partial signature')
-        s = (r1 + blind_noncecoef(R1, R2, com) * r2 + c * self.x) % N
+        R1, R2 = mul(r1, G), mul(r2, G)
+        s = (r1 + blind_noncecoef(R1, R2, com_first) * r2 + c * self.x) % N
         self.seen.append(('sent', sid, 's', s.to_bytes(32, 'big')))
         return s
 
@@ -155,10 +179,17 @@ class User:
         X = mul(secret, G)
         self.u, self.U = secret, X
 
-    def prepare(self, coin: NestedKey, RS1, RS2, m: bytes):
-        """Steps before captaind: commitment, b_S, blinded client nonce."""
+    def commit_statement(self, m: bytes):
+        """Before the co-signer's nonce: fix m and β, and commit to them (Com goes to the co-signer first)."""
         st = {'m': m, 'beta': rnd(), 'rho': rnd() % R_FIELD, 'alpha': rnd()}
         st['com'] = commitment(m, st['beta'], st['rho'])
+        return st
+
+    def prepare(self, coin: NestedKey, RS1, RS2, st):
+        """Steps after the co-signer's nonces, before captaind: b_S, blinded client nonce. `st` comes from
+        commit_statement (a bare m is still accepted, committing on the spot, for the old order)."""
+        if isinstance(st, (bytes, bytearray)):
+            st = self.commit_statement(st)
         st['bS'] = blind_noncecoef(RS1, RS2, st['com'])
         st['Rs'] = add(RS1, mul(st['bS'], RS2))
         (u1, u2), (U1, U2) = fresh_nonce()

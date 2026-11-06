@@ -5,7 +5,7 @@
  "shows": "a proof is bound to the co-signer's own (c, R): any other session, nonce or challenge is refused by the engine",
  "verdict": {
   "accepted": true,
-  "ms": 111.3,
+  "ms": 88.5,
   "error": "4 refusals as expected"
  },
  "blindness": {
@@ -19,7 +19,7 @@
    "accepted": true,
    "expected": true,
    "error": "",
-   "ms": 21.8,
+   "ms": 17.9,
    "pass": true
   },
   {
@@ -27,7 +27,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 21.9,
+   "ms": 17.6,
    "pass": true
   },
   {
@@ -35,7 +35,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 22.3,
+   "ms": 17.7,
    "pass": true
   },
   {
@@ -43,7 +43,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 23.1,
+   "ms": 17.7,
    "pass": true
   },
   {
@@ -51,7 +51,7 @@
    "accepted": false,
    "expected": false,
    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
-   "ms": 22.2,
+   "ms": 17.6,
    "pass": true
   }
  ]

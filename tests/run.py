@@ -237,17 +237,26 @@ def l2_blind_sign():
 
 
 def l2_unlinkable():
-    from blind import CoSigner, linkable, sha as bsha, N as BN
+    """The real sessions s1, s2: blind.naive_link (the distinguisher that links every UNBLINDED session, checked on
+    a control set here) finds no link among the 4 pairings, and every pairing is explained by some blinding."""
+    from blind import CoSigner, link_matrix, pairing_consistent, sha as bsha, N as BN
     co = CoSigner(int.from_bytes(bsha(b'dev co-signer key'), 'big') % BN)
     sessions, sigs, ms = [], [], []
     for name in ('s1', 's2'):
         res, sess = l2_session(name)
         sessions.append((tuple(sess['R']), sess['c'], int(res['cosigner_saw']['s'], 16)))
         sigs.append(bytes.fromhex(res['signature'])); ms.append(bytes.fromhex(sess['m']))
-    link = linkable(co, sessions, sigs, ms)
+    links = sum(map(sum, link_matrix(co.X, sessions, sigs, ms)))
+    consistent = all(pairing_consistent(co.X, v, sg, m) for v in sessions for sg, m in zip(sigs, ms))
+    from security.unlink import sessions as control_sessions, analyse
+    from security.ros import isolated
+    ctl = isolated(lambda: analyse(*control_sessions(False, b'l2_unlinkable control', k=2)))()
+    ok = links == 0 and consistent and ctl['diagonal_links'] == 2
     t = {'test': 'l2_unlinkable', 'level': 2,
-         'shows': "for every (session, signature) pairing there are blinding factors that explain it, so the co-signer cannot match them",
-         'verdict': {'accepted': not link, 'ms': 0.0, 'error': ''}, 'blindness': {'hits': [], 'blind': not link}, 'pass': not link}
+         'shows': 'the linker that matches unblinded sessions (control: 2 of 2) matches none of the 4 (session, signature) '
+                  'pairings of s1, s2; every pairing is explained by some blinding',
+         'links_found': links, 'every_pairing_consistent': consistent, 'control_unblinded': ctl,
+         'verdict': {'accepted': ok, 'ms': 0.0, 'error': ''}, 'blindness': {'hits': [], 'blind': links == 0}, 'pass': ok}
     write('l2_unlinkable', t)
     return t
 
@@ -291,14 +300,18 @@ def heavy(f):
 
 
 def perf_rapidsnark_l2():
-    """Level 2 session s1, re-run end to end as session 'rs1' with PROVER=rapidsnark: the rapidsnark proof
-    verifies with snarkjs, goes through the unchanged pipeline (groth16_snarkjs.py witness, prune, the
+    """A fresh level 2 session 'rs1' (s1's app, cashu_melt), run end to end with PROVER=rapidsnark: the rapidsnark
+    proof verifies with snarkjs, goes through the unchanged pipeline (groth16_snarkjs.py witness, prune, the
     SimplicityOS engine) and the co-signer's blind signature verifies. s1's own files are not touched."""
-    import shutil, time as _t
-    import cosign
+    import time as _t
+    import cosign, session
     os.makedirs(NV, exist_ok=True)
-    for ext in ('session.json', 'input.json', 'leaves.json'):
-        shutil.copy(f'{L2}/s1.{ext}', f'{L2}/rs1.{ext}')
+    # a fresh session (the co-signer's store burns every nonce once, so s1's cannot be signed again)
+    for ext in ('result.json', 'cosigner_view.json'):
+        if os.path.exists(f'{L2}/rs1.{ext}'):
+            os.remove(f'{L2}/rs1.{ext}')
+    cosign.CoSigner(cosign.COSIGNER_SECRET, state_dir=cosign.COSIGNER_STATE).abort('rs1')
+    session.make('rs1', 'cashu_melt')
     old = os.environ.get('PROVER')
     os.environ['PROVER'] = 'rapidsnark'
     try:
@@ -549,7 +562,7 @@ def l2n_bad_proof():
     v2 = gateexec(f'{L2N}/n1', res1['program']['bitcoin_cmr'], f'{L2N}/n2.cosigner_view.json', ZK_TIER_WU)
     proto = l2n_mod('protocol')
     co = proto.BlindCoSigner()
-    co.commit('n1_replay')
+    co.commit('n1_replay', sess1['com'])            # the attacker commits n1's Com, then gets fresh nonces
     coin = co.coin(tuple(sess1['U']), tuple(sess1['A']))
     view, _ = co.view('n1_replay', sess1['c'], sess1['com'], coin)
     json.dump(view, open(f'{L2N}/n1_replay.cosigner_view.json', 'w'), indent=1)
@@ -639,7 +652,7 @@ def _integration_up():
         return False
 
 
-def _integration(name, script, level, what, accept_step, timeout):
+def _integration(name, script, level, what, accept_step, timeout, tag=None):
     import glob, time as _t
     if not _integration_up():
         t = {'test': name, 'level': level, 'shows': what, 'pass': True,
@@ -647,7 +660,7 @@ def _integration(name, script, level, what, accept_step, timeout):
              'verdict': {'accepted': None, 'ms': 0.0, 'error': 'skipped: no regtest stack'}, 'blindness': {'hits': [], 'blind': True}}
         write(name, t)
         return t
-    tag = os.path.basename(script).replace('run-', '').replace('.sh', '')
+    tag = tag or os.path.basename(script).replace('run-', '').replace('.sh', '')
     t0 = _t.time()
     r = subprocess.run(['bash', os.path.join(INTEG, script)], capture_output=True, text=True, timeout=timeout)
     rec = [p for p in glob.glob(os.path.join(INTEG, 'receipts', f'{tag}-*.json')) if os.path.getmtime(p) >= t0 - 1]
@@ -693,7 +706,24 @@ def integration_l2_regtest():
                         'is not wired (integration/INTEGRATION-L2.md)', 's1-blind-view-accept', 600)
 
 
-TESTS.update({f.__name__: f for f in (integration_l0_regtest, integration_l1_regtest, integration_l2_regtest)})
+def integration_l2_blind_regtest():
+    """Level 2 for real: a joint program coin pays by arkoor; both package signatures (checkpoint and arkoor)
+    go through the blind route; everything the co-signer process received is scanned for the transactions,
+    sighashes, outputs and amount; plus tampered proof, unprovable redirect, concurrent nonce, restart and
+    replay refusals."""
+    t = _integration('integration_l2_blind_regtest', 'run-l2-blind.sh', 2,
+                     'blind co-signing end to end on regtest: real VTXO payment, co-signer never receives tx/outputs/amounts',
+                     'blind-payment-to-employee', 3600, tag='l2blind')
+    if t.get('receipt'):
+        f = json.load(open(t['receipt']))['facts'].get('received_scan') or {}
+        t['blindness'] = {'hits': f.get('hits', []), 'blind': bool(f) and f.get('blind', False),
+                          'scanned': f"{f.get('requests_scanned')} requests, {f.get('bytes_scanned')} bytes: {f.get('routes')}"}
+        t['pass'] = t['pass'] and t['blindness']['blind']
+        write('integration_l2_blind_regtest', t)
+    return t
+
+
+TESTS.update({f.__name__: f for f in (integration_l0_regtest, integration_l1_regtest, integration_l2_regtest, integration_l2_blind_regtest)})
 
 
 

@@ -2,7 +2,7 @@
  "test": "integration_l0_regtest",
  "level": 0,
  "shows": "Groth16 gate as a real program coin: funded by arkoor, refused at 40k, tampered and redirected proofs refused, the valid proof co-signed and bob paid",
- "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l0-20261106-081353.json",
+ "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l0-20261106-094232.json",
  "steps": [
   "PASS prove-payment-to-bob (expect accept, got accept)",
   "PASS fund-stock-key (expect accept, got accept)",
@@ -23,7 +23,7 @@
  "passed": "15/15",
  "verdict": {
   "accepted": true,
-  "ms": 180882.91573524475,
+  "ms": 101438.42887878418,
   "error": ""
  },
  "blindness": {

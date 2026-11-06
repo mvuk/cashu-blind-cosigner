@@ -5,7 +5,7 @@
  "shows": "universal_policy: 11 witness vectors (positive and negative) per constraint group",
  "verdict": {
   "accepted": null,
-  "ms": 8017.8,
+  "ms": 2419.7,
   "error": ""
  },
  "blindness": {

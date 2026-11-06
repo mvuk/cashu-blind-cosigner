@@ -10,6 +10,7 @@
              checked with libsecp256k1 against x(Q) on the real BIP341 sighash
 
     cosign.py <session>            writes build/<session>.result.json
+    cosign.py <session> --abort    burns the session's open nonce pair without signing
 """
 import json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +26,7 @@ VERIFY = os.path.join(ROOT, 'tools', 'bip340verify', 'target', 'release', 'bip34
 LOCK = os.path.join(ROOT, '.heavy.lock')
 ZK_TIER_WU = 60_000
 B = os.path.join(HERE, 'build')
+COSIGNER_STATE = os.path.join(os.path.dirname(HERE), 'build', 'cosigner_state')   # the co-signer's own store
 
 
 def run(*cmd, env=None, **kw):
@@ -76,8 +78,7 @@ def main(name):
     res['witness_s'], res['prove_s'] = user_prove(name)
 
     # ---- co-signer: its coin record, its own nonces, the blind view it builds itself
-    co = BlindCoSigner()
-    co.restore(name, *sess['cosigner_r'])
+    co = BlindCoSigner(state_dir=COSIGNER_STATE)       # a fresh process: its nonces and the session's Com are in its store
     coin = co.coin(tuple(sess['U']), tuple(sess['A']))
     assert coin.Qx.hex() == sess['Qx']
     c, com = sess['c'], sess['com']
@@ -114,4 +115,7 @@ def main(name):
 
 
 if __name__ == '__main__':
-    print(json.dumps(main(sys.argv[1]), indent=1))
+    if '--abort' in sys.argv[2:]:
+        print('burned' if BlindCoSigner(state_dir=COSIGNER_STATE).abort(sys.argv[1]) else 'no open nonce')
+    else:
+        print(json.dumps(main(sys.argv[1]), indent=1))

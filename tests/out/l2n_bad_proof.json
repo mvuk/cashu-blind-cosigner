@@ -4,7 +4,7 @@
  "shows": "over-cap: no proof; n1 proof against n2: refused; n1 replayed into a fresh session: refused, no partial",
  "verdict": {
   "accepted": false,
-  "ms": 114.1,
+  "ms": 35.4,
   "error": "n2: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\") | replay: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
   "over_cap_no_witness": true,
   "replay_partial_released": false

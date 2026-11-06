@@ -20,7 +20,7 @@ def run_circuit(circuit, name):
                        ({'root': str(got['root'])} if got.get('ok') else {}),
                 'pass': witness.check(vec, got, vec['expected_root'])}
 
-    workers = int(os.environ.get('ZKT_WITNESS_JOBS', '3' if circuit == 'blind_policy' else '1'))
+    workers = int(os.environ.get('ZKT_WITNESS_JOBS', {'blind_policy': '3', 'nested_change': '2'}.get(circuit, '1')))
     with ThreadPoolExecutor(workers) as ex:
         rows = list(ex.map(one, vs))
     bad = [r['vector'] for r in rows if not r['pass']]

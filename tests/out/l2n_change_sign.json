@@ -1,0 +1,87 @@
+{
+ "test": "l2n_change_sign",
+ "level": 2,
+ "group": "nested",
+ "shows": "nested blind co-signing of a real payment with change (pay <= cap to the allowed key, change back to the coin's own P2TR(Q), pay + change = the coin's value): the engine accepts, the aggregate BIP340 signature verifies on the 2-output tx (libsecp256k1); nc1's proof on nc2's view and an over-cap spend are refused",
+ "verdict": {
+  "accepted": true,
+  "ms": 42.599999999999994,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "sessions": [
+  {
+   "session": "nc1",
+   "spend": "cashu_melt",
+   "outputs": [
+    [
+     150000,
+     "51201c9c8486e7b61653016f60835c79115a13f28340311e99eae544db0f4f17510c"
+    ],
+    [
+     50000,
+     "5120bbee71caa18f32568f6876c682a2fe28b87cb73643afddc4d59d7621bfdeec65"
+    ]
+   ],
+   "engine": {
+    "budget_wu": 60000,
+    "accepted": true,
+    "error": "",
+    "ms": 23.9
+   },
+   "cost_mwu": "48958857",
+   "cmr": "ca5623e8f03fa7346126b57320b49a0d1c69d44327e491173eb3655f9c51e69d",
+   "two_outputs_change_to_coin": true,
+   "m_is_bip341_of_the_2_output_tx": true,
+   "signed": true,
+   "libsecp256k1_verifies": true,
+   "timing_s": {
+    "witness": 32.88,
+    "prove": 2.24
+   },
+   "blind": true,
+   "pass": true
+  },
+  {
+   "session": "nc2",
+   "spend": "payroll",
+   "outputs": [
+    [
+     40000,
+     "512000a6071a503b54752a9969d6f25796347b1266b071acd2752e13c5ca70366099"
+    ],
+    [
+     160000,
+     "5120bbee71caa18f32568f6876c682a2fe28b87cb73643afddc4d59d7621bfdeec65"
+    ]
+   ],
+   "engine": {
+    "budget_wu": 60000,
+    "accepted": true,
+    "error": "",
+    "ms": 18.7
+   },
+   "cost_mwu": "48958857",
+   "cmr": "7985349285bc8df3867d957eaba26951cd6dbf07ceabdc3caa0c070faf348212",
+   "two_outputs_change_to_coin": true,
+   "m_is_bip341_of_the_2_output_tx": true,
+   "signed": true,
+   "libsecp256k1_verifies": true,
+   "timing_s": {
+    "witness": 37.61,
+    "prove": 2.46
+   },
+   "blind": true,
+   "pass": true
+  }
+ ],
+ "replay_nc1_on_nc2": {
+  "accepted": false,
+  "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+ },
+ "over_cap_no_witness": true
+}

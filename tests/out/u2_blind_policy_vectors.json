@@ -5,7 +5,7 @@
  "shows": "blind_policy: 17 witness vectors (positive and negative) per constraint group",
  "verdict": {
   "accepted": null,
-  "ms": 787442.3,
+  "ms": 64999.2,
   "error": ""
  },
  "blindness": {
