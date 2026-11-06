@@ -12,3 +12,4 @@ third_party/
 *_js/
 *_cpp/
 __pycache__/
+integration-frost/tools/prunesrv/prunesrv

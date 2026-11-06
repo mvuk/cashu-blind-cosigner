@@ -1,0 +1,1114 @@
+{
+ "format": "simplicityos-zk/frost-l2-blind/v1",
+ "level": "python + libsimplicity C engine (gateexec) + libsecp256k1",
+ "result": "PASS",
+ "passed": 18,
+ "total": 18,
+ "research": "binding factor without msg (bound to B, sid, X, Com); no security proof; dealer keys; see frost.py",
+ "steps": [
+  {
+   "step": "f1-tampered-refused-by-every-member",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "refusals": {
+     "1": "member 1: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "2": "member 2: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "3": "member 3: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "4": "member 4: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "5": "member 5: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+    },
+    "shares": []
+   }
+  },
+  {
+   "step": "f1-each-member-ran-its-verifier-and-refused",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "refusals": {
+     "1": "member 1: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "2": "member 2: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "3": "member 3: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "4": "member 4: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "5": "member 5: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+    },
+    "shares": []
+   }
+  },
+  {
+   "step": "f2-same-coin-cmr",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139"
+  },
+  {
+   "step": "f2-member-2-down-panel-signs",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "signers": [
+     1,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "step": "f2-bip340-python",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": ""
+  },
+  {
+   "step": "f2-bip340-libsecp256k1",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "true"
+  },
+  {
+   "step": "f2-each-signer-ran-the-verifier",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": [
+    {
+     "member": 1,
+     "approved": true,
+     "verdict": {
+      "budget_wu": 60000,
+      "accepted": true,
+      "error": "",
+      "ms": 19.8
+     },
+     "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98"
+    },
+    {
+     "member": 3,
+     "approved": true,
+     "verdict": {
+      "budget_wu": 60000,
+      "accepted": true,
+      "error": "",
+      "ms": 18.5
+     },
+     "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98"
+    },
+    {
+     "member": 4,
+     "approved": true,
+     "verdict": {
+      "budget_wu": 60000,
+      "accepted": true,
+      "error": "",
+      "ms": 19.2
+     },
+     "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98"
+    },
+    {
+     "member": 5,
+     "approved": true,
+     "verdict": {
+      "budget_wu": 60000,
+      "accepted": true,
+      "error": "",
+      "ms": 20.3
+     },
+     "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98"
+    }
+   ]
+  },
+  {
+   "step": "f2-member-2-never-asked",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": ""
+  },
+  {
+   "step": "blind-no-secret-in-any-member-transcript",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "leaks": []
+   }
+  },
+  {
+   "step": "f3-cross-session-proof-refused-by-every-member",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "refusals": {
+     "1": "member 1: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "2": "member 2: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "3": "member 3: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "4": "member 4: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "5": "member 5: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+    },
+    "shares": []
+   }
+  },
+  {
+   "step": "f3-every-asked-member-refused",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": ""
+  },
+  {
+   "step": "f4-altered-commitment-refused-by-member-1",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "refusals": {
+     "1": "member 1: B does not carry this member's own commitment unchanged",
+     "2": "member 2: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "3": "member 3: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "4": "member 4: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+     "5": "member 5: engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+    },
+    "shares": []
+   }
+  },
+  {
+   "step": "f4-member-1-refused-before-engine",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "member 1: B does not carry this member's own commitment unchanged"
+  },
+  {
+   "step": "ros-second-concurrent-session-refused",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "open": "f5 on [1, 2, 3]",
+    "other_signer_sets": [
+     "[1, 2, 3]: refused",
+     "[1, 2, 4]: refused",
+     "[1, 2, 5]: refused",
+     "[1, 3, 4]: refused",
+     "[1, 3, 5]: refused",
+     "[1, 4, 5]: refused",
+     "[2, 3, 4]: refused",
+     "[2, 3, 5]: refused",
+     "[2, 4, 5]: refused",
+     "[3, 4, 5]: refused"
+    ],
+    "max_concurrent_sessions_per_panel_key": 1
+   }
+  },
+  {
+   "step": "ros-aborted-nonces-burned-unsigned",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {}
+   }
+  },
+  {
+   "step": "restart-reused-nonce-refused",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "member 1: nonce already used"
+  },
+  {
+   "step": "below-quorum-waits",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "only 2 of the needed 3 members are up: waiting (no nonce opened); open nonces {1: {}, 2: {}, 3: {}, 4: {}, 5: {}}"
+  },
+  {
+   "step": "over-cap-has-no-proof",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "nd_policy_js/witness_calculator.js:216:20)\n    at /Users/matthew/simplicityos-zk/level2-blind/build/blind_policy_js/generate_witness.js:16:38\n\nNode.js v22.23.4\n"
+  }
+ ],
+ "facts": {
+  "panel": {
+   "t": 3,
+   "n": 5,
+   "keygen": "REGTEST trusted dealer, Shamir shares of the dev co-signer key",
+   "X": "bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18",
+   "verifying_shares": {
+    "1": "02f9dc1f186cfb336c557cb048a4f84750f5649a41f716de346bad2c6c87b29111",
+    "2": "03bd03cb3b1a5f6e389b1bc3efcc216830a7978a023ca76851b89dc9d225bda1f1",
+    "3": "03c349d7b256f407e3a2a3828f8bf85b9524c9f1affc969087a873e3ae3457302c",
+    "4": "03741b2dcfb489dddd938c8d157e2e7b49efe9ee58fd7ed50b75ba71a9f5004b1d",
+    "5": "035b9f99a9fa07f533d9f76994ec5ab65f781d6aaae66d7f6c164609f7074b4c74"
+   }
+  },
+  "coin_cmr": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+  "policy_commitment_C": "00b485ab8130b733f9863c1509b488d46849e1fd70e6cfdc42e15550e1ab1da1",
+  "prove_f1": {
+   "bitcoin_cmr": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+   "cost_mwu": "48958857",
+   "prog_bytes": 34201,
+   "wit_bytes": 18432,
+   "prove_s": 12.9,
+   "prover": "rapidsnark",
+   "prune_s": 72.2
+  },
+  "f2_signer_set": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "prove_f2": {
+   "bitcoin_cmr": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+   "cost_mwu": "48958857",
+   "prog_bytes": 34198,
+   "wit_bytes": 18432,
+   "prove_s": 14.6,
+   "prover": "rapidsnark",
+   "prune_s": 74.6
+  },
+  "f2": {
+   "signature": "8c6f3b10bcaa53332081132be06985860329300eee0cb5e539832caa6d2f102b634ef9ba5f3b74bcd12243a03b58a4f8f92ddc7952a77c320a140dcf7f063698",
+   "m": "dbec360c4a0a67a08a3e944a78ccaecd6faf163d388739373814d13a9e3af774",
+   "X": "bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18",
+   "signers": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  "member_store_example": {
+   "path": "state/bfc451dde2fc5a60\u2026-m1.json",
+   "used": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5"
+   ],
+   "open": []
+  }
+ },
+ "member_transcript": [
+  {
+   "member": 1,
+   "t": 1793929355.206,
+   "op": "commit",
+   "sid": "f1",
+   "approved": true,
+   "received": {
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d"
+   },
+   "sent": {
+    "D": "02e64bcb87d4431b7ec83177be06983b5ac2bc7b13275b9fcde95d7debf9d8546c",
+    "E": "020022b09bb21e78205714e5ceb4a52e10c00c8dd7782910497e36040910a05ee1"
+   }
+  },
+  {
+   "member": 2,
+   "t": 1793929355.216,
+   "op": "commit",
+   "sid": "f1",
+   "approved": true,
+   "received": {
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d"
+   },
+   "sent": {
+    "D": "020f301319f784964514f4bf3af95df740c20d06ee2ff88fcdb0e7d47cc960583b",
+    "E": "02b9677494cccae56140e44fa21c7d30001bb9c14fedb7003993b266d51d4a60d2"
+   }
+  },
+  {
+   "member": 3,
+   "t": 1793929355.226,
+   "op": "commit",
+   "sid": "f1",
+   "approved": true,
+   "received": {
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d"
+   },
+   "sent": {
+    "D": "020242f8f5cbf040386694beddeafe32a9ea1c2fd61cde8d513d79b30f892266f8",
+    "E": "020d03c4a5fb3cd2a670bde3d36fa4564de6eeb233d05cb82aa74136221c9047e4"
+   }
+  },
+  {
+   "member": 4,
+   "t": 1793929355.235,
+   "op": "commit",
+   "sid": "f1",
+   "approved": true,
+   "received": {
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d"
+   },
+   "sent": {
+    "D": "02ea0fd2d26f01abbfa9f9ec39acc8dd5f167512891901878d54783c23cde682ce",
+    "E": "02726a6950b7e1a24674a1227b2ae4436cf47f0e6d69c3dfbb7832b753ebc2eb57"
+   }
+  },
+  {
+   "member": 5,
+   "t": 1793929355.245,
+   "op": "commit",
+   "sid": "f1",
+   "approved": true,
+   "received": {
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d"
+   },
+   "sent": {
+    "D": "023297f997cd90632abe50cc9950396ededc0ba3d1833856a233e971e36b2c4ab0",
+    "E": "02d4c6f70475dfd87fe707cb2b4dda926cd7caa4762e767d4e1d0b922e543bd319"
+   }
+  },
+  {
+   "member": 1,
+   "t": 1793929444.182,
+   "op": "sign",
+   "sid": "f1",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "1c3ab17564d0f76135f6543ee723cd6decf1f7b0d7d99b2afd75247c187654fb",
+    "B": "000102e64bcb87d4431b7ec83177be06983b5ac2bc7b13275b9fcde95d7debf9d8546c020022b09bb21e78205714e5ceb4a52e10c00c8dd7782910497e36040910a05ee10002020f301319f784964514f4bf3af95df740c20d06ee2ff88fcdb0e7d47cc960583b02b9677494cccae56140e44fa21c7d30001bb9c14fedb7003993b266d51d4a60d20003020242f8f5cbf040386694beddeafe32a9ea1c2fd61cde8d513d79b30f892266f8020d03c4a5fb3cd2a670bde3d36fa4564de6eeb233d05cb82aa74136221c9047e4000402ea0fd2d26f01abbfa9f9ec39acc8dd5f167512891901878d54783c23cde682ce02726a6950b7e1a24674a1227b2ae4436cf47f0e6d69c3dfbb7832b753ebc2eb570005023297f997cd90632abe50cc9950396ededc0ba3d1833856a233e971e36b2c4ab002d4c6f70475dfd87fe707cb2b4dda926cd7caa4762e767d4e1d0b922e543bd319",
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d",
+    "envelope": "f1.tampered"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 20.3
+   },
+   "view_outputs_hash": "56679f5ee6e1d50006cd5b032db7330680f12d86d0dd6365e8ddc6a8b06f0bf9"
+  },
+  {
+   "member": 2,
+   "t": 1793929444.257,
+   "op": "sign",
+   "sid": "f1",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "1c3ab17564d0f76135f6543ee723cd6decf1f7b0d7d99b2afd75247c187654fb",
+    "B": "000102e64bcb87d4431b7ec83177be06983b5ac2bc7b13275b9fcde95d7debf9d8546c020022b09bb21e78205714e5ceb4a52e10c00c8dd7782910497e36040910a05ee10002020f301319f784964514f4bf3af95df740c20d06ee2ff88fcdb0e7d47cc960583b02b9677494cccae56140e44fa21c7d30001bb9c14fedb7003993b266d51d4a60d20003020242f8f5cbf040386694beddeafe32a9ea1c2fd61cde8d513d79b30f892266f8020d03c4a5fb3cd2a670bde3d36fa4564de6eeb233d05cb82aa74136221c9047e4000402ea0fd2d26f01abbfa9f9ec39acc8dd5f167512891901878d54783c23cde682ce02726a6950b7e1a24674a1227b2ae4436cf47f0e6d69c3dfbb7832b753ebc2eb570005023297f997cd90632abe50cc9950396ededc0ba3d1833856a233e971e36b2c4ab002d4c6f70475dfd87fe707cb2b4dda926cd7caa4762e767d4e1d0b922e543bd319",
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d",
+    "envelope": "f1.tampered"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 21.5
+   },
+   "view_outputs_hash": "56679f5ee6e1d50006cd5b032db7330680f12d86d0dd6365e8ddc6a8b06f0bf9"
+  },
+  {
+   "member": 3,
+   "t": 1793929444.319,
+   "op": "sign",
+   "sid": "f1",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "1c3ab17564d0f76135f6543ee723cd6decf1f7b0d7d99b2afd75247c187654fb",
+    "B": "000102e64bcb87d4431b7ec83177be06983b5ac2bc7b13275b9fcde95d7debf9d8546c020022b09bb21e78205714e5ceb4a52e10c00c8dd7782910497e36040910a05ee10002020f301319f784964514f4bf3af95df740c20d06ee2ff88fcdb0e7d47cc960583b02b9677494cccae56140e44fa21c7d30001bb9c14fedb7003993b266d51d4a60d20003020242f8f5cbf040386694beddeafe32a9ea1c2fd61cde8d513d79b30f892266f8020d03c4a5fb3cd2a670bde3d36fa4564de6eeb233d05cb82aa74136221c9047e4000402ea0fd2d26f01abbfa9f9ec39acc8dd5f167512891901878d54783c23cde682ce02726a6950b7e1a24674a1227b2ae4436cf47f0e6d69c3dfbb7832b753ebc2eb570005023297f997cd90632abe50cc9950396ededc0ba3d1833856a233e971e36b2c4ab002d4c6f70475dfd87fe707cb2b4dda926cd7caa4762e767d4e1d0b922e543bd319",
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d",
+    "envelope": "f1.tampered"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 21.2
+   },
+   "view_outputs_hash": "56679f5ee6e1d50006cd5b032db7330680f12d86d0dd6365e8ddc6a8b06f0bf9"
+  },
+  {
+   "member": 4,
+   "t": 1793929444.38,
+   "op": "sign",
+   "sid": "f1",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "1c3ab17564d0f76135f6543ee723cd6decf1f7b0d7d99b2afd75247c187654fb",
+    "B": "000102e64bcb87d4431b7ec83177be06983b5ac2bc7b13275b9fcde95d7debf9d8546c020022b09bb21e78205714e5ceb4a52e10c00c8dd7782910497e36040910a05ee10002020f301319f784964514f4bf3af95df740c20d06ee2ff88fcdb0e7d47cc960583b02b9677494cccae56140e44fa21c7d30001bb9c14fedb7003993b266d51d4a60d20003020242f8f5cbf040386694beddeafe32a9ea1c2fd61cde8d513d79b30f892266f8020d03c4a5fb3cd2a670bde3d36fa4564de6eeb233d05cb82aa74136221c9047e4000402ea0fd2d26f01abbfa9f9ec39acc8dd5f167512891901878d54783c23cde682ce02726a6950b7e1a24674a1227b2ae4436cf47f0e6d69c3dfbb7832b753ebc2eb570005023297f997cd90632abe50cc9950396ededc0ba3d1833856a233e971e36b2c4ab002d4c6f70475dfd87fe707cb2b4dda926cd7caa4762e767d4e1d0b922e543bd319",
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d",
+    "envelope": "f1.tampered"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 20.5
+   },
+   "view_outputs_hash": "56679f5ee6e1d50006cd5b032db7330680f12d86d0dd6365e8ddc6a8b06f0bf9"
+  },
+  {
+   "member": 5,
+   "t": 1793929444.444,
+   "op": "sign",
+   "sid": "f1",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "1c3ab17564d0f76135f6543ee723cd6decf1f7b0d7d99b2afd75247c187654fb",
+    "B": "000102e64bcb87d4431b7ec83177be06983b5ac2bc7b13275b9fcde95d7debf9d8546c020022b09bb21e78205714e5ceb4a52e10c00c8dd7782910497e36040910a05ee10002020f301319f784964514f4bf3af95df740c20d06ee2ff88fcdb0e7d47cc960583b02b9677494cccae56140e44fa21c7d30001bb9c14fedb7003993b266d51d4a60d20003020242f8f5cbf040386694beddeafe32a9ea1c2fd61cde8d513d79b30f892266f8020d03c4a5fb3cd2a670bde3d36fa4564de6eeb233d05cb82aa74136221c9047e4000402ea0fd2d26f01abbfa9f9ec39acc8dd5f167512891901878d54783c23cde682ce02726a6950b7e1a24674a1227b2ae4436cf47f0e6d69c3dfbb7832b753ebc2eb570005023297f997cd90632abe50cc9950396ededc0ba3d1833856a233e971e36b2c4ab002d4c6f70475dfd87fe707cb2b4dda926cd7caa4762e767d4e1d0b922e543bd319",
+    "com": "2813f9e69a14be022beecdd58414e0277707ca3a3cc5b7d54e06e2921a2f1e9d",
+    "envelope": "f1.tampered"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 21.7
+   },
+   "view_outputs_hash": "56679f5ee6e1d50006cd5b032db7330680f12d86d0dd6365e8ddc6a8b06f0bf9"
+  },
+  {
+   "member": 1,
+   "t": 1793929444.732,
+   "op": "commit",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777"
+   },
+   "sent": {
+    "D": "037fcf171823e58074e43d3978aebf4ffab5e6231233a0cd096721fc01f94e9931",
+    "E": "031feb6a667ad26494d7781b2730da461547405cb71bce16f85261adee71a5e449"
+   }
+  },
+  {
+   "member": 3,
+   "t": 1793929444.744,
+   "op": "commit",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777"
+   },
+   "sent": {
+    "D": "02efb4a05f8bcba5dd9a759971acf8f907364b9a8c9b507b29b9efbdea7f7a5bb0",
+    "E": "034f5c6ae097d150a19d950facf1a6da94d86d9bd250c080f27189780a0a54ec8c"
+   }
+  },
+  {
+   "member": 4,
+   "t": 1793929444.755,
+   "op": "commit",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777"
+   },
+   "sent": {
+    "D": "036a8e196efe0c85c26f88a2950cfa3ecc0bb743cbaced4a677f69c8d343b4412e",
+    "E": "02f1e4cc69d1302c34eb49afdc9d7fcdd8c102a6529e8d87eeaf8a86fca46f95ef"
+   }
+  },
+  {
+   "member": 5,
+   "t": 1793929444.767,
+   "op": "commit",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777"
+   },
+   "sent": {
+    "D": "0340288aec28ff9929e6c8a728a014285ffc00de653721329f64b4e9ce280e2fd1",
+    "E": "03eee8dfff0eb4cce36904c532d85f42ea8e01238fddd2ebadd486e45a597acb0e"
+   }
+  },
+  {
+   "member": 1,
+   "t": 1793929538.399,
+   "op": "sign",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "0001037fcf171823e58074e43d3978aebf4ffab5e6231233a0cd096721fc01f94e9931031feb6a667ad26494d7781b2730da461547405cb71bce16f85261adee71a5e449000302efb4a05f8bcba5dd9a759971acf8f907364b9a8c9b507b29b9efbdea7f7a5bb0034f5c6ae097d150a19d950facf1a6da94d86d9bd250c080f27189780a0a54ec8c0004036a8e196efe0c85c26f88a2950cfa3ecc0bb743cbaced4a677f69c8d343b4412e02f1e4cc69d1302c34eb49afdc9d7fcdd8c102a6529e8d87eeaf8a86fca46f95ef00050340288aec28ff9929e6c8a728a014285ffc00de653721329f64b4e9ce280e2fd103eee8dfff0eb4cce36904c532d85f42ea8e01238fddd2ebadd486e45a597acb0e",
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": true,
+    "error": "",
+    "ms": 19.8
+   },
+   "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98",
+   "sent": {
+    "s_i": "7a80e161bb48f30d2a8196d93883d1363ba4c528f035cca79330737f1ef9ef25"
+   }
+  },
+  {
+   "member": 3,
+   "t": 1793929538.454,
+   "op": "sign",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "0001037fcf171823e58074e43d3978aebf4ffab5e6231233a0cd096721fc01f94e9931031feb6a667ad26494d7781b2730da461547405cb71bce16f85261adee71a5e449000302efb4a05f8bcba5dd9a759971acf8f907364b9a8c9b507b29b9efbdea7f7a5bb0034f5c6ae097d150a19d950facf1a6da94d86d9bd250c080f27189780a0a54ec8c0004036a8e196efe0c85c26f88a2950cfa3ecc0bb743cbaced4a677f69c8d343b4412e02f1e4cc69d1302c34eb49afdc9d7fcdd8c102a6529e8d87eeaf8a86fca46f95ef00050340288aec28ff9929e6c8a728a014285ffc00de653721329f64b4e9ce280e2fd103eee8dfff0eb4cce36904c532d85f42ea8e01238fddd2ebadd486e45a597acb0e",
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": true,
+    "error": "",
+    "ms": 18.5
+   },
+   "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98",
+   "sent": {
+    "s_i": "73d005faa5aad7c5078f89d46930bf33f383266c9b890b8fb7a5aaa4e55e06ea"
+   }
+  },
+  {
+   "member": 4,
+   "t": 1793929538.507,
+   "op": "sign",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "0001037fcf171823e58074e43d3978aebf4ffab5e6231233a0cd096721fc01f94e9931031feb6a667ad26494d7781b2730da461547405cb71bce16f85261adee71a5e449000302efb4a05f8bcba5dd9a759971acf8f907364b9a8c9b507b29b9efbdea7f7a5bb0034f5c6ae097d150a19d950facf1a6da94d86d9bd250c080f27189780a0a54ec8c0004036a8e196efe0c85c26f88a2950cfa3ecc0bb743cbaced4a677f69c8d343b4412e02f1e4cc69d1302c34eb49afdc9d7fcdd8c102a6529e8d87eeaf8a86fca46f95ef00050340288aec28ff9929e6c8a728a014285ffc00de653721329f64b4e9ce280e2fd103eee8dfff0eb4cce36904c532d85f42ea8e01238fddd2ebadd486e45a597acb0e",
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": true,
+    "error": "",
+    "ms": 19.2
+   },
+   "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98",
+   "sent": {
+    "s_i": "4b8f7e81f3898e17fbeed4b48b02c2f887fd8183f678baf893ab8ad6ac2c2757"
+   }
+  },
+  {
+   "member": 5,
+   "t": 1793929538.564,
+   "op": "sign",
+   "sid": "f2",
+   "approved": true,
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "0001037fcf171823e58074e43d3978aebf4ffab5e6231233a0cd096721fc01f94e9931031feb6a667ad26494d7781b2730da461547405cb71bce16f85261adee71a5e449000302efb4a05f8bcba5dd9a759971acf8f907364b9a8c9b507b29b9efbdea7f7a5bb0034f5c6ae097d150a19d950facf1a6da94d86d9bd250c080f27189780a0a54ec8c0004036a8e196efe0c85c26f88a2950cfa3ecc0bb743cbaced4a677f69c8d343b4412e02f1e4cc69d1302c34eb49afdc9d7fcdd8c102a6529e8d87eeaf8a86fca46f95ef00050340288aec28ff9929e6c8a728a014285ffc00de653721329f64b4e9ce280e2fd103eee8dfff0eb4cce36904c532d85f42ea8e01238fddd2ebadd486e45a597acb0e",
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": true,
+    "error": "",
+    "ms": 20.3
+   },
+   "view_outputs_hash": "b22b4ffd32a9be5d32a9631ac25f46d0c5b907122efe17392bd21602ce855b98",
+   "sent": {
+    "s_i": "7cce3a71a8b7058f9b7f6a9b6d5263562f37e98ced1810af1b15b703e2a9311e"
+   }
+  },
+  {
+   "member": 1,
+   "t": 1793929538.901,
+   "op": "commit",
+   "sid": "f3",
+   "approved": true,
+   "received": {
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23"
+   },
+   "sent": {
+    "D": "02e5337ac9048b057571a8b54b13207b5df294bc7de34286e082f23ceaf20c9c55",
+    "E": "0233d66a78cce283c02e66812d73742e44a9805718f68249bb3b64d8c8bab32bce"
+   }
+  },
+  {
+   "member": 2,
+   "t": 1793929538.912,
+   "op": "commit",
+   "sid": "f3",
+   "approved": true,
+   "received": {
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23"
+   },
+   "sent": {
+    "D": "0289a10fade2b218a97afef4490e8b399b4b35a76b76b227d4437e0915882ce3c6",
+    "E": "039ecdaee7709d0feb0cc1db34d49e8bd6cfe2cf76cf7e4e5808f360a2136efc7b"
+   }
+  },
+  {
+   "member": 3,
+   "t": 1793929538.924,
+   "op": "commit",
+   "sid": "f3",
+   "approved": true,
+   "received": {
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23"
+   },
+   "sent": {
+    "D": "035907c1f39232c184af27cf6d628020a12fc593b0cab36f39f82513bc66289a49",
+    "E": "03547a1c23212bbf14f9cfb4668e2a3766cb35b0d6de076ce85ac9a30642dc5f32"
+   }
+  },
+  {
+   "member": 4,
+   "t": 1793929538.934,
+   "op": "commit",
+   "sid": "f3",
+   "approved": true,
+   "received": {
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23"
+   },
+   "sent": {
+    "D": "02e8d5a253931cc996d5f092b89c3afbf2ed02ad4c67697eb0d7530738a6be9d3a",
+    "E": "037f3dbb6776ab219bf0639e2a3537540990a178f0045e19418b2d6d6703000b04"
+   }
+  },
+  {
+   "member": 5,
+   "t": 1793929538.945,
+   "op": "commit",
+   "sid": "f3",
+   "approved": true,
+   "received": {
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23"
+   },
+   "sent": {
+    "D": "02bdd3557a8de4e3ef83ae87eca0dbdc9bfdba5638bca081917d53d2c378f7786f",
+    "E": "03e80710e7e6d95a6030d300860b508356f59dd40b9533c04f4adcaa8a0bb3b67f"
+   }
+  },
+  {
+   "member": 1,
+   "t": 1793929539.055,
+   "op": "sign",
+   "sid": "f3",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "000102e5337ac9048b057571a8b54b13207b5df294bc7de34286e082f23ceaf20c9c550233d66a78cce283c02e66812d73742e44a9805718f68249bb3b64d8c8bab32bce00020289a10fade2b218a97afef4490e8b399b4b35a76b76b227d4437e0915882ce3c6039ecdaee7709d0feb0cc1db34d49e8bd6cfe2cf76cf7e4e5808f360a2136efc7b0003035907c1f39232c184af27cf6d628020a12fc593b0cab36f39f82513bc66289a4903547a1c23212bbf14f9cfb4668e2a3766cb35b0d6de076ce85ac9a30642dc5f32000402e8d5a253931cc996d5f092b89c3afbf2ed02ad4c67697eb0d7530738a6be9d3a037f3dbb6776ab219bf0639e2a3537540990a178f0045e19418b2d6d6703000b04000502bdd3557a8de4e3ef83ae87eca0dbdc9bfdba5638bca081917d53d2c378f7786f03e80710e7e6d95a6030d300860b508356f59dd40b9533c04f4adcaa8a0bb3b67f",
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 19.2
+   },
+   "view_outputs_hash": "efc5620340cdc0cfc224e99bfb7140fd1fff39eee094e2a6c6bdc22920a1408b"
+  },
+  {
+   "member": 2,
+   "t": 1793929539.113,
+   "op": "sign",
+   "sid": "f3",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "000102e5337ac9048b057571a8b54b13207b5df294bc7de34286e082f23ceaf20c9c550233d66a78cce283c02e66812d73742e44a9805718f68249bb3b64d8c8bab32bce00020289a10fade2b218a97afef4490e8b399b4b35a76b76b227d4437e0915882ce3c6039ecdaee7709d0feb0cc1db34d49e8bd6cfe2cf76cf7e4e5808f360a2136efc7b0003035907c1f39232c184af27cf6d628020a12fc593b0cab36f39f82513bc66289a4903547a1c23212bbf14f9cfb4668e2a3766cb35b0d6de076ce85ac9a30642dc5f32000402e8d5a253931cc996d5f092b89c3afbf2ed02ad4c67697eb0d7530738a6be9d3a037f3dbb6776ab219bf0639e2a3537540990a178f0045e19418b2d6d6703000b04000502bdd3557a8de4e3ef83ae87eca0dbdc9bfdba5638bca081917d53d2c378f7786f03e80710e7e6d95a6030d300860b508356f59dd40b9533c04f4adcaa8a0bb3b67f",
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 18.8
+   },
+   "view_outputs_hash": "efc5620340cdc0cfc224e99bfb7140fd1fff39eee094e2a6c6bdc22920a1408b"
+  },
+  {
+   "member": 3,
+   "t": 1793929539.169,
+   "op": "sign",
+   "sid": "f3",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "000102e5337ac9048b057571a8b54b13207b5df294bc7de34286e082f23ceaf20c9c550233d66a78cce283c02e66812d73742e44a9805718f68249bb3b64d8c8bab32bce00020289a10fade2b218a97afef4490e8b399b4b35a76b76b227d4437e0915882ce3c6039ecdaee7709d0feb0cc1db34d49e8bd6cfe2cf76cf7e4e5808f360a2136efc7b0003035907c1f39232c184af27cf6d628020a12fc593b0cab36f39f82513bc66289a4903547a1c23212bbf14f9cfb4668e2a3766cb35b0d6de076ce85ac9a30642dc5f32000402e8d5a253931cc996d5f092b89c3afbf2ed02ad4c67697eb0d7530738a6be9d3a037f3dbb6776ab219bf0639e2a3537540990a178f0045e19418b2d6d6703000b04000502bdd3557a8de4e3ef83ae87eca0dbdc9bfdba5638bca081917d53d2c378f7786f03e80710e7e6d95a6030d300860b508356f59dd40b9533c04f4adcaa8a0bb3b67f",
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 18.1
+   },
+   "view_outputs_hash": "efc5620340cdc0cfc224e99bfb7140fd1fff39eee094e2a6c6bdc22920a1408b"
+  },
+  {
+   "member": 4,
+   "t": 1793929539.232,
+   "op": "sign",
+   "sid": "f3",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "000102e5337ac9048b057571a8b54b13207b5df294bc7de34286e082f23ceaf20c9c550233d66a78cce283c02e66812d73742e44a9805718f68249bb3b64d8c8bab32bce00020289a10fade2b218a97afef4490e8b399b4b35a76b76b227d4437e0915882ce3c6039ecdaee7709d0feb0cc1db34d49e8bd6cfe2cf76cf7e4e5808f360a2136efc7b0003035907c1f39232c184af27cf6d628020a12fc593b0cab36f39f82513bc66289a4903547a1c23212bbf14f9cfb4668e2a3766cb35b0d6de076ce85ac9a30642dc5f32000402e8d5a253931cc996d5f092b89c3afbf2ed02ad4c67697eb0d7530738a6be9d3a037f3dbb6776ab219bf0639e2a3537540990a178f0045e19418b2d6d6703000b04000502bdd3557a8de4e3ef83ae87eca0dbdc9bfdba5638bca081917d53d2c378f7786f03e80710e7e6d95a6030d300860b508356f59dd40b9533c04f4adcaa8a0bb3b67f",
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 20.4
+   },
+   "view_outputs_hash": "efc5620340cdc0cfc224e99bfb7140fd1fff39eee094e2a6c6bdc22920a1408b"
+  },
+  {
+   "member": 5,
+   "t": 1793929539.299,
+   "op": "sign",
+   "sid": "f3",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "000102e5337ac9048b057571a8b54b13207b5df294bc7de34286e082f23ceaf20c9c550233d66a78cce283c02e66812d73742e44a9805718f68249bb3b64d8c8bab32bce00020289a10fade2b218a97afef4490e8b399b4b35a76b76b227d4437e0915882ce3c6039ecdaee7709d0feb0cc1db34d49e8bd6cfe2cf76cf7e4e5808f360a2136efc7b0003035907c1f39232c184af27cf6d628020a12fc593b0cab36f39f82513bc66289a4903547a1c23212bbf14f9cfb4668e2a3766cb35b0d6de076ce85ac9a30642dc5f32000402e8d5a253931cc996d5f092b89c3afbf2ed02ad4c67697eb0d7530738a6be9d3a037f3dbb6776ab219bf0639e2a3537540990a178f0045e19418b2d6d6703000b04000502bdd3557a8de4e3ef83ae87eca0dbdc9bfdba5638bca081917d53d2c378f7786f03e80710e7e6d95a6030d300860b508356f59dd40b9533c04f4adcaa8a0bb3b67f",
+    "com": "48e992cd7c4b51a429eb3e98b1c632f9a376f3194ed136d0c32d050a8a777f23",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 22.6
+   },
+   "view_outputs_hash": "efc5620340cdc0cfc224e99bfb7140fd1fff39eee094e2a6c6bdc22920a1408b"
+  },
+  {
+   "member": 1,
+   "t": 1793929539.608,
+   "op": "commit",
+   "sid": "f4",
+   "approved": true,
+   "received": {
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78"
+   },
+   "sent": {
+    "D": "036bc5e963b8ed47bea876eacdf899dfa67f7abd3125f5a1bea40ba4be2372f0ae",
+    "E": "02b2416ac6dc08243d197d7784ba467fc0c792181f91ba8a77f5fca39fb126d415"
+   }
+  },
+  {
+   "member": 2,
+   "t": 1793929539.618,
+   "op": "commit",
+   "sid": "f4",
+   "approved": true,
+   "received": {
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78"
+   },
+   "sent": {
+    "D": "02eff7d6d35cb440731a2aa5ba1cc4aacd67b4e4d9c746b8c3fe3baa815c74c323",
+    "E": "02421e72a299362a82f48298df8acfbf924ae328c6dd1c1cac455a821826b03f42"
+   }
+  },
+  {
+   "member": 3,
+   "t": 1793929539.629,
+   "op": "commit",
+   "sid": "f4",
+   "approved": true,
+   "received": {
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78"
+   },
+   "sent": {
+    "D": "02d80ffcad6cc7f1e453be25c1b0e31c7290835c918ea66aa1a186d3aca919a9a8",
+    "E": "02a69e8bbb4cd2b60e184a80903405651d7570dd1fd82b156ad29df57d6b84430d"
+   }
+  },
+  {
+   "member": 4,
+   "t": 1793929539.64,
+   "op": "commit",
+   "sid": "f4",
+   "approved": true,
+   "received": {
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78"
+   },
+   "sent": {
+    "D": "0313faa14244373d09c8e7eb24bee964c1a3fd56680617bb44d56b0a43a16c6d85",
+    "E": "03639749ec254b19f0d59af424d3414a1379990cfd70e58c0826614c3cf7845032"
+   }
+  },
+  {
+   "member": 5,
+   "t": 1793929539.651,
+   "op": "commit",
+   "sid": "f4",
+   "approved": true,
+   "received": {
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78"
+   },
+   "sent": {
+    "D": "0353f16aa1453f327fee0a13e8275a0c4c7cb005c21e71b52d51a92ecedb55ae48",
+    "E": "023fe25921b3bdd96922f7087e135d985d4a1c35c2c0a176c0286eca37a2001227"
+   }
+  },
+  {
+   "member": 1,
+   "t": 1793929539.731,
+   "op": "sign",
+   "sid": "f4",
+   "approved": false,
+   "error": "B does not carry this member's own commitment unchanged",
+   "received": {
+    "c": "55058673e3513dd24ac09594c711c727f3a5664c7b64c6f97e39810875280fda",
+    "B": "0001036bc5e963b8ed47bea876eacdf899dfa67f7abd3125f5a1bea40ba4be2372f0ae03ee71361940f5df814f2361c197b6a67429b5030676c1479b9b471c77b9d0fa4d000202eff7d6d35cb440731a2aa5ba1cc4aacd67b4e4d9c746b8c3fe3baa815c74c32302421e72a299362a82f48298df8acfbf924ae328c6dd1c1cac455a821826b03f42000302d80ffcad6cc7f1e453be25c1b0e31c7290835c918ea66aa1a186d3aca919a9a802a69e8bbb4cd2b60e184a80903405651d7570dd1fd82b156ad29df57d6b84430d00040313faa14244373d09c8e7eb24bee964c1a3fd56680617bb44d56b0a43a16c6d8503639749ec254b19f0d59af424d3414a1379990cfd70e58c0826614c3cf784503200050353f16aa1453f327fee0a13e8275a0c4c7cb005c21e71b52d51a92ecedb55ae48023fe25921b3bdd96922f7087e135d985d4a1c35c2c0a176c0286eca37a2001227",
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78",
+    "envelope": "f2"
+   }
+  },
+  {
+   "member": 2,
+   "t": 1793929539.79,
+   "op": "sign",
+   "sid": "f4",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "55058673e3513dd24ac09594c711c727f3a5664c7b64c6f97e39810875280fda",
+    "B": "0001036bc5e963b8ed47bea876eacdf899dfa67f7abd3125f5a1bea40ba4be2372f0ae02b2416ac6dc08243d197d7784ba467fc0c792181f91ba8a77f5fca39fb126d415000202eff7d6d35cb440731a2aa5ba1cc4aacd67b4e4d9c746b8c3fe3baa815c74c32302421e72a299362a82f48298df8acfbf924ae328c6dd1c1cac455a821826b03f42000302d80ffcad6cc7f1e453be25c1b0e31c7290835c918ea66aa1a186d3aca919a9a802a69e8bbb4cd2b60e184a80903405651d7570dd1fd82b156ad29df57d6b84430d00040313faa14244373d09c8e7eb24bee964c1a3fd56680617bb44d56b0a43a16c6d8503639749ec254b19f0d59af424d3414a1379990cfd70e58c0826614c3cf784503200050353f16aa1453f327fee0a13e8275a0c4c7cb005c21e71b52d51a92ecedb55ae48023fe25921b3bdd96922f7087e135d985d4a1c35c2c0a176c0286eca37a2001227",
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 19.6
+   },
+   "view_outputs_hash": "374ea3e772e04b8ef35a2be2c0ab3c8283073b4480c29059085f692cd82eb4cf"
+  },
+  {
+   "member": 3,
+   "t": 1793929539.848,
+   "op": "sign",
+   "sid": "f4",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "55058673e3513dd24ac09594c711c727f3a5664c7b64c6f97e39810875280fda",
+    "B": "0001036bc5e963b8ed47bea876eacdf899dfa67f7abd3125f5a1bea40ba4be2372f0ae02b2416ac6dc08243d197d7784ba467fc0c792181f91ba8a77f5fca39fb126d415000202eff7d6d35cb440731a2aa5ba1cc4aacd67b4e4d9c746b8c3fe3baa815c74c32302421e72a299362a82f48298df8acfbf924ae328c6dd1c1cac455a821826b03f42000302d80ffcad6cc7f1e453be25c1b0e31c7290835c918ea66aa1a186d3aca919a9a802a69e8bbb4cd2b60e184a80903405651d7570dd1fd82b156ad29df57d6b84430d00040313faa14244373d09c8e7eb24bee964c1a3fd56680617bb44d56b0a43a16c6d8503639749ec254b19f0d59af424d3414a1379990cfd70e58c0826614c3cf784503200050353f16aa1453f327fee0a13e8275a0c4c7cb005c21e71b52d51a92ecedb55ae48023fe25921b3bdd96922f7087e135d985d4a1c35c2c0a176c0286eca37a2001227",
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 19.6
+   },
+   "view_outputs_hash": "374ea3e772e04b8ef35a2be2c0ab3c8283073b4480c29059085f692cd82eb4cf"
+  },
+  {
+   "member": 4,
+   "t": 1793929539.906,
+   "op": "sign",
+   "sid": "f4",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "55058673e3513dd24ac09594c711c727f3a5664c7b64c6f97e39810875280fda",
+    "B": "0001036bc5e963b8ed47bea876eacdf899dfa67f7abd3125f5a1bea40ba4be2372f0ae02b2416ac6dc08243d197d7784ba467fc0c792181f91ba8a77f5fca39fb126d415000202eff7d6d35cb440731a2aa5ba1cc4aacd67b4e4d9c746b8c3fe3baa815c74c32302421e72a299362a82f48298df8acfbf924ae328c6dd1c1cac455a821826b03f42000302d80ffcad6cc7f1e453be25c1b0e31c7290835c918ea66aa1a186d3aca919a9a802a69e8bbb4cd2b60e184a80903405651d7570dd1fd82b156ad29df57d6b84430d00040313faa14244373d09c8e7eb24bee964c1a3fd56680617bb44d56b0a43a16c6d8503639749ec254b19f0d59af424d3414a1379990cfd70e58c0826614c3cf784503200050353f16aa1453f327fee0a13e8275a0c4c7cb005c21e71b52d51a92ecedb55ae48023fe25921b3bdd96922f7087e135d985d4a1c35c2c0a176c0286eca37a2001227",
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 19.3
+   },
+   "view_outputs_hash": "374ea3e772e04b8ef35a2be2c0ab3c8283073b4480c29059085f692cd82eb4cf"
+  },
+  {
+   "member": 5,
+   "t": 1793929539.965,
+   "op": "sign",
+   "sid": "f4",
+   "approved": false,
+   "error": "engine refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "received": {
+    "c": "55058673e3513dd24ac09594c711c727f3a5664c7b64c6f97e39810875280fda",
+    "B": "0001036bc5e963b8ed47bea876eacdf899dfa67f7abd3125f5a1bea40ba4be2372f0ae02b2416ac6dc08243d197d7784ba467fc0c792181f91ba8a77f5fca39fb126d415000202eff7d6d35cb440731a2aa5ba1cc4aacd67b4e4d9c746b8c3fe3baa815c74c32302421e72a299362a82f48298df8acfbf924ae328c6dd1c1cac455a821826b03f42000302d80ffcad6cc7f1e453be25c1b0e31c7290835c918ea66aa1a186d3aca919a9a802a69e8bbb4cd2b60e184a80903405651d7570dd1fd82b156ad29df57d6b84430d00040313faa14244373d09c8e7eb24bee964c1a3fd56680617bb44d56b0a43a16c6d8503639749ec254b19f0d59af424d3414a1379990cfd70e58c0826614c3cf784503200050353f16aa1453f327fee0a13e8275a0c4c7cb005c21e71b52d51a92ecedb55ae48023fe25921b3bdd96922f7087e135d985d4a1c35c2c0a176c0286eca37a2001227",
+    "com": "787e21a6a7c1c3e4ec4241126a2dff46df62ceec20076812e5681493d0998d78",
+    "envelope": "f2"
+   },
+   "verdict": {
+    "budget_wu": 60000,
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 18.8
+   },
+   "view_outputs_hash": "374ea3e772e04b8ef35a2be2c0ab3c8283073b4480c29059085f692cd82eb4cf"
+  },
+  {
+   "member": 1,
+   "t": 1793929540.216,
+   "op": "commit",
+   "sid": "f5",
+   "approved": true,
+   "received": {
+    "com": "f71bd061e132add7b5571585429cce8ff1f7eb04281e8dc59398ef89d09d28c6"
+   },
+   "sent": {
+    "D": "03615058d3441315751e650ffc985c6fb08e744a993285fa1c678405144b53ddb1",
+    "E": "03d45e1000d85cdb7c954a385d56f926d18a3b9cc487aa65bffab20cde40b88ae9"
+   }
+  },
+  {
+   "member": 2,
+   "t": 1793929540.226,
+   "op": "commit",
+   "sid": "f5",
+   "approved": true,
+   "received": {
+    "com": "f71bd061e132add7b5571585429cce8ff1f7eb04281e8dc59398ef89d09d28c6"
+   },
+   "sent": {
+    "D": "02f225cc3b94d1dc1ac60da9a4b6ef78710280c0c76dd935504d0bcf114ab3723d",
+    "E": "039fe807ade9ddc13e46884e95a3ad0cc7045dd6164d0eac04f16de4f2201f3126"
+   }
+  },
+  {
+   "member": 3,
+   "t": 1793929540.239,
+   "op": "commit",
+   "sid": "f5",
+   "approved": true,
+   "received": {
+    "com": "f71bd061e132add7b5571585429cce8ff1f7eb04281e8dc59398ef89d09d28c6"
+   },
+   "sent": {
+    "D": "0303aa009b92a368772b1cfdb84380e0e24cc1cb5031cdc10572e48be1bde1f9e4",
+    "E": "033371004bc7abb3997e9cf64bb6569faadfdae64235c1a573a9466d10baa38fa8"
+   }
+  },
+  {
+   "member": 1,
+   "t": 1793929540.271,
+   "op": "commit",
+   "sid": "f5x-123",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 1,
+   "t": 1793929540.282,
+   "op": "commit",
+   "sid": "f5x-124",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 1,
+   "t": 1793929540.293,
+   "op": "commit",
+   "sid": "f5x-125",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 1,
+   "t": 1793929540.302,
+   "op": "commit",
+   "sid": "f5x-134",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 1,
+   "t": 1793929540.312,
+   "op": "commit",
+   "sid": "f5x-135",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 1,
+   "t": 1793929540.323,
+   "op": "commit",
+   "sid": "f5x-145",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 2,
+   "t": 1793929540.336,
+   "op": "commit",
+   "sid": "f5x-234",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 2,
+   "t": 1793929540.35,
+   "op": "commit",
+   "sid": "f5x-235",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 2,
+   "t": 1793929540.364,
+   "op": "commit",
+   "sid": "f5x-245",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 3,
+   "t": 1793929540.375,
+   "op": "commit",
+   "sid": "f5x-345",
+   "approved": false,
+   "error": "a nonce is already open for this key: one session at a time (open: f5)"
+  },
+  {
+   "member": 1,
+   "t": 1793929540.377,
+   "op": "sign",
+   "sid": "f2",
+   "approved": false,
+   "error": "nonce already used",
+   "received": {
+    "c": "3d60ec3caf2ea44f6ed95ba33b86e55a6e04885a4ee6c5376247681e6d63b29f",
+    "B": "0001037fcf171823e58074e43d3978aebf4ffab5e6231233a0cd096721fc01f94e9931031feb6a667ad26494d7781b2730da461547405cb71bce16f85261adee71a5e449000302efb4a05f8bcba5dd9a759971acf8f907364b9a8c9b507b29b9efbdea7f7a5bb0034f5c6ae097d150a19d950facf1a6da94d86d9bd250c080f27189780a0a54ec8c0004036a8e196efe0c85c26f88a2950cfa3ecc0bb743cbaced4a677f69c8d343b4412e02f1e4cc69d1302c34eb49afdc9d7fcdd8c102a6529e8d87eeaf8a86fca46f95ef00050340288aec28ff9929e6c8a728a014285ffc00de653721329f64b4e9ce280e2fd103eee8dfff0eb4cce36904c532d85f42ea8e01238fddd2ebadd486e45a597acb0e",
+    "com": "81710c69b00c23590b641f922a834daf67cea2fb6e7bf68af3ef26d5f3c05777",
+    "envelope": "f2"
+   }
+  }
+ ]
+}
