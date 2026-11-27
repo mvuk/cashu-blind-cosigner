@@ -1,0 +1,16 @@
+libsimplicity C sources with the Bitcoin application (txEnv, 428 jets incl.
+59 transaction-introspection jets), copied from lane simplicity-engine's
+~/bark-modular/simplicity-engine/libbtc/wasm/Csrc on 2026-10-17, which is
+~/bitcoin/simplicity/simplicity/C @ 3f0bb69 with two changes:
+  - simplicity_alloc.h: malloc/calloc/free routed to rust_malloc/rust_calloc/rust_free
+    (defined in ../src/btc.rs) so the same sources build for wasm32-unknown-unknown;
+  - secp256k1/ecmult.h: ECMULT window 8 (smaller tables, for the WASM size cap).
+elements/, test.c and regression4.* omitted (not built).
+License: MIT (libsimplicity).
+
+Pin (shepherd-simplicityos, 2026-10-17):
+  upstream  https://github.com/BlockstreamResearch/simplicity.git
+  rev       3f0bb69c4547bcf3483ca5ccbd06699464166650  (= ~/shepherd/ops/upstreams.tsv head)
+  verified  `diff -r` against upstream C/ at that rev: only the two files
+            above differ; everything else is byte-identical.
+  license   ./LICENSE (MIT, Blockstream; covers the secp256k1 subset too).

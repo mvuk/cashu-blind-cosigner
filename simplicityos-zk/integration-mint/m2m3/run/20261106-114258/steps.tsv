@@ -1,0 +1,25 @@
+mint-up	accept	accept	PASS	True == True 
+m2-mint-400k	accept	accept	PASS	{"ark_address":"bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3","balance_sat":400000,"minted_sat":400000,"quote":"01a1aec0-688f-7304-b326-c58d062cdf1b"} 
+m2-minted-400k	accept	accept	PASS	400000 == 400000 
+m2-reserve-holds-400k	accept	accept	PASS	400000 == 400000 
+m2-reserve-recoverable	accept	refuse	FAIL	{"status": "refused", "reason": "unknown reserve"} 
+m2-melt-100k-to-bob	accept	refuse	FAIL	{"error":"Payment failed"} 
+m2-melt-paid	accept	refuse	FAIL	None != Paid 
+m2-bob-received-100k	accept	refuse	FAIL	0 != 100000 
+m2-alice-ecash-300k	accept	refuse	FAIL	400000 != 300000 
+m2-reserve-300k	accept	refuse	FAIL	400000 != 300000 
+m2-drain-refused	refuse	refuse	PASS	os-core: unknown reserve 
+m2-evil-got-nothing	accept	accept	PASS	0 == 0 
+m2-reserve-unchanged	accept	refuse	FAIL	400000 != 300000 
+m3-melt-over-cap	refuse	refuse	PASS	{"error":"Payment failed"} 
+m3-refused-by-program	accept	accept	PASS	reserve refused (os-core): unknown reserve 
+m3-alice-ecash-kept	accept	refuse	FAIL	400000 != 300000 
+m3-reserve-unchanged	accept	refuse	FAIL	400000 != 300000 
+m3-melt-150k-in-window	accept	refuse	FAIL	{"error":"Payment failed"} 
+m3-bob-received-250k	accept	refuse	FAIL	0 != 250000 
+m3-melt-over-velocity	refuse	refuse	PASS	{"error":"Payment failed"} 
+m3-reserve-150k	accept	refuse	FAIL	400000 != 150000 
+m3-alice-ecash-150k	accept	refuse	FAIL	400000 != 150000 
+m3-liabilities-from-mint-db	accept	refuse	FAIL	400000 != 150000 
+m3-sweep-below-liabilities	refuse	refuse	PASS	os-core: unknown reserve 
+m3-reserve-still-covers-liabilities	accept	refuse	FAIL	400000 != 150000 

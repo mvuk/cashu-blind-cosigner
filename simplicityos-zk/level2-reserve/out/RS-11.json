@@ -1,0 +1,53 @@
+{
+ "case": "RS-11",
+ "what": "melt 150k in the new window; liabilities 500k (600k left; 250k \u2264 300k this hour)",
+ "expect": "accept",
+ "reserve_before": 750000,
+ "window_before": {
+  "melted": 100000,
+  "start": 1794003700
+ },
+ "prove_s": 1.3,
+ "views_match": true,
+ "program": {
+  "bitcoin_cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0",
+  "cost_mwu": "48958857",
+  "prog_bytes": 34190,
+  "wit_bytes": 18432
+ },
+ "engine": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 19.0
+ },
+ "libsecp256k1_verifies": true,
+ "hidden_tx_outputs": [
+  [
+   150000,
+   "51201c9c8486e7b61653016f60835c79115a13f28340311e99eae544db0f4f17510c"
+  ],
+  [
+   600000,
+   "5120bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18"
+  ]
+ ],
+ "cosigner_saw": {
+  "R": "6449f2404ad34d5b24d64f40b5008d2446a0f8310cbce28a5f61dbacd5b6533a",
+  "c": "7fba899db1594e954e7fc74e4eaebee5cdc6472e514b52ea8a2539bd5d0f0d00",
+  "s": "e14d2119c5768d532e210febdf03117d5a7cc065eef9700218b72a73eb3e82e6",
+  "now": 1794003800,
+  "S_old": "199473dc0ba18a599193cb1f7ac31410518a0c5a4908a4fdda8406c1e4793fa3",
+  "S_new": "12c21825ea943bda488c98a220b2f307ebe1ab05f2c3cb523cf457021f14cc38",
+  "Lc": "2ce4e5559bf0a26398f4b3f67a7f2ac057993ac96804c12c7810937d66af688b",
+  "Ac": "194671019233f041a0c62115dcdd392c4ad2971b605a33e46b73b60ffed1b537",
+  "path": 0,
+  "program_cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0"
+ },
+ "result": "accept",
+ "reserve_after": 600000,
+ "window_after": {
+  "melted": 250000,
+  "start": 1794003700
+ }
+}

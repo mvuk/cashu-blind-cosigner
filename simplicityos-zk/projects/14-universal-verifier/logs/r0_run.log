@@ -1,0 +1,5 @@
+error (ignored): SQLite database '/Users/matthew/.cache/nix/eval-cache-v6/5e3515405870d04c6bb9167faed9f30bd5df944a604ec9b4ef97284506ee9e86.sqlite' is busy
+wrote risc0/proof.json, risc0/public_folded.json
+wrote ../../build/r0.simpl: 2 public inputs, NOT bound to the transaction (--unbound), cost bound 55,243,058 mWU (52s)
+wrote ../../build/r0.w0.json: the proof verifies (68s)
+exit 124

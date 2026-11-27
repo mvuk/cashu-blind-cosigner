@@ -1,0 +1,16 @@
+{
+ "test": "l2_bad_proof",
+ "level": 2,
+ "shows": "over-cap payment: no proof; s1 proof against s2 session: refused",
+ "verdict": {
+  "accepted": false,
+  "ms": 17.7,
+  "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+  "over_cap_no_witness": true
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

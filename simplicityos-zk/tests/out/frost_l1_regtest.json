@@ -1,0 +1,54 @@
+{
+ "test": "frost_l1_regtest",
+ "level": 1,
+ "shows": "universal policy verifier on a FROST panel: redirect, cross-app and over-cap refused by each member asked; two apps paid; policy secrets absent from everything every member received",
+ "blindness": {
+  "hits": [],
+  "blind": true,
+  "scanned": [
+   "policy-secret-cashu",
+   "policy-secret-payroll"
+  ]
+ },
+ "receipt": "/Users/matthew/simplicityos-zk/integration-frost/receipts/frost-l1-zkf-on-20261106-104722.json",
+ "passed": "26/26",
+ "panel": {
+  "t": 2,
+  "n": 3,
+  "members": "19781 19782 19783"
+ },
+ "steps": [
+  "PASS verifiers-differ-only-in-C (expect accept, got accept)",
+  "PASS prove-cashu-melt-150000 (expect accept, got accept)",
+  "PASS prove-payroll-40000 (expect accept, got accept)",
+  "PASS over-cap-cannot-be-proven (expect refuse, got refuse)",
+  "PASS fund-cashu-150000 (expect accept, got accept)",
+  "PASS fund-payroll-40000 (expect accept, got accept)",
+  "PASS fund-payover-60000 (expect accept, got accept)",
+  "PASS cashu-redirect-to-evil (expect refuse, got refuse)",
+  "PASS cashu-redirect-refused-by-each-member (expect accept, got accept)",
+  "PASS cashu-redirect-refused-by-the-unasked-members-too (expect accept, got accept)",
+  "PASS cashu-melt-to-gateway (expect accept, got accept)",
+  "PASS cashu-melt-each-signer-verified (expect accept, got accept)",
+  "PASS cashu-members-judged-the-bound-view (expect accept, got accept)",
+  "PASS gateway-received-150000 (expect accept, got accept)",
+  "PASS cashu-proof-on-payroll-coin (expect refuse, got refuse)",
+  "PASS cross-app-refused-by-each-member (expect accept, got accept)",
+  "PASS payroll-to-employee-member-1-down (expect accept, got accept)",
+  "PASS payroll-each-signer-verified (expect accept, got accept)",
+  "PASS payroll-signed-without-member-1 (expect accept, got accept)",
+  "PASS employee-received-40000 (expect accept, got accept)",
+  "PASS over-cap-payout (expect refuse, got refuse)",
+  "PASS over-cap-refused-by-each-member (expect accept, got accept)",
+  "PASS over-cap-refused-by-the-unasked-members-too (expect accept, got accept)",
+  "PASS payover-coin-unchanged (expect accept, got accept)",
+  "PASS policy-secret-cashu (expect accept, got accept)",
+  "PASS policy-secret-payroll (expect accept, got accept)"
+ ],
+ "verdict": {
+  "accepted": true,
+  "ms": 148201.3008594513,
+  "error": ""
+ },
+ "pass": true
+}

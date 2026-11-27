@@ -1,0 +1,298 @@
+{
+ "format": "simplicityos-zk/integration-mint/receipt/v1",
+ "level": "regtest",
+ "demo": "m1",
+ "backend": "onchain-dev",
+ "result": "FAIL",
+ "passed": 5,
+ "total": 23,
+ "steps": [
+  {
+   "step": "deposit-1m-into-reserve",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "status": "received",
+    "amount_sat": 1000000,
+    "outpoint": "2f0a0378c380682dfa13da15796c6333b7d4854631d1d1428d0ab6d7e2640aad:0",
+    "quote": "m1-deposit",
+    "address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+    "_rc": 0,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "drain-to-evil-no-quote-signature",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "no valid quote (Q) signature on the authorisation",
+    "quote": "",
+    "proof_s": 2.1,
+    "_rc": 3,
+    "_s": 37.9
+   }
+  },
+  {
+   "step": "quote-for-d1-replayed-to-evil",
+   "expect": "refuse@engine",
+   "got": "refuse@None",
+   "grade": "FAIL",
+   "detail": {
+    "status": "error",
+    "reason": "RuntimeError: python3: groth16_snarkjs.py: the leaves do not give the public signal",
+    "_rc": 2,
+    "_s": 32.8
+   }
+  },
+  {
+   "step": "quote-for-100k-used-for-150k",
+   "expect": "refuse@engine",
+   "got": "refuse@os-core",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "tampered-proof",
+   "expect": "refuse@engine",
+   "got": "refuse@os-core",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "reserve-unchanged-after-refusals",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "1850000 != 1000000"
+  },
+  {
+   "step": "melt-150k-to-d1",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "m1-q1",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "d1-received-150k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 150000"
+  },
+  {
+   "step": "reserve-850k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "1850000 != 850000"
+  },
+  {
+   "step": "melt-200k-in-window-350k-over-300k",
+   "expect": "refuse@no-proof",
+   "got": "refuse@os-core",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "rewind-window-state-to-genesis",
+   "expect": "refuse@engine",
+   "got": "refuse@os-core",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "melt-150k-after-window-rolled",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "m1-q2",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "reserve-700k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "1850000 != 700000"
+  },
+  {
+   "step": "sweep-100k-liab-650k-would-leave-600k",
+   "expect": "refuse@no-proof",
+   "got": "refuse@os-core",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "sweep-50k-to-evil",
+   "expect": "refuse@no-proof",
+   "got": "refuse@os-core",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "stale-liabilities-record-900s",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "sweep-100k-liab-550k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "ROS guard: this reserve already has an open nonce",
+    "quote": "m1-sweep",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "cold-vault-received-100k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 100000"
+  },
+  {
+   "step": "evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0"
+  },
+  {
+   "step": "cosigner-stopped",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "pid 94839"
+  },
+  {
+   "step": "reserve-exits-by-presigned-claim",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "error",
+    "reason": "RuntimeError: bitcoind sendrawtransaction: non-final",
+    "_rc": 2,
+    "_s": 1.6
+   }
+  },
+  {
+   "step": "recovery-address-received-600k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 600000"
+  },
+  {
+   "step": "reserve-empty",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "1850000 != 0"
+  }
+ ],
+ "facts": {
+  "setup": {
+   "status": "ready",
+   "C": "26dfd07c678702e9c88efb9cf37bc28e63e29d29e9b29eb77461909919238c53",
+   "cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0",
+   "reserve_address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+   "recovery_address": "bcrt1pg6p5kzqk8guecv4m9ztandpn2kef9fmzjfj03mdkwua36ztl3y9s230qhy",
+   "vault_address": "bcrt1p3jhsucskfm7t6wcglsf4sqypykc8xfj4tezcfmnu8a6uuejm59cqc94zk9",
+   "_rc": 0,
+   "_s": 1.2
+  },
+  "backend": "onchain-dev",
+  "received_log_start": 15,
+  "clock": {
+   "now": 1793935314
+  },
+  "recovery_presign": {
+   "status": "presigned",
+   "locktime": 124,
+   "amount_sat": 1000000,
+   "to": "bcrt1pg6p5kzqk8guecv4m9ztandpn2kef9fmzjfj03mdkwua36ztl3y9s230qhy",
+   "_rc": 0,
+   "_s": 0.2
+  },
+  "received_lines": [
+   15,
+   30
+  ]
+ },
+ "finished_at": "2026-11-06T11:20:18+0900"
+}

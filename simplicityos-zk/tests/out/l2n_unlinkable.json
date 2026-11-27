@@ -1,0 +1,17 @@
+{
+ "test": "l2n_unlinkable",
+ "level": 2,
+ "shows": "the co-signer cannot match sessions to signatures, and shares no value with captaind\u2019s transcript",
+ "verdict": {
+  "accepted": true,
+  "ms": 0.0,
+  "error": ""
+ },
+ "same_output_key_both_sessions": true,
+ "shared_with_captaind": [],
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

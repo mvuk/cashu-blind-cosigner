@@ -1,0 +1,10 @@
+{"event": "mint-quote", "quote": "01a1ae98-bd76-7621-ba8c-06754aa49378", "amount": 400000, "address": "stubark1reserve01a1ae98bd767621", "t": 1793930608.456675}
+{"event": "deposit", "quote": "01a1ae98-bd76-7621-ba8c-06754aa49378", "amount": 400000, "t": 1793930609.468891}
+{"event": "melt-start", "quote": "01a1ae98-c36b-7659-b930-f21e6257f8e5", "amount": 100000, "dest": "bob", "db_liab": 400000, "liab": 300000, "t": 1793930609.5251288}
+{"event": "melt-paid", "quote": "01a1ae98-c36b-7659-b930-f21e6257f8e5", "amount": 100000, "txid": "5c509b121421ff9cc1ae4d4c62104bfbd5b0a5a67b0b216eba0e82075072e399", "secs": 4.0, "t": 1793930613.4797492}
+{"event": "melt-start", "quote": "01a1ae98-d340-75a4-982a-b9322a2977bf", "amount": 250000, "dest": "bob", "db_liab": 300000, "liab": 50000, "t": 1793930613.577869}
+{"event": "melt-failed", "quote": "01a1ae98-d340-75a4-982a-b9322a2977bf", "amount": 250000, "reason": "program refused: no proof possible (melt 250000 > cap 200000)", "secs": 3.0, "t": 1793930616.614767}
+{"event": "melt-start", "quote": "01a1ae98-df74-70fc-8e4c-b650d69f7a35", "amount": 150000, "dest": "bob", "db_liab": 300000, "liab": 150000, "t": 1793930616.7014022}
+{"event": "melt-paid", "quote": "01a1ae98-df74-70fc-8e4c-b650d69f7a35", "amount": 150000, "txid": "cbe675cc609d130b8c001cce85de537fb0e74f0b42a7ff12e9185b9dbae4c27e", "secs": 3.0, "t": 1793930619.743488}
+{"event": "melt-start", "quote": "01a1ae98-eb73-72e1-a5be-cb7378d5c59b", "amount": 100000, "dest": "bob", "db_liab": 150000, "liab": 50000, "t": 1793930619.773522}
+{"event": "melt-failed", "quote": "01a1ae98-eb73-72e1-a5be-cb7378d5c59b", "amount": 100000, "reason": "program refused: no proof possible (window 350000 > 300000)", "secs": 3.0, "t": 1793930622.8151932}

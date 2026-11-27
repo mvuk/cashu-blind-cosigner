@@ -1,0 +1,35 @@
+{
+ "test": "mint_cosigner_blind",
+ "level": "mint",
+ "group": "regtest",
+ "shows": "everything the reserve co-signer received carries no melt amount, destination, balance, liabilities, window state, tx or sighash",
+ "verdict": {
+  "accepted": true,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "scan": {
+  "blind": true,
+  "requests_scanned": 27,
+  "bytes_scanned": 954975,
+  "routes": [
+   "/",
+   "/dev/clock",
+   "/v1/reserve/cancel",
+   "/v1/reserve/commit",
+   "/v1/reserve/register",
+   "/v1/reserve/sign"
+  ],
+  "hidden_spends_checked": 9,
+  "needles": 85,
+  "hits": {},
+  "non_blind_requests": [
+   "/v1/reserve/recovery"
+  ]
+ }
+}

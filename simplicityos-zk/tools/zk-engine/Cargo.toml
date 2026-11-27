@@ -1,0 +1,29 @@
+[package]
+name = "zk-engine"
+version = "0.1.0"
+edition = "2021"
+description = "A native engine cartridge (engine-api/1 shape) for Groth16-BN254 proofs bound to a Bitcoin transaction's outputs_hash"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "zkengine"
+path = "src/main.rs"
+
+[dependencies]
+# pinned exactly: the commitment scheme and the verdicts must not move under a dependency bump
+ark-bn254 = { version = "=0.5.0", default-features = false, features = ["curve"] }
+ark-groth16 = { version = "=0.5.0", default-features = false }
+ark-ec = { version = "=0.5.0", default-features = false }
+ark-ff = { version = "=0.5.0", default-features = false }
+ark-serialize = { version = "=0.5.0", default-features = false }
+sha2 = "=0.10.9"
+# CLI only (the engine itself takes bytes)
+serde_json = "1"
+hex = "0.4"
+
+[profile.release]
+opt-level = 3
+
+[workspace]

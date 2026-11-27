@@ -1,0 +1,151 @@
+{
+ "test": "l1c_change_spend",
+ "level": 1,
+ "group": "level",
+ "shows": "level 1 with change: 2-output spends (pay <= cap to the allowed key, change back home) accepted by the SimplicityOS engine; redirected change, shifted amounts, swapped outputs and a missing change output refused; the two policies' verifiers differ only in C",
+ "verdict": {
+  "accepted": true,
+  "ms": 227.1,
+  "error": "10 refusals as expected"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "cases": [
+  {
+   "spend": "cashu_melt_change",
+   "case": "own 2-output tx",
+   "accepted": true,
+   "expected": true,
+   "error": "",
+   "ms": 19.1,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "cashu_melt_change",
+   "case": "change redirected",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 19.3,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "cashu_melt_change",
+   "case": "change amount -1 sat (to fee)",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 19.5,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "cashu_melt_change",
+   "case": "pay +1 sat, change -1 sat",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 19.0,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "cashu_melt_change",
+   "case": "outputs swapped",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 18.8,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "cashu_melt_change",
+   "case": "no change output",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 19.0,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "payroll_change",
+   "case": "own 2-output tx",
+   "accepted": true,
+   "expected": true,
+   "error": "",
+   "ms": 18.6,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "payroll_change",
+   "case": "change redirected",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 18.4,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "payroll_change",
+   "case": "change amount -1 sat (to fee)",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 19.0,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "payroll_change",
+   "case": "pay +1 sat, change -1 sat",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 19.1,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "payroll_change",
+   "case": "outputs swapped",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 18.6,
+   "cost_mwu": "48958857",
+   "pass": true
+  },
+  {
+   "spend": "payroll_change",
+   "case": "no change output",
+   "accepted": false,
+   "expected": false,
+   "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+   "ms": 18.7,
+   "cost_mwu": "48958857",
+   "pass": true
+  }
+ ],
+ "verifiers_differ_only_in_C": true,
+ "program_lines": [
+  11015,
+  11015
+ ],
+ "cost_mwu": [
+  "48958857",
+  "48958857"
+ ],
+ "cmr": [
+  "621f0f6b9029e2445f9a553e713409b7f775129816e000790e29f995abd7c2fc",
+  "6cb370b4e001be3b6da24995c2ae76123d37a34c058ec3298d8cb8d26ecdc4ca"
+ ]
+}

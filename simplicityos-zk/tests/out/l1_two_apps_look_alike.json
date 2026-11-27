@@ -1,0 +1,84 @@
+{
+ "test": "l1_two_apps_look_alike",
+ "level": 1,
+ "shows": "a Cashu melt and a payroll payout: the same verifier, differing only in the pinned commitment",
+ "cosigner_view": {
+  "program": {
+   "bytes": 34193,
+   "sha256": "7d2824c0c01c0a7ea5d20b57cb965497460aaa38bce6a6ae83afca1d153006d1"
+  },
+  "witness": {
+   "bytes": 18432,
+   "sha256": "e74190b41de353d7b81659773bb5f153405bca2b0f597c8a0eb86f3a261facfe"
+  },
+  "transaction": {
+   "bytes": 94,
+   "sha256": "e72a1650b308b53feac1970a8a9b7d81c7f1b1b138004bbf85609ec7dd7873f8"
+  }
+ },
+ "proof": {
+  "pi_a": [
+   "13215472090036500573716712226798837649319962329399471831292329824064102029493",
+   "6195118564240271508341207542232936419068281479206204789351636738615062598936"
+  ],
+  "public_signal": [
+   "8093219897550047786937863772055825809200040972433974114609629291059617406284"
+  ]
+ },
+ "verdict": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 17.4,
+  "cosigner_signature": {
+   "sighash": "a4ad61b178688f0f238be647b32837d1bf6aad2d0812d9d95fad8d6e69b786fe",
+   "cosigner_xonly": "474c9c627ad19d0ae5c70050703dc62ebbee99885d054623f59f8f79a277904e",
+   "sig": "47729514b37835be720b934876ca8ea677ba984ff1a813ddd8d746a87f1cdaa4bf9f61d3c716b48f02744ce341f07aa78651d533d6eba5d65ad0aed6759fc667",
+   "verifies": true
+  }
+ },
+ "secrets": [
+  "policy_allow_hi",
+  "policy_allow_lo",
+  "policy_salt"
+ ],
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "comparison": {
+  "program_text_lines": [
+   11015,
+   11015
+  ],
+  "lines_that_differ": 1,
+  "the_differing_line": [
+   "k10904 := comp unit (const 0x03682d4da070999ce3ebd7fdeb79dcae00f47cc0fb7972e7050061dfde291e1b)"
+  ],
+  "other": [
+   "k10904 := comp unit (const 0x0c9d0f1f90aab2e1e9f5902a8be0df3615598d78c350f2b899485247a590dfd3)"
+  ],
+  "pruned_program_bytes": [
+   34193,
+   34202
+  ],
+  "witness_bytes": [
+   18432,
+   18432
+  ],
+  "cost_mwu": [
+   "48958857",
+   "48958857"
+  ],
+  "cmr": [
+   "57d3d651a2d762e82dfeee95cfceb2c6e071dba04c69432a076d587ef0cdca29",
+   "608fb0305d5e3100965767f18967fa39098f31eefc3d7417d5c32a59e5582be6"
+  ],
+  "both_accepted": true,
+  "ms": [
+   17.4,
+   17.6
+  ]
+ }
+}

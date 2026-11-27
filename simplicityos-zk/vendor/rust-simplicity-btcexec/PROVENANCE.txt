@@ -1,0 +1,2 @@
+2c5a066cc8f40cbadcefaa604742cbae99bd2557
++ cmr()/cost() tables spliced from shepherd-simplicityos vendored rust-simplicity-btc (libsimplicity 3f0bb69)

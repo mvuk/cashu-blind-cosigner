@@ -1,0 +1,333 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "l0",
+ "CELL": "zk-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19739",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19704",
+ "steps": [
+  {
+   "step": "prove-payment-to-bob",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"level\": 0, \"outputs\": [[50000, \"5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a\"]], \"outputs_hash\": \"ced20430dcf49a68a27d0df1a683675a26733171ad60cde2697b1c3e3dc9c075\", \"cmr\": \"2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47\", \"cost_mwu\": 48956200, \"prog_bytes\": 34158, \"wit_bytes\": 18432, \"constraints\": 60047, \"public\": [\"5222254400533890750525053696007275107871381458524465769362102667453850645164\"], \"seconds\": {\"witness\": 0.17, \"prove\": 0.86, \"simplicity_witness\": 3.57, \"prune\": 1.51}, \"envelope_bytes\": 52599, \"envelope_sha256\": \"39358664738b6bb5c8f01314"
+  },
+  {
+   "step": "fund-stock-key",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1p97umjd3zqqpwavgk5uh0lalxwg09nt738my4jvpcqjcutw6gm00hezgek2yw2z352dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymnqwf0wfjkxetfwejsej2u5m\",\"amount_sat\":50000,\"key\":\"02eeb116a72efff7e6721e59afd13ec959303804b1c5bb48dbdf7c8919b288e50a\",\"mode\":\"Solo\",\"program_id\":\"f4d8907cacda6492c74c6c7709712d8622ad5fb3a183627bd05890df0f00047f\",\"vtxo\":\"4f7a8ade39015e617a6864847af46c78bba73ced0c0950d3b16adeb52717d19b:0\",\"vtxos\":[\"4f7a8ade39015e617a6864847af46c78bba73ced0c0950d3b16adeb52717d19b:0\"]} "
+  },
+  {
+   "step": "stock-engine-ceiling",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Malformed at /v1/sign: engine error: cost bound 48957000 exceeds the ceiling 40000000\"} "
+  },
+  {
+   "step": "ceiling-is-the-reason",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Malformed at /v1/sign: engine error: cost bound 48957000 exceeds the ceiling 40000000\"} "
+  },
+  {
+   "step": "fund-zk-key",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1p97umjd3zqqpw79atfv2mzlra4hwwuwgd5d4zzg9nzhwyxd6k0ezmej7uw8c4kyf52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymnqwf0wfjkxetfwejssmsu66\",\"amount_sat\":50000,\"key\":\"02ef17ab4b15b17c7daddcee390da36a2120b315dc4337567e45bccbdc71f15b11\",\"mode\":\"Solo\",\"program_id\":\"987035c38a005016fee91096d95210b7121509c5c6d8b505167a2493b305fe47\",\"vtxo\":\"bed314314c82ab0d126b414f9cc78e8cf98c7035b93d811e01d3b86cde287ee7:0\",\"vtxos\":[\"bed314314c82ab0d126b414f9cc78e8cf98c7035b93d811e01d3b86cde287ee7:0\"]} "
+  },
+  {
+   "step": "zk-coin-50000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "tampered-proof",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/sign: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"} "
+  },
+  {
+   "step": "zk-coin-unchanged-after-tamper",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "redirect-to-evil",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/sign: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"} "
+  },
+  {
+   "step": "zk-coin-unchanged-after-redirect",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "valid-proof-to-bob",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":50000,\"spendable_sat\":0,\"to\":\"tark1p97umjd3zqqp9gcwyg2phs5rx8gjpgxs00cvqa54gsg0qqv60tr7n7jwd5zmlnsfzqyp7tyweakve7g26z63hz4t8lsarycvcw2xarn5ae5sydrvl8c9dhwccndyn3\"} "
+  },
+  {
+   "step": "bob-received-50000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "zk-coin-spent",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "engine-judged-the-bound-view",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"views\": 3, \"all_logical_accept_and_bound\": true, \"cost_mwu\": [48957000], \"engine_ms\": [136.8, 134.2, 135.4], \"outputs\": [[50000, \"5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a\"]]} "
+  }
+ ],
+ "facts": {
+  "run_dir": "/Users/matthew/simplicityos-zk/integration/build/runs/l0-20261106-094232",
+  "engine_zk": "d8af971fa3482314513896215bc07505ceaa6960fe682b589627bcc0c753eac0",
+  "engine_stock": "5040a12dc40d9da76500502ce0105fd26ede16c4ec00ad0c6f5a872fe66b711a",
+  "gate_cmr": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+  "funder_board": "2327e312bade1909b50809fb262631e4cedb85f4f6f91d69928020bd5a7a3dae",
+  "bob": {
+   "address": "tark1p97umjd3zqqp9gcwyg2phs5rx8gjpgxs00cvqa54gsg0qqv60tr7n7jwd5zmlnsfzqyp7tyweakve7g26z63hz4t8lsarycvcw2xarn5ae5sydrvl8c9dhwccndyn3",
+   "vtxo_spk": "5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a"
+  },
+  "evil": {
+   "address": "tark1p97umjd3zqqpsff7ph05q9cvjksd9weak25dyyy7jj349ml0y20g3n96ysxq5xs3zqyp7d8lfq2keg320d0t9kdmqsq5qpz2k4ay68e9988zl9tc32gpgrfgy4nwke",
+   "vtxo_spk": "51208c057eac31f01718887a2cf9a68a986eedb34fd1b1868a09fb3a33583209c32e"
+  },
+  "proof_bob": {
+   "level": 0,
+   "outputs": [
+    [
+     50000,
+     "5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a"
+    ]
+   ],
+   "outputs_hash": "ced20430dcf49a68a27d0df1a683675a26733171ad60cde2697b1c3e3dc9c075",
+   "cmr": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+   "cost_mwu": 48956200,
+   "prog_bytes": 34158,
+   "wit_bytes": 18432,
+   "constraints": 60047,
+   "public": [
+    "5222254400533890750525053696007275107871381458524465769362102667453850645164"
+   ],
+   "seconds": {
+    "witness": 0.17,
+    "prove": 0.86,
+    "simplicity_witness": 3.57,
+    "prune": 1.51
+   },
+   "envelope_bytes": 52599,
+   "envelope_sha256": "39358664738b6bb5c8f013148106aa957dc7a43dd0ca7fbe6fa56c80410fbc02"
+  },
+  "views_stock-engine-ceiling": [],
+  "cosigner_said_stock-engine-ceiling": "engine error: cost bound 48957000 exceeds the ceiling 40000000",
+  "views_tampered-proof": [
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "bed314314c82ab0d126b414f9cc78e8cf98c7035b93d811e01d3b86cde287ee7:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      50000,
+      "5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a"
+     ]
+    ],
+    "outputs_hash": "ced20430dcf49a68a27d0df1a683675a26733171ad60cde2697b1c3e3dc9c075",
+    "cmr": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+    "witness_bytes": 52599,
+    "witness_sha256": "38d4f6a8122f7dad29940cd0dc7e0a414bda9909d787cb5060c3a4bfb5de6fc1",
+    "verdict": {
+     "accept": false,
+     "cost_mwu": 48957000,
+     "refuse": "Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+    },
+    "ms": 138.0,
+    "outputs_hash_matches_proof": true
+   }
+  ],
+  "cosigner_said_tampered-proof": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)",
+  "views_redirect-to-evil": [
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "bed314314c82ab0d126b414f9cc78e8cf98c7035b93d811e01d3b86cde287ee7:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      50000,
+      "51208c057eac31f01718887a2cf9a68a986eedb34fd1b1868a09fb3a33583209c32e"
+     ]
+    ],
+    "outputs_hash": "2d439f1f833c691364a69e2ab6b84236b5be5a1adb85581ab3e5d382dbdffaa2",
+    "cmr": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+    "witness_bytes": 52599,
+    "witness_sha256": "39358664738b6bb5c8f013148106aa957dc7a43dd0ca7fbe6fa56c80410fbc02",
+    "verdict": {
+     "accept": false,
+     "cost_mwu": 48957000,
+     "refuse": "Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+    },
+    "ms": 135.1,
+    "outputs_hash_matches_proof": false
+   }
+  ],
+  "cosigner_said_redirect-to-evil": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)",
+  "views_valid-proof-to-bob": [
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "bed314314c82ab0d126b414f9cc78e8cf98c7035b93d811e01d3b86cde287ee7:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      50000,
+      "5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a"
+     ]
+    ],
+    "outputs_hash": "ced20430dcf49a68a27d0df1a683675a26733171ad60cde2697b1c3e3dc9c075",
+    "cmr": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+    "witness_bytes": 52599,
+    "witness_sha256": "39358664738b6bb5c8f013148106aa957dc7a43dd0ca7fbe6fa56c80410fbc02",
+    "verdict": {
+     "accept": true,
+     "cost_mwu": 48957000
+    },
+    "ms": 136.8,
+    "outputs_hash_matches_proof": true
+   },
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "bed314314c82ab0d126b414f9cc78e8cf98c7035b93d811e01d3b86cde287ee7:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      50000,
+      "5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a"
+     ]
+    ],
+    "outputs_hash": "ced20430dcf49a68a27d0df1a683675a26733171ad60cde2697b1c3e3dc9c075",
+    "cmr": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+    "witness_bytes": 52599,
+    "witness_sha256": "39358664738b6bb5c8f013148106aa957dc7a43dd0ca7fbe6fa56c80410fbc02",
+    "verdict": {
+     "accept": true,
+     "cost_mwu": 48957000
+    },
+    "ms": 134.2,
+    "outputs_hash_matches_proof": true
+   },
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "bed314314c82ab0d126b414f9cc78e8cf98c7035b93d811e01d3b86cde287ee7:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      50000,
+      "5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a"
+     ]
+    ],
+    "outputs_hash": "ced20430dcf49a68a27d0df1a683675a26733171ad60cde2697b1c3e3dc9c075",
+    "cmr": "2a55c6df60d3ea84bf6e5e325e91132a6146c0a57717c51559e8174833948f47",
+    "witness_bytes": 52599,
+    "witness_sha256": "39358664738b6bb5c8f013148106aa957dc7a43dd0ca7fbe6fa56c80410fbc02",
+    "verdict": {
+     "accept": true,
+     "cost_mwu": 48957000
+    },
+    "ms": 135.4,
+    "outputs_hash_matches_proof": true
+   }
+  ],
+  "cosigner_said_valid-proof-to-bob": "v1/finish",
+  "accept_views": {
+   "views": 3,
+   "all_logical_accept_and_bound": true,
+   "cost_mwu": [
+    48957000
+   ],
+   "engine_ms": [
+    136.8,
+    134.2,
+    135.4
+   ],
+   "outputs": [
+    [
+     50000,
+     "5120fd2a116e1259c576cb66306972e1b760f1a127246bde7088122f9e9b8ff44c6a"
+    ]
+   ]
+  }
+ },
+ "passed": 15,
+ "total": 15,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19704",
+  "bitcoind_rpc": "http://127.0.0.1:19700",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-06T09:32:08+0900"
+ },
+ "finished_at": "2026-11-06T09:43:06+0900"
+}

@@ -1,0 +1,16 @@
+{
+ "test": "sec_prune_l0_wrong_tx_slow",
+ "level": 0,
+ "group": "slow",
+ "shows": "btcprune refuses to prune the level-0 gate against a redirected transaction",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "thread 'main' (5275779) panicked at src/main.rs:44:50: finalize_pruned (the program failed on this transaction): Execution(JetFailed(JetFailed))"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

@@ -1,0 +1,27 @@
+{
+ "case": "RS-08",
+ "what": "rewind: prove from the genesis window state to dodge the 150k already melted",
+ "expect": "refuse",
+ "reserve_before": 850000,
+ "window_before": {
+  "melted": 150000,
+  "start": 1794000000
+ },
+ "prove_s": 1.2,
+ "views_match": false,
+ "program": {
+  "bitcoin_cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0",
+  "cost_mwu": "48958857",
+  "prog_bytes": 34203,
+  "wit_bytes": 18432
+ },
+ "engine": {
+  "budget_wu": 60000,
+  "accepted": false,
+  "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+  "ms": 17.7
+ },
+ "result": "refuse",
+ "stage": "engine",
+ "detail": "proof refused: no signature"
+}

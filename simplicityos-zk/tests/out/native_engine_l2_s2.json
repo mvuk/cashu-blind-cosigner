@@ -1,0 +1,120 @@
+{
+ "test": "native_engine_l2_s2",
+ "level": 2,
+ "shows": "native Groth16-BN254 engine on level 2 (s2, blind view): accept and refuse vectors, cross-checked against the SimplicityOS engine",
+ "engine_id": "860419e62062e18f68983c9e9d33afb8341bf4234d9b3ed34a403e32ea691d37",
+ "commitment": "74627b6b328863536cc4c72748147e1006adf9a942cc279d48286448d2590a8a",
+ "view_outputs_hash": "b9d4b9055206e81f8b0bec27214539e4e1fb1e2145ee9d083a61d1aaafdc1af7",
+ "witness_bytes": 465,
+ "vectors": [
+  {
+   "vector": "valid",
+   "expect": true,
+   "native": {
+    "accepted": true,
+    "error": "",
+    "first_ms": 1.233875
+   },
+   "simplicity": {
+    "accepted": true,
+    "error": "",
+    "ms": 17.5
+   },
+   "agree": true
+  },
+  {
+   "vector": "other_view",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not verify for this view and C",
+    "first_ms": 1.1749580000000002
+   },
+   "simplicity": {
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 17.4
+   },
+   "agree": true
+  },
+  {
+   "vector": "tampered_bits",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not verify for this view and C",
+    "first_ms": 1.151125
+   },
+   "simplicity": {
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 17.5
+   },
+   "agree": true
+  },
+  {
+   "vector": "tampered_point",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not verify for this view and C",
+    "first_ms": 1.13275
+   },
+   "simplicity": null,
+   "agree": null
+  },
+  {
+   "vector": "wrong_c",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not verify for this view and C",
+    "first_ms": 1.121792
+   },
+   "simplicity": {
+    "accepted": false,
+    "error": "Rejected(\"assertion failed / hidden branch reached (SIMPLICITY_ERR_EXEC_ASSERT)\")",
+    "ms": 5.9
+   },
+   "agree": true
+  },
+  {
+   "vector": "wrong_c_uncommitted",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "witness key and C do not hash to the commitment",
+    "first_ms": 0.000875
+   },
+   "simplicity": null,
+   "agree": null
+  },
+  {
+   "vector": "wrong_vk",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "witness key and C do not hash to the commitment",
+    "first_ms": 0.000791
+   },
+   "simplicity": null,
+   "agree": null
+  }
+ ],
+ "timing_ms": {
+  "native_uncached_key": 0.911,
+  "native_cached_key": 0.489,
+  "simplicity_engine": 17.5,
+  "iters": 200
+ },
+ "verdict": {
+  "accepted": true,
+  "ms": 0.911012085,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

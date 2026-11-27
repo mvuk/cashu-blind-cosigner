@@ -1,0 +1,20 @@
+{
+ "test": "sec_nonce_reuse_extracts_key",
+ "level": 2,
+ "group": "security",
+ "shows": "two signatures with one nonce give the co-signer key away (x = (s1 - s2)/(c1 - c2)); with it, any payment can be signed",
+ "verdict": {
+  "accepted": true,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "extracted_key_matches": true,
+ "extracted_nonce_matches": true,
+ "forged_payment": "200,000 sat to SHA256(\"thief\")",
+ "forged_sig_libsecp256k1": true
+}

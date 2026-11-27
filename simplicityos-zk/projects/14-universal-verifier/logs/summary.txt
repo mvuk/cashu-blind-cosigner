@@ -1,0 +1,7 @@
+poly exit=0 0s
+fp exit=0 0s
+curve exit=0 3s
+g2_check exit=0 41s
+invariants exit=0 140s
+binding exit=0 672s
+pairing exit=0 688s

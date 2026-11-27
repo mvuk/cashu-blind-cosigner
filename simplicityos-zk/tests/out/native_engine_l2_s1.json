@@ -1,0 +1,120 @@
+{
+ "test": "native_engine_l2_s1",
+ "level": 2,
+ "shows": "native Groth16-BN254 engine on level 2 (s1, blind view): accept and refuse vectors, cross-checked against the SimplicityOS engine",
+ "engine_id": "860419e62062e18f68983c9e9d33afb8341bf4234d9b3ed34a403e32ea691d37",
+ "commitment": "0a0604df533d104f0fb45541af243fe392e1ef246d6271320e6fa971a441552f",
+ "view_outputs_hash": "5e75683574347ab4831e2d5017607a61a5377d836ec8ac4b245e829af1692397",
+ "witness_bytes": 465,
+ "vectors": [
+  {
+   "vector": "valid",
+   "expect": true,
+   "native": {
+    "accepted": true,
+    "error": "",
+    "first_ms": 1.267708
+   },
+   "simplicity": {
+    "accepted": true,
+    "error": "",
+    "ms": 17.7
+   },
+   "agree": true
+  },
+  {
+   "vector": "other_view",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not verify for this view and C",
+    "first_ms": 1.180125
+   },
+   "simplicity": {
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 17.6
+   },
+   "agree": true
+  },
+  {
+   "vector": "tampered_bits",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not decode: the input buffer contained invalid data",
+    "first_ms": 0.369916
+   },
+   "simplicity": {
+    "accepted": false,
+    "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "ms": 17.5
+   },
+   "agree": true
+  },
+  {
+   "vector": "tampered_point",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not verify for this view and C",
+    "first_ms": 1.1282919999999999
+   },
+   "simplicity": null,
+   "agree": null
+  },
+  {
+   "vector": "wrong_c",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "proof does not verify for this view and C",
+    "first_ms": 1.114042
+   },
+   "simplicity": {
+    "accepted": false,
+    "error": "Rejected(\"assertion failed / hidden branch reached (SIMPLICITY_ERR_EXEC_ASSERT)\")",
+    "ms": 6.0
+   },
+   "agree": true
+  },
+  {
+   "vector": "wrong_c_uncommitted",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "witness key and C do not hash to the commitment",
+    "first_ms": 0.000833
+   },
+   "simplicity": null,
+   "agree": null
+  },
+  {
+   "vector": "wrong_vk",
+   "expect": false,
+   "native": {
+    "accepted": false,
+    "error": "witness key and C do not hash to the commitment",
+    "first_ms": 0.00075
+   },
+   "simplicity": null,
+   "agree": null
+  }
+ ],
+ "timing_ms": {
+  "native_uncached_key": 0.941,
+  "native_cached_key": 0.494,
+  "simplicity_engine": 17.7,
+  "iters": 200
+ },
+ "verdict": {
+  "accepted": true,
+  "ms": 0.9411772899999999,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

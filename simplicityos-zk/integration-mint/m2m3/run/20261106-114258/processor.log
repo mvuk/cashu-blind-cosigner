@@ -1,0 +1,15 @@
+[zk-arkoor-processor] listening on 127.0.0.1:19850; blind pay via /Users/matthew/simplicityos-zk/integration-mint/blindpay.sh
+I1106 11:46:47.696246 5560434 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1106 11:46:48.364160 5560434 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] mint quote 01a1aec0-688f-7304-b326-c58d062cdf1b: 400000 sat to bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3
+[zk-arkoor-processor] deposit 01a1aec0-688f-7304-b326-c58d062cdf1b: 400000 sat landed in the reserve
+[zk-arkoor-processor] melt 01a1aec0-7930-705d-aabf-20044a5920ee: 100000 sat to bcrt1p53ehz2t5d43nhlz8n0wgm4yc9qyjyzera9jzl5kch9k54rpquamq3933xu; liabilities 400000 in the DB, 300000 after this melt
+I1106 11:46:51.988754 5561287 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1aec0-7930-705d-aabf-20044a5920ee FAILED: reserve refused (os-core): unknown reserve
+[zk-arkoor-processor] melt 01a1aec0-85fe-7120-9535-9cab36912e90: 250000 sat to bcrt1p53ehz2t5d43nhlz8n0wgm4yc9qyjyzera9jzl5kch9k54rpquamq3933xu; liabilities 400000 in the DB, 150000 after this melt
+[zk-arkoor-processor] melt 01a1aec0-85fe-7120-9535-9cab36912e90 FAILED: reserve refused (os-core): unknown reserve
+[zk-arkoor-processor] melt 01a1aec0-99f0-75fd-9fa2-b7c943112483: 150000 sat to bcrt1p53ehz2t5d43nhlz8n0wgm4yc9qyjyzera9jzl5kch9k54rpquamq3933xu; liabilities 400000 in the DB, 250000 after this melt
+[zk-arkoor-processor] melt 01a1aec0-99f0-75fd-9fa2-b7c943112483 FAILED: reserve refused (os-core): unknown reserve
+[zk-arkoor-processor] melt 01a1aec0-a352-7696-a5bf-bc908599bb95: 100000 sat to bcrt1p53ehz2t5d43nhlz8n0wgm4yc9qyjyzera9jzl5kch9k54rpquamq3933xu; liabilities 400000 in the DB, 300000 after this melt
+I1106 11:47:02.747520 5562997 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1aec0-a352-7696-a5bf-bc908599bb95 FAILED: reserve refused (os-core): unknown reserve

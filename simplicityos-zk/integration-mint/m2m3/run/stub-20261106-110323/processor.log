@@ -1,0 +1,16 @@
+[zk-arkoor-processor] listening on 127.0.0.1:19850; blind pay via /Users/matthew/simplicityos-zk/integration-mint/m2m3/stub_blindpay.py
+I1106 11:03:27.991759 5437118 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] mint quote 01a1ae98-bd76-7621-ba8c-06754aa49378: 400000 sat to stubark1reserve01a1ae98bd767621
+[zk-arkoor-processor] deposit 01a1ae98-bd76-7621-ba8c-06754aa49378: 400000 sat landed in the reserve
+[zk-arkoor-processor] melt 01a1ae98-c36b-7659-b930-f21e6257f8e5: 100000 sat to bob; liabilities 400000 in the DB, 300000 after this melt
+I1106 11:03:30.434458 5437231 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae98-c36b-7659-b930-f21e6257f8e5: PAID 100000 sat, txid 5c509b121421ff9cc1ae4d4c62104bfbd5b0a5a67b0b216eba0e82075072e399 (4 s)
+[zk-arkoor-processor] melt 01a1ae98-d340-75a4-982a-b9322a2977bf: 250000 sat to bob; liabilities 300000 in the DB, 50000 after this melt
+I1106 11:03:33.578240 5437697 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae98-d340-75a4-982a-b9322a2977bf FAILED (program refused): program refused: no proof possible (melt 250000 > cap 200000)
+[zk-arkoor-processor] melt 01a1ae98-df74-70fc-8e4c-b650d69f7a35: 150000 sat to bob; liabilities 300000 in the DB, 150000 after this melt
+I1106 11:03:36.701836 5437839 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae98-df74-70fc-8e4c-b650d69f7a35: PAID 150000 sat, txid cbe675cc609d130b8c001cce85de537fb0e74f0b42a7ff12e9185b9dbae4c27e (3 s)
+[zk-arkoor-processor] melt 01a1ae98-eb73-72e1-a5be-cb7378d5c59b: 100000 sat to bob; liabilities 150000 in the DB, 50000 after this melt
+I1106 11:03:39.773939 5438023 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+[zk-arkoor-processor] melt 01a1ae98-eb73-72e1-a5be-cb7378d5c59b FAILED (program refused): program refused: no proof possible (window 350000 > 300000)

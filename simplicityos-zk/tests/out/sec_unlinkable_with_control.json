@@ -1,0 +1,27 @@
+{
+ "test": "sec_unlinkable_with_control",
+ "level": 2,
+ "group": "security",
+ "shows": "8 sessions: blind.naive_link matches all 8 unblinded sessions (control) and none of the 64 blinded pairings; every pairing is algebraically consistent in both (necessary, not sufficient)",
+ "verdict": {
+  "accepted": null,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "blinded": {
+  "diagonal_links": 0,
+  "all_links": 0,
+  "every_pairing_consistent": true
+ },
+ "control_unblinded": {
+  "diagonal_links": 8,
+  "all_links": 8,
+  "every_pairing_consistent": true
+ },
+ "all_signatures_verify": true
+}

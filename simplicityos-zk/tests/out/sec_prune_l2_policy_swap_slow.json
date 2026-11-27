@@ -1,0 +1,16 @@
+{
+ "test": "sec_prune_l2_policy_swap_slow",
+ "level": 2,
+ "group": "slow",
+ "shows": "the payroll-pinned verifier fails on the Cashu proof (pinned-sibling check), before any pruning",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "thread 'main' (5272754) panicked at src/main.rs:44:50: finalize_pruned (the program failed on this transaction): Execution(JetFailed(JetFailed))"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

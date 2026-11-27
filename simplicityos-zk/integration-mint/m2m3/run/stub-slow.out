@@ -1,0 +1,14 @@
+cashu-simplicityos dev shell: see DEMOS.md
+PASS mint-400k (400000)
+PASS melt-100k (Paid)
+PASS bob-100k (100000)
+PASS alice-300k (300000)
+  {"error":"Payment failed"}
+PASS over-cap-not-paid (failed)
+PASS alice-kept (300000)
+FAIL melt-150k: got 'None' want 'Paid'
+PASS over-window-not-paid (failed)
+FAIL alice-150k: got '300000' want '150000'
+FAIL liab-db: got '300000' want '150000'
+FAIL reserve-150k: got '300000' want '150000'
+RESULT 7/11 (stub)

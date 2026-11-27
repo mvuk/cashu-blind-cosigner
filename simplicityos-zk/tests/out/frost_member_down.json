@@ -1,0 +1,45 @@
+{
+ "test": "frost_member_down",
+ "level": 0,
+ "shows": "one member down: t-of-n still signs; below t: the send waits, and lands when a member returns",
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "receipt": "/Users/matthew/simplicityos-zk/integration-frost/receipts/frost-l0-zkf-on-20261106-104613.json",
+ "panel": {
+  "t": 2,
+  "n": 3,
+  "members": "19781 19782 19783"
+ },
+ "signers_member_down": [
+  1,
+  2
+ ],
+ "signers_quorum_restored": [
+  1,
+  3
+ ],
+ "below_quorum_coordinator": {
+  "error": "co-signer topology unavailable: panel below threshold: 1 approving/reachable of 2 needed; ",
+  "ok": false,
+  "op": "v1/sign"
+ },
+ "steps": [
+  "PASS valid-proof-member-down (expect accept, got accept) {\"sent_sat\":50000,\"spendable_sat\":0,\"to\":\"tark1pk0x3dv3zqqpuq492v0sq0q7mtramdffluj0m9wc7e6tttl7m02q5ulptnr48qpfzqypqtcc6",
+  "PASS signed-without-member-3 (expect accept, got accept) verified + signed: 1,2; silent: 3; signers [1, 2] ",
+  "PASS members-judged-the-bound-view (expect accept, got accept) {\"views\": 6, \"all_accept_and_bound\": true, \"cost_mwu\": [48957000], \"engine_ms\": [144.8, 148.0, 148.6, 148.6, 143.9, 144.",
+  "PASS bob-received-50000 (expect accept, got accept) 50000 == 50000 ",
+  "PASS below-quorum-send-waits (expect accept, got accept) after 20s: still pending, coordinator answered 'below threshold' 4 times ",
+  "PASS bob-unchanged-below-quorum (expect accept, got accept) 50000 == 50000 ",
+  "PASS pending-send-completed-after-quorum (expect accept, got accept) after 11s: {\"sent_sat\":50000,\"spendable_sat\":0,\"to\":\"tark1pk0x3dv3zqqpuq492v0sq0q7mtramdffluj0m9wc7e6tttl7m02q5ulptnr48q",
+  "PASS bob-received-second-50000 (expect accept, got accept) 100000 == 100000 ",
+  "PASS zk2-coin-spent (expect accept, got accept) 0 == 0 "
+ ],
+ "verdict": {
+  "accepted": true,
+  "ms": 0.0,
+  "error": ""
+ },
+ "pass": true
+}

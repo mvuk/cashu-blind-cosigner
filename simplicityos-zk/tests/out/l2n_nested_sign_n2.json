@@ -1,0 +1,92 @@
+{
+ "test": "l2n_nested_sign_n2",
+ "level": 2,
+ "shows": "nested blind co-signing (payroll, hidden from the co-signer) inside KeyAgg(KeyAgg(U,S),A) + Bark's taproot tweak, stock captaind: the aggregate BIP340 signature verifies for the output key on the real BIP341 sighash (libsecp256k1)",
+ "cosigner_view": {
+  "program": {
+   "bytes": 34186,
+   "sha256": "d8bb377f37374e271b7ec9966fef671742de288814180902d7eb83144c041bbb"
+  },
+  "witness": {
+   "bytes": 18432,
+   "sha256": "a5b472e9a1fde08f7b4c3642d7f32124e0cbb631acfa515cc0bfb1777a778500"
+  },
+  "blind_view_tx": {
+   "bytes": 287,
+   "sha256": "1891248bb9a62836283bff3d8c4c72859288e3bb3ce56c123e1722ffdae90d02"
+  },
+  "R_S1": {
+   "bytes": 64,
+   "sha256": "37d5ff4d569e746e5f129809091bbfded0a92a9aa40561af1b92cbbf52683003"
+  },
+  "R_S2": {
+   "bytes": 64,
+   "sha256": "0c0ab9786bbae9469b122ac5b33b8546ed0eebb36e01d35b46406f602ce8fa67"
+  },
+  "c": {
+   "bytes": 32,
+   "sha256": "b72105a12dca1b086ebaa65ff7a3837b19813cd99d8aa6d5cecb028819bb270e"
+  },
+  "Com": {
+   "bytes": 32,
+   "sha256": "56975f6f9cad619523b0a97a8196717e836fcc9bc6906d6d8a3879f4cfbd2938"
+  },
+  "s_sent": {
+   "bytes": 32,
+   "sha256": "a6a00a11f5bdeb20838a320942cf6255481b1e8e9ffe2ba80133ec2a1fb2c60d"
+  }
+ },
+ "proof": {
+  "pi_a": [
+   "6594007351307420484958737508264858855062591859398231354765439756355280183040",
+   "10956227822085864983552452471058638892908158075087284753971262580431976326884"
+  ],
+  "public_signal": [
+   "2825327962173061463956734744815915821780621353697326848098819787407423398243"
+  ]
+ },
+ "verdict": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 21.6,
+  "cosigner_signature": null
+ },
+ "secrets": [
+  "aggregate_nonce_Rx",
+  "alpha",
+  "alpha_star",
+  "beta",
+  "captaind_R_A1x",
+  "captaind_nonce_Wx",
+  "captaind_partial_sA",
+  "challenge_e",
+  "client_nonce_1x",
+  "final_R'x",
+  "final_s'",
+  "message_m",
+  "payment_key",
+  "rho"
+ ],
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "signature": {
+  "sig": "74250556bfb108a9fa1aedd490842494854214787e4b08bbab7ffdc24dfd7d78dd5e09c91e06aeaffd751f9e8881ecf7aa6a698dc366171ed7079a93d6593cbd",
+  "message_m": "3f3cdbf1ef5dfdb99521d4fd85a7f984b3990a4448de7786493b5f0d7f31d015",
+  "output_key_Qx": "bbee71caa18f32568f6876c682a2fe28b87cb73643afddc4d59d7621bfdeec65",
+  "libsecp256k1_verifies": true
+ },
+ "program": {
+  "bitcoin_cmr": "81b61466c669b0bb05c2cdf39c5cc3975e490a60e80156278b5574f5a570602b",
+  "cost_mwu": "48958857",
+  "prog_bytes": 34186,
+  "wit_bytes": 18432
+ },
+ "timing_s": {
+  "witness": 24.13,
+  "prove": 20.13
+ }
+}

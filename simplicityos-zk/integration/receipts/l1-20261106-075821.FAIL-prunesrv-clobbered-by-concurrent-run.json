@@ -1,0 +1,361 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "FAIL",
+ "DEMO_ID": "l1",
+ "CELL": "zk-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19739",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19704",
+ "steps": [
+  {
+   "step": "verifiers-differ-only-in-C",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "1 line differs: < k10904 := comp unit (const 0x0fb1a65e4ae73298fc67ef5f5bbecb09822dfcdd1d33a6efaf66f932d26333eb) > k10904 := comp unit (const 0x1a779de7ffb1f394b59754c40e41de941e2d02356b3f2a59b6fdd019a78f90d2)  "
+  },
+  {
+   "step": "prove-cashu-melt-150000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"level\": 1, \"app\": \"cashu_melt\", \"commitment_C\": \"0fb1a65e4ae73298fc67ef5f5bbecb09822dfcdd1d33a6efaf66f932d26333eb\", \"outputs\": [[150000, \"512076a3a02843ada7b64f06bc795770b59165cbe942cf3eb7034370922387f2e897\"]], \"outputs_hash\": \"47f2c2f14c7cc9d63534245be72eb33f48f688bfb3df331708b49f04df9deb60\", \"cmr\": \"52e635250590b238676cf36492a681f5b1e446496fd94c37dd2a1843cff1347e\", \"cost_mwu\": 48958857, \"prog_bytes\": 34200, \"wit_bytes\": 18432, \"constraints\": 207879, \"public\": [\"9327195008036894165544922731245324806504397456943476491076796190299786696870\"], \"seconds\": {\"witness\": 1.46, \"lock_wait\": 425.3, \""
+  },
+  {
+   "step": "prove-payroll-40000",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": " "
+  },
+  {
+   "step": "two-apps-look-alike",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": " "
+  },
+  {
+   "step": "over-cap-cannot-be-proven",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"level\": 1, \"app\": \"payroll\", \"outputs\": [[60000, \"51200a8a54ab2131e1c6aa02b376e38e496eb65bce8cf3fa66517289e24fc7b807af\"]], \"proof\": null, \"error\": \"no witness: Assert Failed (the payment is outside the committed policy)\"} "
+  },
+  {
+   "step": "fund-cashu-150000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1p97umjd3zqqp0lhl58n38dgjxq2phlwz202edrkgzflg0mn6tzqnzy66xfajnmu352dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymnqwf0wfjkxetfwejsjs4sz5\",\"amount_sat\":150000,\"key\":\"02ffdff43ce276a24602837fb84a7ab2d1d9024fd0fdcf4b1026226b464f653df2\",\"mode\":\"Solo\",\"program_id\":\"4ba9bb107cf30d92f187739c37a847147514bb7e6d947496a408be158d964b03\",\"vtxo\":\"8de5aed29246e42476124fb532bfd25725942515ab2742f634eaed3aa4a82075:0\",\"vtxos\":[\"8de5aed29246e42476124fb532bfd25725942515ab2742f634eaed3aa4a82075:0\"]} "
+  },
+  {
+   "step": "fund-payroll-40000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1p97umjd3zqqp9vvvcljsm8uuh3pgxafnwaff3wm53zw2yqa4t542v5f6538azydf52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymnqwf0wfjkxetfwejs5jtkaz\",\"amount_sat\":40000,\"key\":\"02563198fca1b3f39788506ea66eea53176e9113944076aba554ca275489fa2235\",\"mode\":\"Solo\",\"program_id\":\"dfc80c2891d7f59b17e4e3617a80dafc6454756e1515c21c8ee80ea4ad5b76bc\",\"vtxo\":\"36047f350664091a4c60239ddb73c6e6df29b29e62852e32ee0d845d674fcfab:0\",\"vtxos\":[\"36047f350664091a4c60239ddb73c6e6df29b29e62852e32ee0d845d674fcfab:0\"]} "
+  },
+  {
+   "step": "fund-payover-60000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1p97umjd3zqqp2nmmc9qe802fsd0fz7vf0vvq8gud0nfwp60zhwk7q8ypahre5wap52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymnqwf0wfjkxetfwejs3mzm45\",\"amount_sat\":60000,\"key\":\"02a9ef78283277a9306bd22f312f63007471af9a5c1d3c5775bc03903db8f34774\",\"mode\":\"Solo\",\"program_id\":\"d5a20b63abde0362f2c8397716cac414dcb278c04819f94250f89371e782b93f\",\"vtxo\":\"ad984cf6a9777cd04051e9c217ba7966f4f4d0de06e5a093c96b0ee615850b43:0\",\"vtxos\":[\"ad984cf6a9777cd04051e9c217ba7966f4f4d0de06e5a093c96b0ee615850b43:0\",\"c490b6efc31dcce31b2356db5eefa9f907c02d0ca57ff87832abb6415c143278:0\"]} "
+  },
+  {
+   "step": "cashu-redirect-to-evil",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/sign: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"} "
+  },
+  {
+   "step": "cashu-melt-to-gateway",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":150000,\"spendable_sat\":0,\"to\":\"tark1p97umjd3zqqpfhk5fwh9f5vqxrps0qes6rdt523m98dp2c7pzpps624l20aefecezqyphp2750cfcf3aeyv3u82ruv87sg3xw8laf85kxaec0wswyff3g4xg8prc6f\"} "
+  },
+  {
+   "step": "gateway-received-150000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "cashu-proof-on-payroll-coin",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Malformed at /v1/sign: engine error: malformed request: a Simplicity program commitment is a 32-byte CMR, got 0 bytes\"} "
+  },
+  {
+   "step": "payroll-to-employee",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Malformed at /v1/sign: engine error: malformed request: a Simplicity program commitment is a 32-byte CMR, got 0 bytes\"} "
+  },
+  {
+   "step": "employee-received-40000",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 40000 "
+  },
+  {
+   "step": "over-cap-payout",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Malformed at /v1/sign: engine error: malformed request: a Simplicity program commitment is a 32-byte CMR, got 0 bytes\"} "
+  },
+  {
+   "step": "payover-coin-unchanged",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "60000 == 60000 "
+  },
+  {
+   "step": "employee-still-40000",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 40000 "
+  },
+  {
+   "step": "policy-secret-cashu",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"searched\": [\"allow_hi:be\", \"allow_hi:le\", \"allow_hi:sha256\", \"allow_lo:be\", \"allow_lo:le\", \"allow_lo:sha256\", \"salt:be\", \"salt:le\", \"salt:sha256\"], \"in\": {\"program\": 34200, \"witness\": 18432, \"view0_outputs\": 42, \"view1_outputs\": 42, \"view2_outputs\": 42}, \"hits\": [], \"blind\": true} "
+  },
+  {
+   "step": "policy-secret-payroll",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": " "
+  }
+ ],
+ "facts": {
+  "engine_zk": "d8af971fa3482314513896215bc07505ceaa6960fe682b589627bcc0c753eac0",
+  "funder_board": "304402e246ab3c3a9dfadb3c4d43fa24267f86fd3c6211b6e02a2f07143a1a7d",
+  "destinations": {
+   "gateway": "512076a3a02843ada7b64f06bc795770b59165cbe942cf3eb7034370922387f2e897",
+   "employee": "51200a8a54ab2131e1c6aa02b376e38e496eb65bce8cf3fa66517289e24fc7b807af",
+   "evil": "5120111cd0eea00a902d5e020b44e0fe465ed82ba52cd49567d3d953711cd08f2a03"
+  },
+  "policy_cashu_public": {
+   "app": "cashu_melt",
+   "commitment_C": "0fb1a65e4ae73298fc67ef5f5bbecb09822dfcdd1d33a6efaf66f932d26333eb",
+   "cap": 200000
+  },
+  "policy_payroll_public": {
+   "app": "payroll",
+   "commitment_C": "1a779de7ffb1f394b59754c40e41de941e2d02356b3f2a59b6fdd019a78f90d2",
+   "cap": 50000
+  },
+  "proof_cashu": {
+   "level": 1,
+   "app": "cashu_melt",
+   "commitment_C": "0fb1a65e4ae73298fc67ef5f5bbecb09822dfcdd1d33a6efaf66f932d26333eb",
+   "outputs": [
+    [
+     150000,
+     "512076a3a02843ada7b64f06bc795770b59165cbe942cf3eb7034370922387f2e897"
+    ]
+   ],
+   "outputs_hash": "47f2c2f14c7cc9d63534245be72eb33f48f688bfb3df331708b49f04df9deb60",
+   "cmr": "52e635250590b238676cf36492a681f5b1e446496fd94c37dd2a1843cff1347e",
+   "cost_mwu": 48958857,
+   "prog_bytes": 34200,
+   "wit_bytes": 18432,
+   "constraints": 207879,
+   "public": [
+    "9327195008036894165544922731245324806504397456943476491076796190299786696870"
+   ],
+   "seconds": {
+    "witness": 1.46,
+    "lock_wait": 425.3,
+    "prove": 5.17,
+    "simplicity_witness": 7.78,
+    "prune": 2.87
+   },
+   "envelope_bytes": 52641,
+   "envelope_sha256": "bb54946f4a0099676b4aea3e86cb7d138aa0c7d337d245fd91c7d93e60f899f6"
+  },
+  "proof_payroll": "",
+  "two_apps": "",
+  "proof_payroll_over": {
+   "level": 1,
+   "app": "payroll",
+   "outputs": [
+    [
+     60000,
+     "51200a8a54ab2131e1c6aa02b376e38e496eb65bce8cf3fa66517289e24fc7b807af"
+    ]
+   ],
+   "proof": null,
+   "error": "no witness: Assert Failed (the payment is outside the committed policy)"
+  },
+  "views_cashu-redirect-to-evil": [
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "8de5aed29246e42476124fb532bfd25725942515ab2742f634eaed3aa4a82075:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      150000,
+      "5120111cd0eea00a902d5e020b44e0fe465ed82ba52cd49567d3d953711cd08f2a03"
+     ]
+    ],
+    "outputs_hash": "09acaeea7716e1eae78d3cfc2936fa14504a412ff23e22ac68a730c9ae0653b7",
+    "cmr": "52e635250590b238676cf36492a681f5b1e446496fd94c37dd2a1843cff1347e",
+    "witness_bytes": 52641,
+    "witness_sha256": "bb54946f4a0099676b4aea3e86cb7d138aa0c7d337d245fd91c7d93e60f899f6",
+    "verdict": {
+     "accept": false,
+     "cost_mwu": 48959000,
+     "refuse": "Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+    },
+    "ms": 272.2,
+    "outputs_hash_matches_proof": false
+   }
+  ],
+  "cosigner_said_cashu-redirect-to-evil": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)",
+  "views_cashu-melt-to-gateway": [
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "8de5aed29246e42476124fb532bfd25725942515ab2742f634eaed3aa4a82075:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      150000,
+      "512076a3a02843ada7b64f06bc795770b59165cbe942cf3eb7034370922387f2e897"
+     ]
+    ],
+    "outputs_hash": "47f2c2f14c7cc9d63534245be72eb33f48f688bfb3df331708b49f04df9deb60",
+    "cmr": "52e635250590b238676cf36492a681f5b1e446496fd94c37dd2a1843cff1347e",
+    "witness_bytes": 52641,
+    "witness_sha256": "bb54946f4a0099676b4aea3e86cb7d138aa0c7d337d245fd91c7d93e60f899f6",
+    "verdict": {
+     "accept": true,
+     "cost_mwu": 48959000
+    },
+    "ms": 277.4,
+    "outputs_hash_matches_proof": true
+   },
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "8de5aed29246e42476124fb532bfd25725942515ab2742f634eaed3aa4a82075:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      150000,
+      "512076a3a02843ada7b64f06bc795770b59165cbe942cf3eb7034370922387f2e897"
+     ]
+    ],
+    "outputs_hash": "47f2c2f14c7cc9d63534245be72eb33f48f688bfb3df331708b49f04df9deb60",
+    "cmr": "52e635250590b238676cf36492a681f5b1e446496fd94c37dd2a1843cff1347e",
+    "witness_bytes": 52641,
+    "witness_sha256": "bb54946f4a0099676b4aea3e86cb7d138aa0c7d337d245fd91c7d93e60f899f6",
+    "verdict": {
+     "accept": true,
+     "cost_mwu": 48959000
+    },
+    "ms": 271.5,
+    "outputs_hash_matches_proof": true
+   },
+   {
+    "kind": "Logical",
+    "tx_version": "0x4c4b5241",
+    "inputs": [
+     {
+      "prevout": "8de5aed29246e42476124fb532bfd25725942515ab2742f634eaed3aa4a82075:0",
+      "sequence": 0
+     }
+    ],
+    "outputs": [
+     [
+      150000,
+      "512076a3a02843ada7b64f06bc795770b59165cbe942cf3eb7034370922387f2e897"
+     ]
+    ],
+    "outputs_hash": "47f2c2f14c7cc9d63534245be72eb33f48f688bfb3df331708b49f04df9deb60",
+    "cmr": "52e635250590b238676cf36492a681f5b1e446496fd94c37dd2a1843cff1347e",
+    "witness_bytes": 52641,
+    "witness_sha256": "bb54946f4a0099676b4aea3e86cb7d138aa0c7d337d245fd91c7d93e60f899f6",
+    "verdict": {
+     "accept": true,
+     "cost_mwu": 48959000
+    },
+    "ms": 280.6,
+    "outputs_hash_matches_proof": true
+   }
+  ],
+  "cosigner_said_cashu-melt-to-gateway": "v1/finish",
+  "views_cashu-proof-on-payroll-coin": [],
+  "cosigner_said_cashu-proof-on-payroll-coin": "engine error: malformed request: a Simplicity program commitment is a 32-byte CMR, got 0 bytes",
+  "views_payroll-to-employee": [],
+  "cosigner_said_payroll-to-employee": "engine error: malformed request: a Simplicity program commitment is a 32-byte CMR, got 0 bytes",
+  "views_over-cap-payout": [],
+  "cosigner_said_over-cap-payout": "engine error: malformed request: a Simplicity program commitment is a 32-byte CMR, got 0 bytes",
+  "blindscan_cashu": {
+   "searched": [
+    "allow_hi:be",
+    "allow_hi:le",
+    "allow_hi:sha256",
+    "allow_lo:be",
+    "allow_lo:le",
+    "allow_lo:sha256",
+    "salt:be",
+    "salt:le",
+    "salt:sha256"
+   ],
+   "in": {
+    "program": 34200,
+    "witness": 18432,
+    "view0_outputs": 42,
+    "view1_outputs": 42,
+    "view2_outputs": 42
+   },
+   "hits": [],
+   "blind": true
+  },
+  "blindscan_payroll": ""
+ },
+ "passed": 13,
+ "total": 19,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19704",
+  "bitcoind_rpc": "http://127.0.0.1:19700",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-06T07:45:05+0900"
+ },
+ "finished_at": "2026-11-06T08:13:14+0900"
+}

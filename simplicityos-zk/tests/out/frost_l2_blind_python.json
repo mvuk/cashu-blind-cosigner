@@ -1,0 +1,114 @@
+{
+ "test": "frost_l2_blind_python",
+ "level": 2,
+ "shows": "RESEARCH: blind FROST, a t-of-n panel signs a blinded challenge; each member runs the verifier on the blind view it built itself; BIP340 verifies (libsecp256k1); ROS: one open nonce per member",
+ "blindness": {
+  "hits": [],
+  "blind": true,
+  "scanned": "every member transcript, every member-built view, the envelope"
+ },
+ "transcripts": {
+  "2of3": "/Users/matthew/simplicityos-zk/level2-blind/frost/build/2of3-20261106-103827/transcript.json",
+  "3of5": "/Users/matthew/simplicityos-zk/level2-blind/frost/build/3of5-20261106-104234/transcript.json"
+ },
+ "passed": {
+  "2of3": "18/18",
+  "3of5": "18/18"
+ },
+ "panels": {
+  "2of3": {
+   "t": 2,
+   "n": 3,
+   "keygen": "REGTEST trusted dealer, Shamir shares of the dev co-signer key"
+  },
+  "3of5": {
+   "t": 3,
+   "n": 5,
+   "keygen": "REGTEST trusted dealer, Shamir shares of the dev co-signer key"
+  }
+ },
+ "signature": {
+  "2of3": {
+   "signature": "afc9bafd6e619d5c5457680fc2aa34874ac1311694401f43a3793805ab262f50c8608496326acd809b1af4ffbca500a68186d91d721900eb3ccf95dae6f1f3c7",
+   "m": "dbec360c4a0a67a08a3e944a78ccaecd6faf163d388739373814d13a9e3af774",
+   "X": "bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18",
+   "signers": [
+    1,
+    3
+   ]
+  },
+  "3of5": {
+   "signature": "8c6f3b10bcaa53332081132be06985860329300eee0cb5e539832caa6d2f102b634ef9ba5f3b74bcd12243a03b58a4f8f92ddc7952a77c320a140dcf7f063698",
+   "m": "dbec360c4a0a67a08a3e944a78ccaecd6faf163d388739373814d13a9e3af774",
+   "X": "bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18",
+   "signers": [
+    1,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "research": "binding factor without msg (bound to B, sid, X, Com); no security proof; dealer keys; see frost.py",
+ "prove": {
+  "2of3": [
+   "rapidsnark",
+   64.0,
+   74.8
+  ],
+  "3of5": [
+   "rapidsnark",
+   12.9,
+   72.2
+  ]
+ },
+ "steps": {
+  "2of3": [
+   "PASS f1-tampered-refused-by-every-member (expect refuse, got refuse)",
+   "PASS f1-each-member-ran-its-verifier-and-refused (expect accept, got accept)",
+   "PASS f2-same-coin-cmr (expect accept, got accept)",
+   "PASS f2-member-2-down-panel-signs (expect accept, got accept)",
+   "PASS f2-bip340-python (expect accept, got accept)",
+   "PASS f2-bip340-libsecp256k1 (expect accept, got accept)",
+   "PASS f2-each-signer-ran-the-verifier (expect accept, got accept)",
+   "PASS f2-member-2-never-asked (expect accept, got accept)",
+   "PASS blind-no-secret-in-any-member-transcript (expect accept, got accept)",
+   "PASS f3-cross-session-proof-refused-by-every-member (expect refuse, got refuse)",
+   "PASS f3-every-asked-member-refused (expect accept, got accept)",
+   "PASS f4-altered-commitment-refused-by-member-1 (expect refuse, got refuse)",
+   "PASS f4-member-1-refused-before-engine (expect accept, got accept)",
+   "PASS ros-second-concurrent-session-refused (expect accept, got accept)",
+   "PASS ros-aborted-nonces-burned-unsigned (expect accept, got accept)",
+   "PASS restart-reused-nonce-refused (expect refuse, got refuse)",
+   "PASS below-quorum-waits (expect refuse, got refuse)",
+   "PASS over-cap-has-no-proof (expect refuse, got refuse)"
+  ],
+  "3of5": [
+   "PASS f1-tampered-refused-by-every-member (expect refuse, got refuse)",
+   "PASS f1-each-member-ran-its-verifier-and-refused (expect accept, got accept)",
+   "PASS f2-same-coin-cmr (expect accept, got accept)",
+   "PASS f2-member-2-down-panel-signs (expect accept, got accept)",
+   "PASS f2-bip340-python (expect accept, got accept)",
+   "PASS f2-bip340-libsecp256k1 (expect accept, got accept)",
+   "PASS f2-each-signer-ran-the-verifier (expect accept, got accept)",
+   "PASS f2-member-2-never-asked (expect accept, got accept)",
+   "PASS blind-no-secret-in-any-member-transcript (expect accept, got accept)",
+   "PASS f3-cross-session-proof-refused-by-every-member (expect refuse, got refuse)",
+   "PASS f3-every-asked-member-refused (expect accept, got accept)",
+   "PASS f4-altered-commitment-refused-by-member-1 (expect refuse, got refuse)",
+   "PASS f4-member-1-refused-before-engine (expect accept, got accept)",
+   "PASS ros-second-concurrent-session-refused (expect accept, got accept)",
+   "PASS ros-aborted-nonces-burned-unsigned (expect accept, got accept)",
+   "PASS restart-reused-nonce-refused (expect refuse, got refuse)",
+   "PASS below-quorum-waits (expect refuse, got refuse)",
+   "PASS over-cap-has-no-proof (expect refuse, got refuse)"
+  ]
+ },
+ "verdict": {
+  "accepted": true,
+  "ms": 0.7071495056152344,
+  "error": ""
+ },
+ "finding": "research: binding factor bound to (X, sid, Com, B), not msg; no security proof (frost.py)",
+ "pass": true
+}

@@ -1,0 +1,65 @@
+{
+ "test": "l2_blind_sign_s1",
+ "level": 2,
+ "shows": "blind co-signing (cashu_melt, hidden from the co-signer): the unblinded signature verifies on the hidden transaction (libsecp256k1)",
+ "cosigner_view": {
+  "program": {
+   "bytes": 34205,
+   "sha256": "dca3ce2d0ae65202bd134fb3c37ee8271eb6a764a0b97ef8b1dd604d17a8d0a5"
+  },
+  "witness": {
+   "bytes": 18432,
+   "sha256": "e9729ca96c79075d2e34afaa6fa89aa5923d8203171177cd6e09e892356f22a9"
+  },
+  "blind_view_tx": {
+   "bytes": 159,
+   "sha256": "e55cc417e425005adb953eb4d52de977e3f67a364913e0953c0bb88a6372dea1"
+  },
+  "c": {
+   "bytes": 32,
+   "sha256": "28d36653ef5312e95451667b8022b30c08e8bfc0b5e2f32d8de4217d0f14a3be"
+  },
+  "R": {
+   "bytes": 64,
+   "sha256": "d33ebe06884931272b73d1d41b8b0cdf467d67acc4158984d1f826b666cbe5c1"
+  },
+  "s_sent": {
+   "bytes": 32,
+   "sha256": "4e471fedd236ec8a7d992244c0fd3713939010dc63ac4460485d46581f4758f8"
+  }
+ },
+ "proof": {
+  "pi_a": [
+   "1025533936785827431064835491360778472022513480925404322166475347684881953514",
+   "4304676546770652724090116439917443287531935109932199516194452549928289040505"
+  ],
+  "public_signal": [
+   "1918802297337561624294702396525678556846208271740055385384929506007872843611"
+  ]
+ },
+ "verdict": {
+  "budget_wu": 60000,
+  "accepted": true,
+  "error": "",
+  "ms": 34.7,
+  "cosigner_signature": null
+ },
+ "secrets": [
+  "alpha",
+  "beta",
+  "final_R'x",
+  "final_s'",
+  "message_m",
+  "payment_key"
+ ],
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "signature": {
+  "sig": "75438dda197818bc7fc95610be6013e714abb6b4a055648560d0c4801dd1f8c13de8a4dbfd13cc131e94f7db4be56068653d789239d079594d0cbb7845248dd3",
+  "message_m": "dbec360c4a0a67a08a3e944a78ccaecd6faf163d388739373814d13a9e3af774",
+  "libsecp256k1_verifies": true
+ }
+}

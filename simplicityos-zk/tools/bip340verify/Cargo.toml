@@ -1,0 +1,9 @@
+[package]
+name = "bip340verify"
+version = "0.1.0"
+edition = "2021"
+description = "Verify a BIP340 signature with libsecp256k1 (independent of the Python reference code)"
+[dependencies]
+bitcoin = { version = "0.32", default-features = false, features = ["std"] }
+hex = "0.4"
+[workspace]

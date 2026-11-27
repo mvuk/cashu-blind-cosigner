@@ -1,0 +1,271 @@
+{
+ "test": "u1c_change_policy_vectors",
+ "level": 1,
+ "group": "unit",
+ "shows": "change_policy: 13 witness vectors (positive and negative) per constraint group",
+ "verdict": {
+  "accepted": null,
+  "ms": 2694.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "vectors": [
+  {
+   "vector": "l1c_ok_cashu_melt_change",
+   "group": "statement",
+   "why": "cashu_melt_change: pay to the allowed key, change back home",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "9508853455118499092196735325721777545424479015754975646690207146498469201212"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_ok_payroll_change",
+   "group": "statement",
+   "why": "payroll_change: pay to the allowed key, change back home",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "13149580731693312232105166921449012828941686524023936788448010815805275020189"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_pay_over_cap",
+   "group": "policy.cap",
+   "why": "60,000 > 50,000 cap (change 140,000 home)",
+   "expect": [
+    "assert",
+    "ChangePolicy",
+    "le.out === 1"
+   ],
+   "got": {
+    "ok": false,
+    "template": "ChangePolicy",
+    "file": "level1-universal/change/circuit/change_policy.circom",
+    "line": 120,
+    "source": "le.out === 1;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_change_to_wrong_script",
+   "group": "change.script",
+   "why": "tx sends the change to SHA256(\"thief\"), not home: outputs_hash differs",
+   "expect": [
+    "assert",
+    "ChangePolicy",
+    "vhHi.out === sighash[0]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "ChangePolicy",
+    "file": "level1-universal/change/circuit/change_policy.circom",
+    "line": 111,
+    "source": "vhHi.out === sighash[0];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_own_home_script",
+   "group": "commitment",
+   "why": "witness swaps in its own change script: proves, but C is not the pinned one",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "1969370715404548365356277290582572196386545675372971867230752657488359250833"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_amounts_not_as_claimed",
+   "group": "outputs_hash",
+   "why": "witness claims change 160,000, the tx pays 150,000 home",
+   "expect": [
+    "assert",
+    "ChangePolicy",
+    "vhHi.out === sighash[0]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "ChangePolicy",
+    "file": "level1-universal/change/circuit/change_policy.circom",
+    "line": 111,
+    "source": "vhHi.out === sighash[0];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_wrong_destination",
+   "group": "policy.destination",
+   "why": "tx pays output 0 to SHA256(\"thief\")",
+   "expect": [
+    "assert",
+    "ChangePolicy",
+    "vhHi.out === sighash[0]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "ChangePolicy",
+    "file": "level1-universal/change/circuit/change_policy.circom",
+    "line": 111,
+    "source": "vhHi.out === sighash[0];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_no_change_output",
+   "group": "tx.shape",
+   "why": "a 1-output tx (the rest as fee) is not a 2-output spend",
+   "expect": [
+    "assert",
+    "ChangePolicy",
+    "vhHi.out === sighash[0]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "ChangePolicy",
+    "file": "level1-universal/change/circuit/change_policy.circom",
+    "line": 111,
+    "source": "vhHi.out === sighash[0];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_outputs_swapped",
+   "group": "tx.shape",
+   "why": "change first, payment second: the order is part of outputs_hash",
+   "expect": [
+    "assert",
+    "ChangePolicy",
+    "vhHi.out === sighash[0]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "ChangePolicy",
+    "file": "level1-universal/change/circuit/change_policy.circom",
+    "line": 111,
+    "source": "vhHi.out === sighash[0];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_pay_overflow",
+   "group": "policy.cap",
+   "why": "pay >= 2^64: range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "b.in <== in"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "BitsBE",
+     "file": "level1-universal/change/circuit/change_policy.circom",
+     "line": 39,
+     "source": "b.in <== in;"
+    }
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_change_overflow",
+   "group": "outputs_hash",
+   "why": "change >= 2^64: range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "b.in <== in"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "BitsBE",
+     "file": "level1-universal/change/circuit/change_policy.circom",
+     "line": 39,
+     "source": "b.in <== in;"
+    }
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_cap_overflow",
+   "group": "policy.cap",
+   "why": "cap >= 2^64: range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "cb.in <== cap"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "ChangePolicy",
+     "file": "level1-universal/change/circuit/change_policy.circom",
+     "line": 116,
+     "source": "cb.in <== cap;"
+    }
+   },
+   "pass": true
+  },
+  {
+   "vector": "l1c_wrong_salt",
+   "group": "commitment",
+   "why": "right policy, wrong salt: C changes",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "14403510331166943476758418903820990415464222065641206247711165324829202870450"
+   },
+   "pass": true
+  }
+ ],
+ "n_vectors": 13,
+ "n_failed": 0
+}

@@ -1,0 +1,26 @@
+{
+ "deposited": 400000,
+ "melted": 250000,
+ "events": [
+  {
+   "kind": "deposit",
+   "amount": 400000,
+   "quote": "01a1aed4-148a-708b-9c3b-0e4e1048d24d",
+   "t": 1793934501
+  },
+  {
+   "kind": "melt",
+   "amount": 100000,
+   "quote": "01a1aed4-2c94-70d7-8f5c-ebab98c3a570",
+   "t": 1793934541,
+   "txid": "2cc079aacad16615d876f911a8ccfd333d466b6e9878b7144a29e09d02f81124"
+  },
+  {
+   "kind": "melt",
+   "amount": 150000,
+   "quote": "01a1aed5-8627-7224-bcf7-93cc32f9cfef",
+   "t": 1793934630,
+   "txid": "ac89eaf5c63c6383f5305b3af5ee18c31f162ae46de695841fb0f0b443664538"
+  }
+ ]
+}

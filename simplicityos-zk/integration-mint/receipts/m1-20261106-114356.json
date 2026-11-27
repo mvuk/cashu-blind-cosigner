@@ -1,0 +1,294 @@
+{
+ "format": "simplicityos-zk/integration-mint/receipt/v1",
+ "level": "regtest",
+ "demo": "m1",
+ "backend": "onchain-dev",
+ "result": "FAIL",
+ "passed": 3,
+ "total": 23,
+ "steps": [
+  {
+   "step": "deposit-1m-into-reserve",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "error",
+    "reason": "NotADirectoryError: [Errno 20] Not a directory: '/Users/matthew/simplicityos-zk/integration-mint/build/prunesrv.log/reserve.json'",
+    "_rc": 2,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "drain-to-evil-no-quote-signature",
+   "expect": "refuse@os-core",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "quote-for-d1-replayed-to-evil",
+   "expect": "refuse@engine",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "quote-for-100k-used-for-150k",
+   "expect": "refuse@engine",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "tampered-proof",
+   "expect": "refuse@engine",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "reserve-unchanged-after-refusals",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 1000000"
+  },
+  {
+   "step": "melt-150k-to-d1",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "m1-q1",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "d1-received-150k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 150000"
+  },
+  {
+   "step": "reserve-850k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 850000"
+  },
+  {
+   "step": "melt-200k-in-window-350k-over-300k",
+   "expect": "refuse@no-proof",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "rewind-window-state-to-genesis",
+   "expect": "refuse@engine",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "melt-150k-after-window-rolled",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "m1-q2",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "reserve-700k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 700000"
+  },
+  {
+   "step": "sweep-100k-liab-650k-would-leave-600k",
+   "expect": "refuse@no-proof",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "sweep-50k-to-evil",
+   "expect": "refuse@no-proof",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "stale-liabilities-record-900s",
+   "expect": "refuse@os-core",
+   "got": "refuse@no-coin",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "sweep-100k-liab-550k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "refused",
+    "stage": "no-coin",
+    "reason": "the reserve holds no coin yet",
+    "quote": "m1-sweep",
+    "_rc": 3,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "cold-vault-received-100k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 100000"
+  },
+  {
+   "step": "evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0"
+  },
+  {
+   "step": "cosigner-stopped",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "pid 13293"
+  },
+  {
+   "step": "reserve-exits-by-presigned-claim",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": {
+    "status": "error",
+    "reason": "TypeError: 'NoneType' object is not subscriptable",
+    "_rc": 2,
+    "_s": 0.1
+   }
+  },
+  {
+   "step": "recovery-address-received-600k",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "0 != 600000"
+  },
+  {
+   "step": "reserve-empty",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0"
+  }
+ ],
+ "facts": {
+  "setup": {
+   "status": "ready",
+   "C": "26dfd07c678702e9c88efb9cf37bc28e63e29d29e9b29eb77461909919238c53",
+   "cmr": "b296159b604cbd567445e283bd6fdaedccbd25c34627a93815c8c6da36caa8a0",
+   "reserve_address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+   "recovery_address": "bcrt1ps2778g7eayd7elgem7e2gm26wg68p2xxm7gd6j9kj6llrjl8vacqltmzn8",
+   "vault_address": "bcrt1p3jhsucskfm7t6wcglsf4sqypykc8xfj4tezcfmnu8a6uuejm59cqc94zk9",
+   "_rc": 0,
+   "_s": 1.2
+  },
+  "backend": "onchain-dev",
+  "received_log_start": 64,
+  "clock": {
+   "now": 1793944138
+  },
+  "recovery_presign": {
+   "status": "error",
+   "reason": "AttributeError: 'NoneType' object has no attribute 'split'",
+   "_rc": 2,
+   "_s": 0.1
+  },
+  "received_lines": [
+   64,
+   65
+  ]
+ },
+ "finished_at": "2026-11-06T11:44:00+0900"
+}

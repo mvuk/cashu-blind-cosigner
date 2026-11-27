@@ -1,0 +1,47 @@
+{
+ "test": "frost_l0_regtest",
+ "level": 0,
+ "shows": "Groth16 gate coin co-signed by a FROST panel whose every member runs the ZK tier verifier: tampered and redirected proofs refused by each member asked; valid proof verified by each signer, bob paid",
+ "blindness": {
+  "hits": [],
+  "blind": true,
+  "scanned": []
+ },
+ "receipt": "/Users/matthew/simplicityos-zk/integration-frost/receipts/frost-l0-zkf-on-20261106-104613.json",
+ "passed": "22/22",
+ "panel": {
+  "t": 2,
+  "n": 3,
+  "members": "19781 19782 19783"
+ },
+ "steps": [
+  "PASS prove-payment-to-bob (expect accept, got accept)",
+  "PASS fund-zk (expect accept, got accept)",
+  "PASS fund-zk2 (expect accept, got accept)",
+  "PASS zk-coin-50000 (expect accept, got accept)",
+  "PASS tampered-proof (expect refuse, got refuse)",
+  "PASS tampered-refused-by-each-member (expect accept, got accept)",
+  "PASS tampered-refused-by-the-unasked-members-too (expect accept, got accept)",
+  "PASS zk-coin-unchanged-after-tamper (expect accept, got accept)",
+  "PASS redirect-to-evil (expect refuse, got refuse)",
+  "PASS redirect-refused-by-each-member (expect accept, got accept)",
+  "PASS redirect-refused-by-the-unasked-members-too (expect accept, got accept)",
+  "PASS evil-got-nothing (expect accept, got accept)",
+  "PASS valid-proof-member-down (expect accept, got accept)",
+  "PASS signed-without-member-3 (expect accept, got accept)",
+  "PASS members-judged-the-bound-view (expect accept, got accept)",
+  "PASS bob-received-50000 (expect accept, got accept)",
+  "PASS zk-coin-spent (expect accept, got accept)",
+  "PASS below-quorum-send-waits (expect accept, got accept)",
+  "PASS bob-unchanged-below-quorum (expect accept, got accept)",
+  "PASS pending-send-completed-after-quorum (expect accept, got accept)",
+  "PASS bob-received-second-50000 (expect accept, got accept)",
+  "PASS zk2-coin-spent (expect accept, got accept)"
+ ],
+ "verdict": {
+  "accepted": true,
+  "ms": 72667.80591011047,
+  "error": ""
+ },
+ "pass": true
+}

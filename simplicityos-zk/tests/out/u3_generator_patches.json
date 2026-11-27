@@ -1,0 +1,73 @@
+{
+ "test": "u3_generator_patches",
+ "level": null,
+ "group": "unit",
+ "shows": "generator patches: outputs_hash binding jet in every program, C pinned as a constant, verifiers differ only in C",
+ "verdict": {
+  "accepted": null,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "checks": [
+  {
+   "program": "gate.simpl",
+   "jet_outputs_hash": 1,
+   "sig_all_hash": 0,
+   "pass": true
+  },
+  {
+   "program": "cashu_melt.simpl",
+   "jet_outputs_hash": 1,
+   "sig_all_hash": 0,
+   "pass": true
+  },
+  {
+   "program": "payroll.simpl",
+   "jet_outputs_hash": 1,
+   "sig_all_hash": 0,
+   "pass": true
+  },
+  {
+   "program": "prog_00b485ab8130b733.simpl",
+   "jet_outputs_hash": 1,
+   "sig_all_hash": 0,
+   "pass": true
+  },
+  {
+   "program": "prog_13a8aab542f8c9b2.simpl",
+   "jet_outputs_hash": 1,
+   "sig_all_hash": 0,
+   "pass": true
+  },
+  {
+   "program": "cashu_melt.simpl",
+   "pins_C": "03682d4da070999c",
+   "pass": true
+  },
+  {
+   "program": "payroll.simpl",
+   "pins_C": "0c9d0f1f90aab2e1",
+   "pass": true
+  },
+  {
+   "program": "prog_00b485ab8130b733.simpl",
+   "pins_C_prefix": "00b485ab8130b733",
+   "pass": true
+  },
+  {
+   "program": "prog_13a8aab542f8c9b2.simpl",
+   "pins_C_prefix": "13a8aab542f8c9b2",
+   "pass": true
+  },
+  {
+   "program": "cashu_melt vs payroll",
+   "lines_that_differ": 1,
+   "pass": true
+  }
+ ]
+}

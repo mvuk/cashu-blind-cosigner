@@ -1,0 +1,22 @@
+{
+ "test": "l2_unlinkable",
+ "level": 2,
+ "shows": "the linker that matches unblinded sessions (control: 2 of 2) matches none of the 4 (session, signature) pairings of s1, s2; every pairing is explained by some blinding",
+ "links_found": 0,
+ "every_pairing_consistent": true,
+ "control_unblinded": {
+  "diagonal_links": 2,
+  "all_links": 2,
+  "every_pairing_consistent": true
+ },
+ "verdict": {
+  "accepted": true,
+  "ms": 0.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true
+}

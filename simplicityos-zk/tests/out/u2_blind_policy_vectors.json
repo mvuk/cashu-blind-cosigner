@@ -1,0 +1,334 @@
+{
+ "test": "u2_blind_policy_vectors",
+ "level": 2,
+ "group": "unit",
+ "shows": "blind_policy: 17 witness vectors (positive and negative) per constraint group",
+ "verdict": {
+  "accepted": null,
+  "ms": 64999.2,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "vectors": [
+  {
+   "vector": "l2_ok_payroll",
+   "group": "statement",
+   "why": "honest payroll session",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "11546396697973897391842888866136967023618539737727983921824869024903049269241"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_ok_cashu_melt",
+   "group": "statement",
+   "why": "honest Cashu-melt session",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "5722121233694091183736753705511568972974283502071206382853769812974858426886"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_beta",
+   "group": "challenge",
+   "why": "beta+4 (R' still even): c != e + beta",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 196,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_R",
+   "group": "nonce",
+   "why": "another nonce R (R' even): R' and so e change",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 196,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_odd_R",
+   "group": "nonce",
+   "why": "honest c, but R' has odd y (BIP340 needs even)",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "ry.out[0] === 0"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 170,
+    "source": "ry.out[0] === 0;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_m_value",
+   "group": "sighash",
+   "why": "c is for 40,000 sat; the witness claims 39,000 (under cap)",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 196,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_m_locktime",
+   "group": "sighash",
+   "why": "locktime 1 instead of 0",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 196,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_m_prevout",
+   "group": "sighash",
+   "why": "shaPrevouts of another coin",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 196,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_value_over_cap",
+   "group": "policy.cap",
+   "why": "60,000 > 50,000, honest c",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "le.out === 1"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 110,
+    "source": "le.out === 1;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_value_overflow",
+   "group": "policy.cap",
+   "why": "value >= 2^64: range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "vb.in <== value"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "BlindPolicy",
+     "file": "level2-blind/circuit/blind_policy.circom",
+     "line": 104,
+     "source": "vb.in <== value;"
+    }
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_cap_overflow",
+   "group": "policy.cap",
+   "why": "cap >= 2^64: range check",
+   "expect": [
+    "assert",
+    "Num2Bits",
+    "lc1 === in",
+    "cb.in <== cap"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Num2Bits",
+    "file": "toolchain/node_modules/circomlib/circuits/bitify.circom",
+    "line": 38,
+    "source": "lc1 === in;",
+    "caller": {
+     "template": "BlindPolicy",
+     "file": "level2-blind/circuit/blind_policy.circom",
+     "line": 106,
+     "source": "cb.in <== cap;"
+    }
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_destination",
+   "group": "policy.destination",
+   "why": "honest c paying another key: C' = Poseidon(cap, key', salt) != pinned C",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "1920629655890329755663513980492872212293004868652958224501690473724004961902"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_salt",
+   "group": "commitment",
+   "why": "right policy, wrong salt",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "10400005602755767802207159387223324192052522206748543680584340973478086478231"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_wrong_C",
+   "group": "commitment",
+   "why": "150,000 under a self-chosen 200,000 cap: proves, but not under the pinned C",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "9260010304428275343807953865222503733545491187606929115695359187101554778978"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_c_not_in_view",
+   "group": "binding",
+   "why": "honest witness, but the co-signer was sent c+1: leaf0 differs",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "11546396697973897391842888866136967023618539737727983921824869024903049269241"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_other_coin_same_key",
+   "group": "finding.input_binding",
+   "why": "FINDING: honest c for a tx spending ANOTHER outpoint: witness exists and its root is the pinned one (nothing ties m to this coin)",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "11605378667820626724163785137435558136074888822010706723609683389045950351654"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l2_attacker_chosen_c",
+   "group": "challenge",
+   "why": "c chosen freely (not H(R'..)+beta): no witness",
+   "expect": [
+    "assert",
+    "BlindPolicy",
+    "md.mod[i] === c[i]"
+   ],
+   "got": {
+    "ok": false,
+    "template": "BlindPolicy",
+    "file": "level2-blind/circuit/blind_policy.circom",
+    "line": 196,
+    "source": "for (var i = 0; i < 4; i++) md.mod[i] === c[i];"
+   },
+   "pass": true
+  }
+ ],
+ "n_vectors": 17,
+ "n_failed": 0,
+ "finding": "l2_other_coin_same_key: FINDING: honest c for a tx spending ANOTHER outpoint: witness exists and its root is the pinned one (nothing ties m to this coin)"
+}

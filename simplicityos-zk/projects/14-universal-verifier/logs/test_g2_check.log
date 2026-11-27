@@ -1,0 +1,6 @@
+phi has kernel G2
+no addition meets T = Q
+B in G2                  accepted
+B + order-10069 point    rejected: only its two G2 relations fail
+random twist point       rejected: only its two G2 relations fail
+all ok

@@ -1,0 +1,109 @@
+{
+ "test": "sec_ros_sequential_cosigner",
+ "level": 2,
+ "group": "security",
+ "shows": "one open nonce per co-signer key, enforced by the real co-signers (flat and nested, in memory and in the on-disk store shared by processes and protocols), with a timeout that burns abandoned nonces",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "8 refusals as expected"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "cases": [
+  {
+   "case": "flat: 2nd open nonce while one is open",
+   "refused": true,
+   "expected_refused": true,
+   "error": "a nonce is already open for this key: one session at a time (open: a)",
+   "pass": true
+  },
+  {
+   "case": "flat: the open session signs",
+   "refused": false,
+   "expected_refused": false,
+   "error": "",
+   "pass": true
+  },
+  {
+   "case": "flat: next session after it finished",
+   "refused": false,
+   "expected_refused": false,
+   "error": "",
+   "pass": true
+  },
+  {
+   "case": "flat: a burned (aborted) session cannot sign",
+   "refused": true,
+   "expected_refused": true,
+   "error": "nonce already used",
+   "pass": true
+  },
+  {
+   "case": "flat, on disk: another process opens a 2nd nonce on the key",
+   "refused": true,
+   "expected_refused": true,
+   "error": "a nonce is already open for this key: one session at a time (open: x)",
+   "pass": true
+  },
+  {
+   "case": "nested, same key and store: a 2nd open nonce across protocols",
+   "refused": true,
+   "expected_refused": true,
+   "error": "a nonce is already open for this key: one session at a time (open: x)",
+   "pass": true
+  },
+  {
+   "case": "flat, on disk: the other process signs the open session once",
+   "refused": false,
+   "expected_refused": false,
+   "error": "",
+   "pass": true
+  },
+  {
+   "case": "flat, on disk: the first process cannot sign it again",
+   "refused": true,
+   "expected_refused": true,
+   "error": "nonce already used",
+   "pass": true
+  },
+  {
+   "case": "nested, same store: opens after the flat session finished",
+   "refused": false,
+   "expected_refused": false,
+   "error": "",
+   "pass": true
+  },
+  {
+   "case": "nested, in memory: 2nd open nonce pair",
+   "refused": true,
+   "expected_refused": true,
+   "error": "a nonce is already open for this key: one session at a time (open: n1)",
+   "pass": true
+  },
+  {
+   "case": "timeout not reached: still refused",
+   "refused": true,
+   "expected_refused": true,
+   "error": "a nonce is already open for this key: one session at a time (open: old)",
+   "pass": true
+  },
+  {
+   "case": "after the timeout: the abandoned nonce is burned, a new session opens",
+   "refused": false,
+   "expected_refused": false,
+   "error": "",
+   "pass": true
+  },
+  {
+   "case": "the burned nonce never signs",
+   "refused": true,
+   "expected_refused": true,
+   "error": "nonce already used",
+   "pass": true
+  }
+ ]
+}

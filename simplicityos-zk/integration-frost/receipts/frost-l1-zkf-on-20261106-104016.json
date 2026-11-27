@@ -1,0 +1,766 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "frost-l1-zkf-on",
+ "CELL": "zkf-on",
+ "ENGINE": "simplicityos",
+ "FROST": "on",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19780",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4XAR5dQ6m3Kusz4U8KeyTAHh5ykgZF43P21nECwSxkF4r4mT5SvaTffmoWzWYs3WanhdME4pEGyiHru7WinMkTQCmorzgH87",
+ "COSIGNER_MODE": "frost-panel",
+ "ARK_URL": "http://127.0.0.1:19744",
+ "steps": [
+  {
+   "step": "verifiers-differ-only-in-C",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "1 line differs "
+  },
+  {
+   "step": "prove-cashu-melt-150000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"level\": 1, \"app\": \"cashu_melt\", \"commitment_C\": \"02052ead095ebef2783751cd8a6ba0887ae553ad16166201dc81c7c1a5398b6a\", \"outputs\": [[150000, \"512067d77b2cf4f320d42c34fcede15458ecc37711622f920706053666411628c51a\"]], \"outputs_hash\": \"6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7\", \"cmr\": \"dfacb19874d87ae2b74501aae8680372e1152e38b1fc6c9f34362ecb7080d714\", \"cost_mwu\": 48958857, \"prog_bytes\": 34199, \"wit_bytes\": 18432, \"constraints\": 207879, \"public\": [\"12278574462939010043257320950835510820068171935237000917390812240304319380680\"], \"seconds\": {\"witness\": 0.31, \"lock_wait\": 0.0, \"p"
+  },
+  {
+   "step": "prove-payroll-40000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"level\": 1, \"app\": \"payroll\", \"commitment_C\": \"0e59e131c8768c1a11183f3ea551eafe389852c685a7ef0ab14d6796396a706f\", \"outputs\": [[40000, \"51200a74ef4fb9d9bdc3845a2ef44d5eac0b969bffc18b521069140b21f0dc270f6b\"]], \"outputs_hash\": \"6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e\", \"cmr\": \"a998b9d26d8ef19b5afa8c301dd50ac1f96616b3ada1ddcf727215a87938f995\", \"cost_mwu\": 48958857, \"prog_bytes\": 34206, \"wit_bytes\": 18432, \"constraints\": 207879, \"public\": [\"7297182912847605362570154111009574485472876319712657882761477708033403833931\"], \"seconds\": {\"witness\": 0.31, \"lock_wait\": 0.0, \"prove\""
+  },
+  {
+   "step": "over-cap-cannot-be-proven",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"level\": 1, \"app\": \"payroll\", \"outputs\": [[60000, \"51200a74ef4fb9d9bdc3845a2ef44d5eac0b969bffc18b521069140b21f0dc270f6b\"]], \"proof\": null, \"error\": \"no witness: Assert Failed (the payment is outside the committed policy)\"} "
+  },
+  {
+   "step": "fund-cashu-150000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1pk0x3dv3zqqpy46pqff4d84am9j4pqqmtsmvlx5vhep54n7z2gs39pc2ygqxvgef52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymngwf0wfjkxetfwejsy5xalh\",\"amount_sat\":150000,\"key\":\"024ae8204a6ad3d7bb2caa10036b86d9f35197c86959f84a442250e144400cc465\",\"mode\":\"Solo\",\"program_id\":\"b9672efa62e653aac7e8e9b4ff89cf3d5f8e60d648e10a8836d5595810825d9f\",\"vtxo\":\"c2c6c2957e61d6200a381451c5630be21852d0fb4913a5a3515e69eebc0b4d70:0\",\"vtxos\":[\"c2c6c2957e61d6200a381451c5630be21852d0fb4913a5a3515e69eebc0b4d70:0\"]} "
+  },
+  {
+   "step": "fund-payroll-40000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1pk0x3dv3zqqpv0fc840d26dnt7hlqzd3f8nmprlcf5ze5nnkvgstp0ua6a7834ue52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymngwf0wfjkxetfwejscsacal\",\"amount_sat\":40000,\"key\":\"02c7a707abdaad366bf5fe0136293cf611ff09a0b349cecc441617f3baef8f1af3\",\"mode\":\"Solo\",\"program_id\":\"75c123f7c348511a4fc961a0850ee61b860f94824ecfa99fbdde0ff0d64d9e90\",\"vtxo\":\"7b8d3ce38526b240fe9c930cd056511a4bf70b86f63ee47581397f5c31e9b977:0\",\"vtxos\":[\"7b8d3ce38526b240fe9c930cd056511a4bf70b86f63ee47581397f5c31e9b977:0\"]} "
+  },
+  {
+   "step": "fund-payover-60000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1pk0x3dv3zqqpgavhty2r0hf2p7te400dsrv5xc2xudg4nmzvelrm0lml3ansc9fe52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymngwf0wfjkxetfwejsr47jh4\",\"amount_sat\":60000,\"key\":\"028eb2eb2286fba541f2f357bdb01b286c28dc6a2b3d8999f8f6ffeff1ece182a7\",\"mode\":\"Solo\",\"program_id\":\"7278fed99e1b9de5e1e87907f74a22d57ee617c46e63a5f3e33f093974a19c3e\",\"vtxo\":\"ddc6bd6c8b9235b84121a08c34071d77a1795312bc70863ca3f9b7a57a069bdb:0\",\"vtxos\":[\"ddc6bd6c8b9235b84121a08c34071d77a1795312bc70863ca3f9b7a57a069bdb:0\",\"33b84d1053bc46eb359ca4f75a521ac102e62121cab7402bbf45774548280a70:0\"]} "
+  },
+  {
+   "step": "cashu-redirect-to-evil",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/sign: co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"} "
+  },
+  {
+   "step": "cashu-redirect-refused-by-each-member",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "asked: 1,2 "
+  },
+  {
+   "step": "cashu-melt-to-gateway",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":150000,\"spendable_sat\":0,\"to\":\"tark1pk0x3dv3zqqpsn6c3rtgy5km68xf8f4885kx55jxn3m9v3jvn5xdthpf2naxu6zfzqypsxevrg3ps5kwxjt4t9gzvwazs7053l0ep7x2lhg2q6cf5jmfq8xcjujh34\"} "
+  },
+  {
+   "step": "cashu-melt-each-signer-verified",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "verified + signed: 1,2; silent: 3 "
+  },
+  {
+   "step": "cashu-members-judged-the-bound-view",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": " "
+  },
+  {
+   "step": "gateway-received-150000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "cashu-proof-on-payroll-coin",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/sign: co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: authorization refused: program refused: Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR); member 2 refused: authorization refused: program refused: Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)\"} "
+  },
+  {
+   "step": "cross-app-refused-by-each-member",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "asked: 1,2 "
+  },
+  {
+   "step": "payroll-to-employee-member-1-down",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":40000,\"spendable_sat\":0,\"to\":\"tark1pk0x3dv3zqqprp4a8tmz4uv3f8mq669ha0zq7xem67zl9g0xapn58r89wt0e30q3zqyp697actmvuswln5rtf68g82wjmvvseqvcrxrpn2v30gk4de0wpmqg6zuvu2\"} "
+  },
+  {
+   "step": "payroll-each-signer-verified",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "verified + signed: 2,3; silent: 1 "
+  },
+  {
+   "step": "payroll-signed-without-member-1",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "signers [2, 3] "
+  },
+  {
+   "step": "employee-received-40000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "40000 == 40000 "
+  },
+  {
+   "step": "over-cap-payout",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/sign: co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET); member 2 refused: authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"} "
+  },
+  {
+   "step": "over-cap-refused-by-each-member",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "asked: 1,2 "
+  },
+  {
+   "step": "payover-coin-unchanged",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "60000 == 60000 "
+  },
+  {
+   "step": "policy-secret-cashu",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"searched\": [\"allow_hi:be\", \"allow_hi:le\", \"allow_hi:sha256\", \"allow_lo:be\", \"allow_lo:le\", \"allow_lo:sha256\", \"salt:be\", \"salt:le\", \"salt:sha256\"], \"in\": {\"program\": 34199, \"witness\": 18432, \"view0_outputs\": 42, \"view1_outputs\": 42, \"view2_outputs\": 42, \"view3_outputs\": 42, \"view4_outputs\": 42, \"view5_outputs\": 42, \"view6_outputs\": 42, \"view7_outputs\": 42}, \"hits\": [], \"blind\": true} "
+  },
+  {
+   "step": "policy-secret-payroll",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"searched\": [\"allow_hi:be\", \"allow_hi:le\", \"allow_hi:sha256\", \"allow_lo:be\", \"allow_lo:le\", \"allow_lo:sha256\", \"salt:be\", \"salt:le\", \"salt:sha256\"], \"in\": {\"program\": 34206, \"witness\": 18432, \"view0_outputs\": 42, \"view1_outputs\": 42, \"view2_outputs\": 42, \"view3_outputs\": 42, \"view4_outputs\": 42, \"view5_outputs\": 42, \"view6_outputs\": 42, \"view7_outputs\": 42, \"view8_outputs\": 42, \"view9_outputs\": 42}, \"hits\": [], \"blind\": true} "
+  }
+ ],
+ "facts": {
+  "run_dir": "/Users/matthew/simplicityos-zk/integration-frost/build/runs/frost-l1-zkf-on-20261106-104016",
+  "engine_zk": "d8af971fa3482314513896215bc07505ceaa6960fe682b589627bcc0c753eac0",
+  "panel": {
+   "t": 2,
+   "n": 3,
+   "members": "19781 19782 19783"
+  },
+  "cosigner_binary_sha256": "728f47f9f6e5f613e8fa091f877e8eb829a503d2c0157d57e9b39e325a8b7eba",
+  "funder_board": "15e32a26e9ec31dadb326b98441a3ecdc4673e22fece4acdc866e48ed5b9f3ad",
+  "policy_cashu_public": {
+   "app": "cashu_melt",
+   "commitment_C": "02052ead095ebef2783751cd8a6ba0887ae553ad16166201dc81c7c1a5398b6a",
+   "cap": 200000
+  },
+  "policy_payroll_public": {
+   "app": "payroll",
+   "commitment_C": "0e59e131c8768c1a11183f3ea551eafe389852c685a7ef0ab14d6796396a706f",
+   "cap": 50000
+  },
+  "proof_cashu": {
+   "level": 1,
+   "app": "cashu_melt",
+   "commitment_C": "02052ead095ebef2783751cd8a6ba0887ae553ad16166201dc81c7c1a5398b6a",
+   "outputs": [
+    [
+     150000,
+     "512067d77b2cf4f320d42c34fcede15458ecc37711622f920706053666411628c51a"
+    ]
+   ],
+   "outputs_hash": "6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7",
+   "cmr": "dfacb19874d87ae2b74501aae8680372e1152e38b1fc6c9f34362ecb7080d714",
+   "cost_mwu": 48958857,
+   "prog_bytes": 34199,
+   "wit_bytes": 18432,
+   "constraints": 207879,
+   "public": [
+    "12278574462939010043257320950835510820068171935237000917390812240304319380680"
+   ],
+   "seconds": {
+    "witness": 0.31,
+    "lock_wait": 0.0,
+    "prove": 2.7,
+    "simplicity_witness": 3.84,
+    "prune": 1.55
+   },
+   "envelope_bytes": 52640,
+   "envelope_sha256": "f428c10e2ff5d31f26fdb50d37ec71137f0dfec2060a722338750ab7d319a7ed"
+  },
+  "proof_payroll": {
+   "level": 1,
+   "app": "payroll",
+   "commitment_C": "0e59e131c8768c1a11183f3ea551eafe389852c685a7ef0ab14d6796396a706f",
+   "outputs": [
+    [
+     40000,
+     "51200a74ef4fb9d9bdc3845a2ef44d5eac0b969bffc18b521069140b21f0dc270f6b"
+    ]
+   ],
+   "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e",
+   "cmr": "a998b9d26d8ef19b5afa8c301dd50ac1f96616b3ada1ddcf727215a87938f995",
+   "cost_mwu": 48958857,
+   "prog_bytes": 34206,
+   "wit_bytes": 18432,
+   "constraints": 207879,
+   "public": [
+    "7297182912847605362570154111009574485472876319712657882761477708033403833931"
+   ],
+   "seconds": {
+    "witness": 0.31,
+    "lock_wait": 0.0,
+    "prove": 2.67,
+    "simplicity_witness": 3.82,
+    "prune": 1.54
+   },
+   "envelope_bytes": 52647,
+   "envelope_sha256": "2490ac21a9015b9ac02ea3e2dd58989be4afbb2d0e01aadda5e21f3230dbbe45"
+  },
+  "panel_cashu-redirect-to-evil": {
+   "member-1": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": false,
+      "error": "authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)"
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": false,
+       "cost_mwu": 48959000,
+       "refuse": "Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+      },
+      "ms": 135.4,
+      "outputs_hash": "a7a9e721dfbfd1ee1568e7e8215261aa646a6cdc062a80f48a5c507bfc6df0d2",
+      "bound": false
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": false,
+    "refused_all": true,
+    "commits_approved": 0,
+    "commits_refused": 1
+   },
+   "member-2": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": false,
+      "error": "authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)"
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": false,
+       "cost_mwu": 48959000,
+       "refuse": "Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+      },
+      "ms": 135.0,
+      "outputs_hash": "a7a9e721dfbfd1ee1568e7e8215261aa646a6cdc062a80f48a5c507bfc6df0d2",
+      "bound": false
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": false,
+    "refused_all": true,
+    "commits_approved": 0,
+    "commits_refused": 1
+   },
+   "member-3": {
+    "decisions": [],
+    "views": [],
+    "ran_verifier": false,
+    "accepted_any": false,
+    "refused_all": false,
+    "commits_approved": 0,
+    "commits_refused": 0
+   }
+  },
+  "panel_cashu-melt-to-gateway": {
+   "member-1": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 136.3,
+      "outputs_hash": "6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 136.5,
+      "outputs_hash": "6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 135.8,
+      "outputs_hash": "6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7",
+      "bound": true
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": true,
+    "refused_all": false,
+    "commits_approved": 3,
+    "commits_refused": 0
+   },
+   "member-2": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 134.2,
+      "outputs_hash": "6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 132.8,
+      "outputs_hash": "6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "dfacb19874d87ae2",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 133.0,
+      "outputs_hash": "6a7f6eb6d01f408329c4a0bf5400f53b72aa4382a14e1d606fabcfd529ea1be7",
+      "bound": true
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": true,
+    "refused_all": false,
+    "commits_approved": 3,
+    "commits_refused": 0
+   },
+   "member-3": {
+    "decisions": [],
+    "views": [],
+    "ran_verifier": false,
+    "accepted_any": false,
+    "refused_all": false,
+    "commits_approved": 0,
+    "commits_refused": 0
+   }
+  },
+  "panel_cashu-proof-on-payroll-coin": {
+   "member-1": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": false,
+      "error": "authorization refused: program refused: Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)"
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": false,
+       "cost_mwu": 0,
+       "refuse": "Refuse(\"Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)\")"
+      },
+      "ms": 2.4,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e"
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": false,
+    "refused_all": true,
+    "commits_approved": 0,
+    "commits_refused": 1
+   },
+   "member-2": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": false,
+      "error": "authorization refused: program refused: Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)"
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": false,
+       "cost_mwu": 0,
+       "refuse": "Refuse(\"Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)\")"
+      },
+      "ms": 2.4,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e"
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": false,
+    "refused_all": true,
+    "commits_approved": 0,
+    "commits_refused": 1
+   },
+   "member-3": {
+    "decisions": [],
+    "views": [],
+    "ran_verifier": false,
+    "accepted_any": false,
+    "refused_all": false,
+    "commits_approved": 0,
+    "commits_refused": 0
+   }
+  },
+  "panel_payroll-to-employee-member-1-down": {
+   "member-1": {
+    "decisions": [],
+    "views": [],
+    "ran_verifier": false,
+    "accepted_any": false,
+    "refused_all": false,
+    "commits_approved": 0,
+    "commits_refused": 0
+   },
+   "member-2": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 137.8,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 135.5,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 134.5,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e",
+      "bound": true
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": true,
+    "refused_all": false,
+    "commits_approved": 3,
+    "commits_refused": 0
+   },
+   "member-3": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "commit",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     },
+     {
+      "op": "sign",
+      "approved": true
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 135.8,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 135.3,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e",
+      "bound": true
+     },
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": true,
+       "cost_mwu": 48959000
+      },
+      "ms": 133.6,
+      "outputs_hash": "6a96ac810a9e27db3681bf744b35958c5af050ab114cdbee01f2b6c4d531d14e",
+      "bound": true
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": true,
+    "refused_all": false,
+    "commits_approved": 3,
+    "commits_refused": 0
+   }
+  },
+  "panel_over-cap-payout": {
+   "member-1": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": false,
+      "error": "authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)"
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": false,
+       "cost_mwu": 48959000,
+       "refuse": "Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+      },
+      "ms": 134.7,
+      "outputs_hash": "2e9041a489a4b1804a9754ddc71d1ef55d9c1f2568584427ed797601a618cb38",
+      "bound": false
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": false,
+    "refused_all": true,
+    "commits_approved": 0,
+    "commits_refused": 1
+   },
+   "member-2": {
+    "decisions": [
+     {
+      "op": "commit",
+      "approved": false,
+      "error": "authorization refused: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)"
+     }
+    ],
+    "views": [
+     {
+      "kind": "Logical",
+      "cmr": "a998b9d26d8ef19b",
+      "verdict": {
+       "accept": false,
+       "cost_mwu": 48959000,
+       "refuse": "Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")"
+      },
+      "ms": 138.1,
+      "outputs_hash": "2e9041a489a4b1804a9754ddc71d1ef55d9c1f2568584427ed797601a618cb38",
+      "bound": false
+     }
+    ],
+    "ran_verifier": true,
+    "accepted_any": false,
+    "refused_all": true,
+    "commits_approved": 0,
+    "commits_refused": 1
+   },
+   "member-3": {
+    "decisions": [],
+    "views": [],
+    "ran_verifier": false,
+    "accepted_any": false,
+    "refused_all": false,
+    "commits_approved": 0,
+    "commits_refused": 0
+   }
+  }
+ },
+ "passed": 24,
+ "total": 24,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19744",
+  "bitcoind_rpc": "http://127.0.0.1:19740",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-06T10:29:59+0900"
+ },
+ "finished_at": "2026-11-06T10:42:34+0900"
+}

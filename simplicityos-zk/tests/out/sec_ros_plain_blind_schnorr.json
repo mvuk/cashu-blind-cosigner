@@ -1,0 +1,30 @@
+{
+ "test": "sec_ros_plain_blind_schnorr",
+ "level": 2,
+ "group": "security",
+ "shows": "plain blind Schnorr with concurrent sessions (the pre-fix co-signer): 256 sessions -> 256+1 BIP340 signatures; the extra one pays the whole coin to the attacker",
+ "verdict": {
+  "accepted": true,
+  "ms": 14900.0,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "attack": {
+  "sessions": 256,
+  "signing_queries_answered": 256,
+  "refused": 0,
+  "bits_fit": true,
+  "valid_session_signatures": 256,
+  "forged_message": "bc87b0bfa4d8e5d320d168b83b0b2b994355744c2df5afe4b7c1a916115777de",
+  "forged_signature": "a14a3be065ff8f8a04fc183d4056417cfe17feb66a97893d3cbdfa0e2a34098c7b315254ba15f89acd90343f96481085f0bf2597d19bcafe2f1fcef275c144b5",
+  "forged_pays": "200,000 sat to SHA256(\"thief\") (cap 50,000, allowed key employee-7)",
+  "forgery_verifies_python": true,
+  "forgery_verifies_libsecp256k1": true,
+  "signatures_obtained": 257,
+  "seconds": 14.9
+ }
+}

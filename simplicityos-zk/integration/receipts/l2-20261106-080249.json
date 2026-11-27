@@ -1,0 +1,113 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "l2",
+ "CELL": "zk-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19739",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19704",
+ "steps": [
+  {
+   "step": "s1-blind-view-accept",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"cost\": 48959000, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"verdict\": \"accept\"} "
+  },
+  {
+   "step": "s1-stock-engine-ceiling",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"engine\": \"simplicity-btc\", \"engine_called\": true, \"reason\": \"cost bound 48959000 exceeds the ceiling 40000000\", \"verdict\": \"error\"} "
+  },
+  {
+   "step": "s1-tampered-c",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"cost\": 48959000, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"reason\": \"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\", \"verdict\": \"refuse\"} "
+  },
+  {
+   "step": "s1-cross-session-proof",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"cost\": 0, \"engine\": \"simplicity-btc-zk\", \"engine_called\": true, \"reason\": \"Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)\", \"verdict\": \"refuse\"} "
+  }
+ ],
+ "facts": {
+  "cosigner": "http://127.0.0.1:19739",
+  "route": "POST /engine/evaluate (engine-api/1, same registry the /v1 signing routes use)",
+  "session_s1": {
+   "app_hidden_from_cosigner": "cashu_melt",
+   "program": {
+    "bitcoin_cmr": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+    "cost_mwu": "48958857",
+    "prog_bytes": 34205,
+    "wit_bytes": 18432
+   },
+   "signed": true,
+   "libsecp256k1_verifies": true,
+   "cosigner_saw": {
+    "c": "92b8c71d93b78c3833e0b8414444407ce1b24c78796f5d03e214078f9f70e63f",
+    "R": [
+     "b55954c3bb8803d145e51de89c69a1f0866b905213327a5d28101f7728f07409",
+     "29fdbae1eec631f07a71e7e578f89537a781357042ff34d84ed77fe672215687"
+    ],
+    "s": "3ff873f582a0a982cfeeba7742ef400680496481b740c2800fc3f5028209f9d2",
+    "program_cmr": "726185293a17f43af6b5ca2de333923f7a4e056c3f8c37cbcc6ee51527573139",
+    "view_outputs_hash": "5e75683574347ab4831e2d5017607a61a5377d836ec8ac4b245e829af1692397"
+   },
+   "server_saw": null
+  },
+  "verdict_s1-blind-view-accept": {
+   "cost": 48959000,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "verdict": "accept"
+  },
+  "verdict_s1-stock-engine-ceiling": {
+   "engine": "simplicity-btc",
+   "engine_called": true,
+   "reason": "cost bound 48959000 exceeds the ceiling 40000000",
+   "verdict": "error"
+  },
+  "verdict_s1-tampered-c": {
+   "cost": 48959000,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "reason": "Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)",
+   "verdict": "refuse"
+  },
+  "verdict_s1-cross-session-proof": {
+   "cost": 0,
+   "engine": "simplicity-btc-zk",
+   "engine_called": true,
+   "reason": "Simplicity program rejected the spend: redeem program CMR != committed CMR (SIMPLICITY_ERR_CMR)",
+   "verdict": "refuse"
+  },
+  "blind_view_s1": {
+   "outputs": 1,
+   "only_op_return": true,
+   "bytes": 159
+  },
+  "nested": "not ready: no level2-blind/nested/build/n*.result.json with .prog and .cosigner_view.json yet",
+  "signing_route": "not wired: see integration/INTEGRATION-L2.md"
+ },
+ "passed": 4,
+ "total": 4,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19704",
+  "bitcoind_rpc": "http://127.0.0.1:19700",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-06T07:45:05+0900"
+ },
+ "finished_at": "2026-11-06T08:02:52+0900"
+}

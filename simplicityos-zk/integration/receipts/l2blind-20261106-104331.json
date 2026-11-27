@@ -1,0 +1,273 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "FAIL",
+ "DEMO_ID": "l2blind",
+ "CELL": "zk-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19739",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19704",
+ "steps": [
+  {
+   "step": "fund-blind-coin",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"address\":\"tark1p97umjd3zqqps326s60u0ux0ck54t8kru2eneczz0e9wa78vjm2zu5jgscnk6tkp52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338ymnqwf0wfjkxetfwejsjwrn4a\",\"amount_sat\":50000,\"key\":\"0308ab50d3f8fe19f8b52ab3d87c56679c084fc95ddf1d92da85ca4910c4eda5d8\",\"mode\":\"Joint\",\"program_id\":\"8e60a33a7858677f1bfbc46ac5b10cf23a2aeae31c9afc3c3a89f77a4f6ca683\",\"vtxo\":\"7fc46f315cb8ae31021909dcbe8be894a58f39a6bab767df3eaa6b19766f6b23:0\",\"vtxos\":[\"7fc46f315cb8ae31021909dcbe8be894a58f39a6bab767df3eaa6b19766f6b23:0\"]} "
+  },
+  {
+   "step": "blind-coin-50000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "tampered-proof",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"Failed to cosign vtxos: signer refused the request: blind co-signing refused: co-signer: proof refused: no partial signature (Ok(Verdict { decision: Refuse(\\\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\\\"), cost: 48959000 }))\"} "
+  },
+  {
+   "step": "coin-unchanged-after-tamper",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "redirect-to-evil",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: blind co-signing refused: no proof possible: the checkpoint transaction is outside the committed policy (no co-signer request made)\"} "
+  },
+  {
+   "step": "redirect-has-no-proof",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "witness generation failed "
+  },
+  {
+   "step": "coin-unchanged-after-redirect",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "blind-payment-to-employee",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"sent_sat\":50000,\"spendable_sat\":0,\"to\":\"tark1p97umjd3zqqpcl3gfaftudrxwp4c9ndf3kl92kesmz2jwramvdxfmflw8gle56xfzqyp50775822mt0xg75s28gt85f2ua3la3uqsj2w0fsgjmunrmtv3jjg0sscj4\"} "
+  },
+  {
+   "step": "employee-received-50000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "50000 == 50000 "
+  },
+  {
+   "step": "blind-coin-spent",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "every-cosigner-signature-blind",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "blind sessions: checkpoint ownership vtxo (the ownership attestation and both package signatures) "
+  },
+  {
+   "step": "no-non-blind-cosigner-requests-during-payment",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "cosigner-never-received-tx-outputs-amounts",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"requests_scanned\": 6, \"routes\": [\"/v1/blind/commit\", \"/v1/blind/sign\"], \"bytes_scanned\": 318873, \"searched\": [\"checkpoint:amount_u64be\", \"checkpoint:amount_u64le\", \"checkpoint:output_key\", \"checkpoint:output_spk\", \"checkpoint:sighash_m\", \"checkpoint:tx\", \"checkpoint:txid\", \"checkpoint:txid_rev\", \"dest_spk\", \"ownership:amount_u64le\", \"ownership:attestation_preimage\", \"ownership:destination_policy\", \"ownership:message_m\", \"ownership:outputs_part\", \"ownership:vtxo_id\", \"vtxo:amount_u64be\", \"vtxo:amount_u64le\", \"vtxo:output_key\", \"vtxo:output_spk\", \"vtxo:sighash_m\", \"vtxo:tx\", \"vtxo:txid\", \"vtxo"
+  },
+  {
+   "step": "concurrent-nonce-refused",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "first:  | second:  "
+  },
+  {
+   "step": "restart-open-session-refused",
+   "expect": "accept",
+   "got": "refuse",
+   "grade": "FAIL",
+   "detail": "{\"http\": 403, \"error\": \"unknown session\", \"protocol\": \"simplicityos-zk/blind/1\"} "
+  },
+  {
+   "step": "used-session-replay-refused",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"http\": 403, \"error\": \"session refused: its nonce was already used, expired, or lost in a restart (never restored)\", \"protocol\": \"simplicityos-zk/blind/1\"} "
+  }
+ ],
+ "facts": {
+  "run_dir": "/Users/matthew/simplicityos-zk/integration/build/runs/l2blind-20261106-104331",
+  "engine_zk_blind": "9becba1343657a92b38c5e179d920b7dacdb298ce7a0490351a38de9d3fd76b2",
+  "funder_board": "8402418a2f7947db5f5381ea1440d9a14e9bca100ff811d383428fa26717463d",
+  "server_pubkey": "03f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c88136",
+  "ownership_verifier_cmr": "ed9c31c5d8ae3a58a7a5b1c625ef344923d75762a9abd3a3091d4c884e04107d",
+  "verifier_cmr": "24a27fc62fbd94d41f4b340b2343f91998e375af8a0dbea34f3b1c0398a1af86",
+  "policy_commitment_C": "0d875ecdd191e77e6a3ede3879d94702f83a0ce60df4a835b33f92e2ab5f46be",
+  "program_id": "8e60a33a7858677f1bfbc46ac5b10cf23a2aeae31c9afc3c3a89f77a4f6ca683",
+  "cosigner_said_tampered": {
+   "accepted": false,
+   "op": "blind/sign",
+   "session": "1d20d1de39193a55aee6623fbbe7a5f6b4e45f7244ee581f8668dda9b4adb9d9",
+   "verdict": "Ok(Verdict { decision: Refuse(\"Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"), cost: 48959000 })",
+   "view_outputs_hash": "dc0252e5eff4ac53c6993da6bd0e13cabc0c3dd82abc5dbf487c74e9cec5c2c3"
+  },
+  "blind_sessions": [
+   {
+    "handle": "27d980cfa24cd518d5a70172efd1282a88dd46bf0a6e10505685b7457a661dc2",
+    "stage": "vtxo",
+    "session": "18539933f633976939af66859b1b39e96ff21a7da333a2868ba4a7e502bbe387",
+    "timing": {
+     "witness": 25.6,
+     "lock_wait": 0.0,
+     "prove": 16.5,
+     "simplicity_witness": 4.4,
+     "prune": 1.8,
+     "cost_mwu": "48958857"
+    },
+    "cmr": "24a27fc62fbd94d41f4b340b2343f91998e375af8a0dbea34f3b1c0398a1af86"
+   },
+   {
+    "handle": "a9d646f443d33218180f5964c8ce2ab6a77b68d25597b98cabf34dfeb243fd7c",
+    "stage": "checkpoint",
+    "session": "3751e7caaf04607a5def399f01fdcaa7b0c7ef92e0cee484e220e8c94c295c10",
+    "timing": {
+     "witness": 26.3,
+     "lock_wait": 0.0,
+     "prove": 15.5,
+     "simplicity_witness": 4.3,
+     "prune": 2.0,
+     "cost_mwu": "48958857"
+    },
+    "cmr": "24a27fc62fbd94d41f4b340b2343f91998e375af8a0dbea34f3b1c0398a1af86"
+   },
+   {
+    "handle": "7e510b0587a74a9fe15f81e8ea00755f106477e33e3c45bfc413875d42dd728d",
+    "stage": "ownership",
+    "session": "7e262a4152e460298c50f7d35dc2773c3dbcc607677df9a24950c28219db4d22",
+    "cmr": "ed9c31c5d8ae3a58a7a5b1c625ef344923d75762a9abd3a3091d4c884e04107d",
+    "timing": {
+     "witness": 11.8,
+     "lock_wait": 0.0,
+     "prove": 11.1,
+     "simplicity_witness": 3.9
+    }
+   }
+  ],
+  "received_scan": {
+   "requests_scanned": 6,
+   "routes": [
+    "/v1/blind/commit",
+    "/v1/blind/sign"
+   ],
+   "bytes_scanned": 318873,
+   "searched": [
+    "checkpoint:amount_u64be",
+    "checkpoint:amount_u64le",
+    "checkpoint:output_key",
+    "checkpoint:output_spk",
+    "checkpoint:sighash_m",
+    "checkpoint:tx",
+    "checkpoint:txid",
+    "checkpoint:txid_rev",
+    "dest_spk",
+    "ownership:amount_u64le",
+    "ownership:attestation_preimage",
+    "ownership:destination_policy",
+    "ownership:message_m",
+    "ownership:outputs_part",
+    "ownership:vtxo_id",
+    "vtxo:amount_u64be",
+    "vtxo:amount_u64le",
+    "vtxo:output_key",
+    "vtxo:output_spk",
+    "vtxo:sighash_m",
+    "vtxo:tx",
+    "vtxo:txid",
+    "vtxo:txid_rev",
+    "amount 50000 (decimal)"
+   ],
+   "hits": [],
+   "blind": true
+  },
+  "cosigner_requests_during_payment": [
+   {
+    "path": "/v1/blind/commit",
+    "bytes": 826,
+    "body": "{\"protocol\": \"simplicityos-zk/blind/1\", \"key\": {\"program\": {\"evaluator\": \"9becba1343657a92b38c5e179d920b7dacdb298ce7a0490351a38de9d3fd76b2\", \"parameters\": [0, 20, 168, 63, 182, 33, 197, 58, 100, 31, 118, 39, 8, 87, 115, 21, 139, 157, 90, 14, 52, 157], \"program\": [36, 162, 127, 198, 47, 189, 148, 212, 31, 75, 52, 11, 35, 67, 249, 25, 152, 227, 117, 175, 138, 13, 190, 163, 79, 59, 28, 3, 152, 161, 175, 134]}, \"root\": \"tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP\", \"user_pubkey\": \"02f819adadf72ba82e4fbbfe50d160d553f3822b2d193a9d472b4aeab5f77794f2\"}, \"server\": \"03f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c88136\", \"exit_delta\": 0, \"expiry\": 0, \"stage\": \"ownership\", \"com\": \"22cb0fcbed4d5f4abbcd4cfd2945e6ab01c797a3ffc3510d750f0e5301b5a5b9\"}"
+   },
+   {
+    "path": "/v1/blind/sign",
+    "bytes": 105415,
+    "body": "{\"protocol\": \"simplicityos-zk/blind/1\", \"session\": \"7e262a4152e460298c50f7d35dc2773c3dbcc607677df9a24950c28219db4d22\", \"c\": \"7f9d68453d98ad1d7aadfe9be83462f1516ac49bccace58dfb66ea231da29bf0\", \"envelope\": \"534d504c0173850000ec3707418838c39061861861861861999011980118041f518601a40d00667de601b80da06c3eb300e06070203809f8481c1c0e0c07053f04038581c280e122c42d417000b8305c34904038c48305c683d38e4da6e0a14f88550d4af08085ca401be5d40c4f124e3881ecdc2b12d8fc89a62496fc102c1b0e1608b480000000000000000000000000000000000000000000000000000000000000028330b4b61c4e08b4872f2acfcaac77b9fcc9748b3280a77f90b10755a7e15751b2b603243d77b5f383605406a16a6c3848205c186e1271c270403818af01038009b80e0e2c406d36b30c30e138840e2015e1c070d138581c482c4070a371718618709c5c07168af1581c54271401c622c407138b70fc4c61861c271e01c762bc72071c09c6c071f8b101c6a7e4498618709c89039102bc860390a2720c0e460b101c8216e0b860fc6e618709c970392c2bc9403926272440e4d0b101c903f1b1861c2728c0e510af2800e4f89c9d0394c2c4072705b47e3530c384e5801caf15e5681cac13954072cc5880e549f8d0c30e13978072ec57972072e04e5b01cbf1620396a2da170a0b8d02e5605cb81f9913361c4db0e14280604da5068e0753ef108bbe348fb8e0eb973ba7f02b2d958fe12f2dff1b9a1bf3607d80102e604073196930644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd470641501cca8b99d01cc5da695ef7001364dca312f062987d98c5c215a7e853f84fb6dfe3cc41e9e8f84af841b02a0399b070020506e6a4fc20502e6779a20401a41970a0358a9028373627d62803581c0cdcd001c4a0706160169c00e04070a06ce2b03860a859902837344071901c468141b99a3920738e2a039c6b487053be0cd"
+   },
+   {
+    "path": "/v1/blind/commit",
+    "bytes": 824,
+    "body": "{\"protocol\": \"simplicityos-zk/blind/1\", \"key\": {\"program\": {\"evaluator\": \"9becba1343657a92b38c5e179d920b7dacdb298ce7a0490351a38de9d3fd76b2\", \"parameters\": [0, 20, 168, 63, 182, 33, 197, 58, 100, 31, 118, 39, 8, 87, 115, 21, 139, 157, 90, 14, 52, 157], \"program\": [36, 162, 127, 198, 47, 189, 148, 212, 31, 75, 52, 11, 35, 67, 249, 25, 152, 227, 117, 175, 138, 13, 190, 163, 79, 59, 28, 3, 152, 161, 175, 134]}, \"root\": \"tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP\", \"user_pubkey\": \"02f819adadf72ba82e4fbbfe50d160d553f3822b2d193a9d472b4aeab5f77794f2\"}, \"server\": \"03f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c88136\", \"exit_delta\": 12, \"expiry\": 625, \"stage\": \"vtxo\", \"com\": \"11e101a06387cf34190a2a71a0be01c743fbeabe26b1b3f20940c48a051bd828\"}"
+   },
+   {
+    "path": "/v1/blind/commit",
+    "bytes": 830,
+    "body": "{\"protocol\": \"simplicityos-zk/blind/1\", \"key\": {\"program\": {\"evaluator\": \"9becba1343657a92b38c5e179d920b7dacdb298ce7a0490351a38de9d3fd76b2\", \"parameters\": [0, 20, 168, 63, 182, 33, 197, 58, 100, 31, 118, 39, 8, 87, 115, 21, 139, 157, 90, 14, 52, 157], \"program\": [36, 162, 127, 198, 47, 189, 148, 212, 31, 75, 52, 11, 35, 67, 249, 25, 152, 227, 117, 175, 138, 13, 190, 163, 79, 59, 28, 3, 152, 161, 175, 134]}, \"root\": \"tpubD6NzVbkrYhZ4WmYP4A1tgMdsMyrznzvJmDoksLYJz3xA6y1E4kftBufoCw7RpCgfzbwRHNKuRzRhMmw4vzegXYhE5rwAkRMKV4UfiQjHBVP\", \"user_pubkey\": \"02f819adadf72ba82e4fbbfe50d160d553f3822b2d193a9d472b4aeab5f77794f2\"}, \"server\": \"03f252c4b75a8bd0dbb5798acf492aaf182f8966846cf6b0cba2bab9b462c88136\", \"exit_delta\": 12, \"expiry\": 625, \"stage\": \"checkpoint\", \"com\": \"1f9f95f357426b0fddf896d5d88d49d4210901dbc3026e22d2393d344ad2ecd7\"}"
+   },
+   {
+    "path": "/v1/blind/sign",
+    "bytes": 105491,
+    "body": "{\"protocol\": \"simplicityos-zk/blind/1\", \"session\": \"18539933f633976939af66859b1b39e96ff21a7da333a2868ba4a7e502bbe387\", \"c\": \"fb072a3f195da166060cc8b96e20a549407bbe4b9f3055820e773ba2c0d0185d\", \"envelope\": \"534d504c0199850000ec3717418838c39061861861861861999011980118041f518601a40d00667de601b80da06c3eb300e06070203809f8481c1c0e0c07053f04038581c280e122c42d417000b8305c34904038c48305c683d38e4da6e0a14f88550d4af08085ca401be5d40c4f124e3881ecdc2b12d8fc89a62496fc102c1b0e1608b480000000000000000000000000000000000000000000000000000000000000028330b4b61c4e08b4872f2acfcaac77b9fcc9748b3280a77f90b10755a7e15751b2b603243d77b5f383605406a16a6c3848205c186e1271c270403818af01038009b80e0e2c406d36b30c30e138840e2015e1c070d138581c482c4070a371718618709c5c07168af1581c54271401c622c407138b70fc4c61861c271e01c762bc72071c09c6c071f8b101c6a7e4498618709c89039102bc860390a2720c0e460b101c8216e0b860fc6e618709c970392c2bc9403926272440e4d0b101c903f1b1861c2728c0e510af2800e4f89c9d0394c2c4072705b47e3530c384e5801caf15e5681cac13954072cc5880e549f8d0c30e13978072ec57972072e04e5b01cbf1620396a2da170a0b8d02e5605cb81f9913361c4db0e14280604da5068e0753ef108bbe348fb8e0eb973ba7f02b2d958fe12f2dff1b9a1bf3607d80102e604073196930644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd470641501cca8b99d01cc5da695ef7001364dca312f062987d98c5c215a7e853f84fb6dfe3cc41e9e8f84af841b02a0399b070020506e6a4fc20502e6779a20401a41970a0358a9028373627d62803581c0cdcd001c4a0706160169c00e04070a06ce2b03860a859902837344071901c468141b99a3920738e2a039c6b487053be0cd"
+   },
+   {
+    "path": "/v1/blind/sign",
+    "bytes": 105487,
+    "body": "{\"protocol\": \"simplicityos-zk/blind/1\", \"session\": \"3751e7caaf04607a5def399f01fdcaa7b0c7ef92e0cee484e220e8c94c295c10\", \"c\": \"33cc6ebe6a9e7c45105031734e401a6020a3b22a4a24f32a8761355ee8588929\", \"envelope\": \"534d504c0197850000ec3717418838c39061861861861861999011980118041f518601a40d00667de601b80da06c3eb300e06070203809f8481c1c0e0c07053f04038581c280e122c42d417000b8305c34904038c48305c683d38e4da6e0a14f88550d4af08085ca401be5d40c4f124e3881ecdc2b12d8fc89a62496fc102c1b0e1608b480000000000000000000000000000000000000000000000000000000000000028330b4b61c4e08b4872f2acfcaac77b9fcc9748b3280a77f90b10755a7e15751b2b603243d77b5f383605406a16a6c3848205c186e1271c270403818af01038009b80e0e2c406d36b30c30e138840e2015e1c070d138581c482c4070a371718618709c5c07168af1581c54271401c622c407138b70fc4c61861c271e01c762bc72071c09c6c071f8b101c6a7e4498618709c89039102bc860390a2720c0e460b101c8216e0b860fc6e618709c970392c2bc9403926272440e4d0b101c903f1b1861c2728c0e510af2800e4f89c9d0394c2c4072705b47e3530c384e5801caf15e5681cac13954072cc5880e549f8d0c30e13978072ec57972072e04e5b01cbf1620396a2da170a0b8d02e5605cb81f9913361c4db0e14280604da5068e0753ef108bbe348fb8e0eb973ba7f02b2d958fe12f2dff1b9a1bf3607d80102e604073196930644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd470641501cca8b99d01cc5da695ef7001364dca312f062987d98c5c215a7e853f84fb6dfe3cc41e9e8f84af841b02a0399b070020506e6a4fc20502e6779a20401a41970a0358a9028373627d62803581c0cdcd001c4a0706160169c00e04070a06ce2b03860a859902837344071901c468141b99a3920738e2a039c6b487053be0cd"
+   }
+  ],
+  "nonce_store": "20 session records in /Users/matthew/simplicityos-zk/integration/build/blind-store"
+ },
+ "passed": 15,
+ "total": 17,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19704",
+  "bitcoind_rpc": "http://127.0.0.1:19700",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-06T09:32:08+0900"
+ },
+ "finished_at": "2026-11-06T10:48:59+0900"
+}

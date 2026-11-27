@@ -1,0 +1,4 @@
+numeric model ok
+wrong sibling   rejected as expected
+other sighash   rejected as expected
+bound verifier (depth 2) cost 48,652,956 mWU, binding 19,201 mWU, program 34161 B, witness 18464 B (585s)

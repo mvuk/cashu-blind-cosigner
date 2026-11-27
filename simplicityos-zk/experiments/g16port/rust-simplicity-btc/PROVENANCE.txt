@@ -1,0 +1,18 @@
+rust-simplicity with Bitcoin jet tables (lane simplicity-engine, 2026-10-17).
+
+  upstream  https://github.com/BlockstreamResearch/rust-simplicity.git
+  rev       8cefb1dd62c1ca234ace1aa272ff54a1d01b48ba  (= ~/shepherd/ops/upstreams.tsv head)
+  changed   src/jet/init/bitcoin.rs only: the Bitcoin jets' CMR, type and
+            cost tables generated from libsimplicity C (upstream leaves them
+            `unimplemented!`, issue #385). Everything else under src/ is
+            byte-identical to upstream at that rev.
+  vendored  only the root crate (src/, Cargo.toml, LICENSE, README.md).
+            Cargo.toml now takes simplicity-sys from the same upstream rev by
+            git instead of ./simplicity-sys, and declares an empty
+            [workspace].
+  used by   simplicity-ark/author-btc, frost-oracle/btc-env,
+            engine-lane/btc-covenant (authoring Bitcoin-env programs in
+            human encoding). Not used by any engine: the engines execute
+            through libsimplicity C.
+  license   CC0-1.0 (./LICENSE).
+  retire    when rust-simplicity #385 lands upstream.

@@ -1,0 +1,10 @@
+g1_on_curve            cost      67955  estimate      67955  ok  prog 526 B
+g1_off_curve           rejected as expected (Jet failed during execution)
+g2_on_curve            cost     176552  estimate     176552  ok  prog 661 B
+g2_off_curve           rejected as expected (Jet failed during execution)
+select_byte            cost      31589  estimate      31589  ok  prog 1127 B
+select_top6            cost      30145  estimate      30145  ok  prog 783 B
+select_wrong           rejected as expected
+input_lt_r             cost      11946  estimate      11946  ok  prog 103 B
+input_ge_r             rejected as expected (Jet failed during execution)
+all ok

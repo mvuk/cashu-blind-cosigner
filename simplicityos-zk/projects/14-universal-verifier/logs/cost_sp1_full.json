@@ -1,0 +1,14 @@
+{
+ "vk": "zkvm/sp1/vk_full.json",
+ "n": 5,
+ "depth": 0,
+ "cost_mwu": 73479879,
+ "text_bytes": 13066591,
+ "secs": 135,
+ "parts": {
+  "setup": 2106619,
+  "loop": 67113588,
+  "final": 4157172,
+  "range checks": 68070
+ }
+}

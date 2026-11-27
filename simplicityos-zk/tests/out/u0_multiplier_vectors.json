@@ -1,0 +1,72 @@
+{
+ "test": "u0_multiplier_vectors",
+ "level": 0,
+ "group": "unit",
+ "shows": "multiplier: 3 witness vectors (positive and negative) per constraint group",
+ "verdict": {
+  "accepted": null,
+  "ms": 288.3,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "vectors": [
+  {
+   "vector": "l0_ok",
+   "group": "statement",
+   "why": "the dev proof input",
+   "expect": [
+    "ok"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "13450360774537526353938709701619706617666574366109252674036530735181962384603"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l0_wrong_product",
+   "group": "statement",
+   "why": "a*b != c",
+   "expect": [
+    "assert",
+    "Multiplier",
+    "a * b === c"
+   ],
+   "got": {
+    "ok": false,
+    "template": "Multiplier",
+    "file": "stage0-gate/circuit/multiplier.circom",
+    "line": 13,
+    "source": "a * b === c;"
+   },
+   "pass": true
+  },
+  {
+   "vector": "l0_other_tx",
+   "group": "binding",
+   "why": "witness for another outputs_hash: computes, but not the root bound to pay.tx",
+   "expect": [
+    "root_mismatch"
+   ],
+   "got": {
+    "ok": true,
+    "template": null,
+    "file": null,
+    "line": null,
+    "source": null,
+    "root": "10873889939853982313170535300880919191905565132887808299493586392645652868997"
+   },
+   "pass": true
+  }
+ ],
+ "n_vectors": 3,
+ "n_failed": 0
+}

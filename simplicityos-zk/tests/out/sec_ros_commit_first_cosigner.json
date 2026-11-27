@@ -1,0 +1,68 @@
+{
+ "test": "sec_ros_commit_first_cosigner",
+ "level": 2,
+ "group": "security",
+ "shows": "commit-before-nonce: illustrated, when (m, alpha, beta) are committed before R each session admits ONE challenge, so uncommitted candidates are refused; enforced, the real co-signers take the Com before the nonce and refuse any other Com afterwards",
+ "verdict": {
+  "accepted": false,
+  "ms": 0.0,
+  "error": "4/4 uncommitted candidate challenges refused; 5 Com refusals"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "real_cosigners": [
+  {
+   "case": "nested: nonce asked for without a Com",
+   "refused": true,
+   "expected_refused": true,
+   "error": "commit-before-nonce: the statement commitment Com comes first",
+   "pass": true
+  },
+  {
+   "case": "nested: blind view for another Com than the committed one",
+   "refused": true,
+   "expected_refused": true,
+   "error": "Com differs from the one committed before the nonce",
+   "pass": true
+  },
+  {
+   "case": "nested: blind view for the committed Com",
+   "refused": false,
+   "expected_refused": false,
+   "error": "",
+   "pass": true
+  },
+  {
+   "case": "nested: signing request with another Com (the nonce is burned)",
+   "refused": true,
+   "expected_refused": true,
+   "error": "Com differs from the one committed before the nonce",
+   "pass": true
+  },
+  {
+   "case": "nested: ... and the burned nonce cannot be retried with the right Com",
+   "refused": true,
+   "expected_refused": true,
+   "error": "nonce already used",
+   "pass": true
+  },
+  {
+   "case": "flat: signing request with another Com",
+   "refused": true,
+   "expected_refused": true,
+   "error": "statement commitment differs from the one given before the nonce",
+   "pass": true
+  },
+  {
+   "case": "flat: signing request with the committed Com",
+   "refused": false,
+   "expected_refused": false,
+   "error": "",
+   "pass": true
+  }
+ ],
+ "note": "the nested circuit opens Com (m, beta, rho); alpha* is not committed (it contains captaind's nonce coefficient), so the one-open-nonce rule, not commit-first, is what blocks ROS there; the flat circuit change is in level2-blind/README.md. The security argument (extraction, NIZK soundness) is for the cryptographer (DESIGN.md \u00a76 Q3)"
+}

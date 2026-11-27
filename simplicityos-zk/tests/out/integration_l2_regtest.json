@@ -1,0 +1,32 @@
+{
+ "test": "integration_l2_regtest",
+ "level": 2,
+ "shows": "PROTOTYPE: the live co-signer's engine judges blind views (no Ark tx); the blind signing route is not wired (integration/INTEGRATION-L2.md)",
+ "receipt": "/Users/matthew/simplicityos-zk/integration/receipts/l2-20261106-102714.json",
+ "steps": [
+  "PASS s1-blind-view-accept (expect accept, got accept)",
+  "PASS s1-stock-engine-ceiling (expect refuse, got refuse)",
+  "PASS s1-tampered-c (expect refuse, got refuse)",
+  "PASS s1-cross-session-proof (expect refuse, got refuse)",
+  "PASS n1-blind-view-accept (expect accept, got accept)",
+  "PASS n1-stock-engine-ceiling (expect refuse, got refuse)",
+  "PASS n1-tampered-c (expect refuse, got refuse)",
+  "PASS n1-cross-session-proof (expect refuse, got refuse)",
+  "PASS n2-blind-view-accept (expect accept, got accept)",
+  "PASS n2-stock-engine-ceiling (expect refuse, got refuse)",
+  "PASS n2-tampered-c (expect refuse, got refuse)",
+  "PASS n2-cross-session-proof (expect refuse, got refuse)"
+ ],
+ "passed": "12/12",
+ "verdict": {
+  "accepted": true,
+  "ms": 83798.0260848999,
+  "error": ""
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true,
+  "scanned": []
+ },
+ "pass": true
+}

@@ -1,0 +1,42 @@
+{
+ "test": "sec_ros_wellformed_queries",
+ "level": 2,
+ "group": "security",
+ "shows": "BLLOR with every query well formed: against the pre-fix concurrent co-signer the forgery verifies (control; sampled query proven in the real circuit); against the fixed co-signer (one open nonce per key) the attack is refused at its 2nd nonce and gets no signature",
+ "verdict": {
+  "accepted": false,
+  "ms": 16300.0,
+  "error": "fixed co-signer: a nonce is already open for this key: one session at a time (open: 0)"
+ },
+ "blindness": {
+  "hits": [],
+  "blind": true
+ },
+ "pass": true,
+ "fixed": {
+  "refused_at_nonce": 2,
+  "nonces_open_when_refused": 1,
+  "forgery": null,
+  "error": "a nonce is already open for this key: one session at a time (open: 0)"
+ },
+ "control_concurrent": {
+  "sessions": 256,
+  "signing_queries_answered": 256,
+  "refused": 0,
+  "bits_fit": true,
+  "valid_session_signatures": 256,
+  "forged_message": "bc87b0bfa4d8e5d320d168b83b0b2b994355744c2df5afe4b7c1a916115777de",
+  "forged_signature": "5ddff05d8cd802aec1f74ec8f1dc4bb39756e181df66a896e13802dd67b47656890fa6caf9ee498e98b6e6720b38dda73a66901b491ebdcbe0d97fb7bd6ded62",
+  "forged_pays": "200,000 sat to SHA256(\"thief\") (cap 50,000, allowed key employee-7)",
+  "forgery_verifies_python": true,
+  "forgery_verifies_libsecp256k1": true,
+  "signatures_obtained": 257,
+  "seconds": 16.3
+ },
+ "control_queries_wellformed": 256,
+ "sampled_query": {
+  "session": 7,
+  "circuit_witness": true,
+  "root_matches_cosigner_view": true
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "vk": "zkvm/risc0/vk_folded.json",
+ "n": 2,
+ "depth": 0,
+ "cost_mwu": 55243058,
+ "text_bytes": 5364403,
+ "secs": 44,
+ "parts": {
+  "setup": 2072741,
+  "loop": 50066591,
+  "final": 3048168,
+  "range checks": 25268
+ }
+}

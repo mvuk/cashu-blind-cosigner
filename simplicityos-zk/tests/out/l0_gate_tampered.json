@@ -1,0 +1,52 @@
+{
+ "test": "l0_gate_tampered",
+ "level": 0,
+ "shows": "a flipped proof bit is refused",
+ "cosigner_view": {
+  "program": {
+   "bytes": 34153,
+   "sha256": "bedf5267e8b85f8fe53b76daf6a0fa45ad63afbe0ed6f7fc218fbcc7d2a4eb75"
+  },
+  "witness": {
+   "bytes": 18432,
+   "sha256": "6e043d94e983aabba9fe7be2c3df9bf95b2290bda16e7aa88ab4ad7dcd4a2ca5"
+  },
+  "transaction": {
+   "bytes": 94,
+   "sha256": "9109ba6bd900ff6977bd96571d347fc136f36ff4d2821e606f1c4d96f00270d9"
+  }
+ },
+ "proof": {
+  "pi_a": [
+   "11370079878749180883512310994741634903499070598669974207362023857374400048419",
+   "3025417413017587789820328168650781848878326292236000469339651205648096168277"
+  ],
+  "public_signal": [
+   "13450360774537526353938709701619706617666574366109252674036530735181962384603"
+  ]
+ },
+ "verdict": {
+  "budget_wu": 60000,
+  "accepted": false,
+  "error": "Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+  "ms": 17.5,
+  "cosigner_signature": null
+ },
+ "secrets": [
+  "app_vk_delta_x",
+  "private_a",
+  "private_b",
+  "public_value_c"
+ ],
+ "blindness": {
+  "hits": [
+   {
+    "secret": "public_value_c:u256be",
+    "found_in": "witness",
+    "bit_offset": 4352
+   }
+  ],
+  "blind": false
+ },
+ "pass": true
+}

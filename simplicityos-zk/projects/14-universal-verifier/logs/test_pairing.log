@@ -1,0 +1,14 @@
+128 relations, S of degree 171, Q of 160 coefficients
+tables in 15.2s: windows at steps 39 (3), 46 (4), 52 (4), 67 (4), 76 (4), 86 (5), 87 (7)
+witness in 9.2s, S(z) = Q(z) M(z), relation degrees as counted (at most 171)
+numeric model ok, rejects the tampered witnesses
+wrong slope           rejected
+wrong Miller value    rejected
+wrong residue witness rejected
+wrong public input    rejected
+wrong challenge       rejected
+wrong second challenge rejected
+wrong re-encoded word rejected
+pairing check cost 48,611,193: setup 2,061,315, loop 43,853,342, final 2,676,830
+steps: STEP_D_ 315,253, STEP_D 473,513, STEP_A 497,433, QCHUNK 94,597, EVAL 80,097, T6 130,429
+program 33,886 B, witness 18,400 B (612s)

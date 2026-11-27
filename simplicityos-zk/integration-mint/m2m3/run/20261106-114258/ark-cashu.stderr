@@ -1,0 +1,6 @@
+ark-cashu: mint quote 01a1aec0-688f-7304-b326-c58d062cdf1b pays bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3
+error (ignored): SQLite database '/Users/matthew/.cache/nix/eval-cache-v6/f730961a1cd9db3e79e18f6f4f7d5cdd63c4e8eecd678f8a2221b6c284ba84fc.sqlite' is busy
+ark-cashu: melt quote 01a1aec0-7930-705d-aabf-20044a5920ee for 100000 sat (fee reserve 0)
+ark-cashu: melt quote 01a1aec0-85fe-7120-9535-9cab36912e90 for 250000 sat (fee reserve 0)
+ark-cashu: melt quote 01a1aec0-99f0-75fd-9fa2-b7c943112483 for 150000 sat (fee reserve 0)
+ark-cashu: melt quote 01a1aec0-a352-7696-a5bf-bc908599bb95 for 100000 sat (fee reserve 0)

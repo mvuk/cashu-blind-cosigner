@@ -1,0 +1,152 @@
+{
+  "nodes": {
+    "cdk-payment-processors": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792080977,
+        "narHash": "sha256-kAhUyfzZ6yTg7CzJULTnZAF2W5YviI2qzZB6WE6GSQM=",
+        "owner": "cashubtc",
+        "repo": "cdk-payment-processors",
+        "rev": "d7244e261506b51d5b309a558bf19cd4ffc32f13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cashubtc",
+        "repo": "cdk-payment-processors",
+        "type": "github"
+      }
+    },
+    "fenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-analyzer-src": "rust-analyzer-src"
+      },
+      "locked": {
+        "lastModified": 1793537868,
+        "narHash": "sha256-a6WgeC/aUP43oXL+NFDNfBMl7tokr20mUalQRnKT9n8=",
+        "owner": "nix-community",
+        "repo": "fenix",
+        "rev": "ba9210be006df88ed8c14562f97ad4b4ffb048a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "fenix",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1793410479,
+        "narHash": "sha256-HzgjxrLY4AEc0044ZuM5CHbLSWLZgDlay1idmzvvpJs=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "fa1373130d5a21c040a47c5dbe1913d59ed91808",
+        "type": "github"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-26.05",
+        "type": "indirect"
+      }
+    },
+    "root": {
+      "inputs": {
+        "cdk-payment-processors": "cdk-payment-processors",
+        "fenix": "fenix",
+        "flake-utils": "flake-utils",
+        "nixpkgs": "nixpkgs",
+        "shepherd": "shepherd",
+        "shepherd-bark": "shepherd-bark"
+      }
+    },
+    "rust-analyzer-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793356632,
+        "narHash": "sha256-sDRn+SFPNzi5QTa7o8iB2+6TQ6ZBhZ34dLO5I1hVYd4=",
+        "owner": "rust-lang",
+        "repo": "rust-analyzer",
+        "rev": "9e0d1ec24eb81de12160ecfa7f31c89735bda951",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "ref": "nightly",
+        "repo": "rust-analyzer",
+        "type": "github"
+      }
+    },
+    "shepherd": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792514669,
+        "narHash": "sha256-zZg+kdmgSF+CmY1NOulKK/OGPe1ONhNxZlQKs1VHDaQ=",
+        "ref": "refs/heads/main",
+        "rev": "7b2ce06dea44e7ecfd444df4aeb68a75e61bc445",
+        "revCount": 154,
+        "submodules": true,
+        "type": "git",
+        "url": "https://gitlab.com/matthewvuk/shepherd.git"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://gitlab.com/matthewvuk/shepherd.git"
+      }
+    },
+    "shepherd-bark": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792315069,
+        "narHash": "sha256-Xss0vOkS+Nnp/kA7QAgxh/YGlaLNrtCryMlBfUWS6dE=",
+        "ref": "refs/heads/canary",
+        "rev": "5d035cdcd035f519119e2359d6c9971ac572d4fd",
+        "revCount": 7183,
+        "type": "git",
+        "url": "https://gitlab.com/matthewvuk/shepherd-bark.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitlab.com/matthewvuk/shepherd-bark.git"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
