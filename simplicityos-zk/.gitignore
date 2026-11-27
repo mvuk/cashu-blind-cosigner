@@ -20,3 +20,4 @@ integration-mint/ark/build/
 integration-mint/ark/dev/
 .rq
 .heavy.lock/
+.heavy.lock.*/

@@ -8,6 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")"; ZK="$(cd ../.. && pwd)"; PATH="$ZK/toolchain/node_modules/.bin:$PATH"
 CIRC=$1; POW=$2
 PTAU="$ZK/toolchain/ptau/ppot_0080_$POW.ptau"
+command -v shasum >/dev/null || shasum() { shift 2; sha256sum "$@"; }   # Linux without perl's shasum
 export NODE_OPTIONS=--max-old-space-size=20000
 BEACON=$(printf '%s' "simplicityos-zk integration-mint ark $CIRC beacon v1" | shasum -a 256 | cut -d' ' -f1)
 if [ "$POW" = 21 ]; then

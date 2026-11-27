@@ -30,15 +30,7 @@ CS_SHEPHERD=/mnt/hdd2/asia-trip-2026/projects/cashu-simplicityos/.demo/shepherd 
   ZK_CARGO_OFFLINE= CARGO_INCREMENTAL=0 ./setup.sh
 cd ../integration-mint/ark/route && ZK_CARGO_OFFLINE= CARGO_INCREMENTAL=0 ./setup.sh
 ```
-First cosigner build needs `shepherd-bithovenos` (not on gitlab: 404). Served from a local mirror:
-```
-git clone --mirror /mnt/hdd2/mac-backup-2026-11-16/asia-talks/repos/shepherd-bithovenos \
-  integration/build/git/shepherd-bithovenos.git
-export GIT_CONFIG_COUNT=1 \
-  GIT_CONFIG_KEY_0=url.file://$PWD/integration/build/git/shepherd-bithovenos.git.insteadOf \
-  GIT_CONFIG_VALUE_0=https://gitlab.com/matthewvuk/shepherd-bithovenos.git
-```
-(once it is in `~/.cargo/git/db`, later builds don't need this.)
+`shepherd-bithovenos` is public on gitlab now (main = 554eb92), so the co-signer builds with no git workaround.
 
 ## Script changes (Linux-compat, macOS unchanged in behaviour)
 - `integration/setup.sh`: `cp -c` only on Darwin (`cp -a --reflink=auto` elsewhere), skipped when the
