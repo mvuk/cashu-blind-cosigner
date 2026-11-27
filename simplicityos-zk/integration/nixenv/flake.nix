@@ -41,6 +41,8 @@
 						(pkgs.python3.withPackages (ps: [ ps.grpcio ps.grpcio-tools ps.protobuf ]))
 						# GNU tools the shepherd harness expects (macOS ships BSD ones)
 						pkgs.gnused pkgs.flock pkgs.coreutils pkgs.bashInteractive
+						# nix rsync: a host rsync breaks under this LD_LIBRARY_PATH on Linux
+						pkgs.rsync
 						# simplicityos-zk integration: snarkjs / circomlibjs (toolchain/node_modules) for the evidence provider
 						pkgs.nodejs_22
 					];

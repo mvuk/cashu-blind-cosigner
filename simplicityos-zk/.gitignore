@@ -18,3 +18,5 @@ toolchain/ptau/*.log
 integration-mint/ark/route/build/
 integration-mint/ark/build/
 integration-mint/ark/dev/
+.rq
+.heavy.lock/

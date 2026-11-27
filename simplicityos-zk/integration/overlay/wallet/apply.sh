@@ -9,9 +9,16 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; INT="$(cd "$HERE/../.." && pwd)"
 HUB=$INT/build/hub-84de67d
-[[ -d "$HUB/programs" ]] || cp -R "$HOME/.cargo/git/checkouts/shepherd-9463e3a929711b47/84de67d" "$HUB"
+# the pristine hub at 84de67d: cargo's own git checkout (fetched by the stock driver's deps on a fresh machine)
+PRISTINE=${ZK_HUB_84DE67D:-${CARGO_HOME:-$HOME/.cargo}/git/checkouts/shepherd-9463e3a929711b47/84de67d}
+if [[ ! -d "$PRISTINE/programs" ]]; then
+	(cd "$INT/build/shepherd/plugins/shepherd-demos/harness/driver" && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo fetch >/dev/null)
+	[[ -d "$PRISTINE/programs" ]] || PRISTINE=$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/shepherd-*/84de67d 2>/dev/null | head -1)
+	[[ -d "$PRISTINE/programs" ]] || { echo "no shepherd 84de67d checkout (set ZK_HUB_84DE67D)" >&2; exit 1; }
+fi
+[[ -d "$HUB/programs" ]] || cp -R "$PRISTINE" "$HUB"
 # always patch from the pristine file, so re-applying picks up overlay changes
-cp "$HOME/.cargo/git/checkouts/shepherd-9463e3a929711b47/84de67d/programs/src/custody.rs" "$HUB/programs/src/custody.rs"
+cp "$PRISTINE/programs/src/custody.rs" "$HUB/programs/src/custody.rs"
 python3 - "$HUB/programs/src/custody.rs" "$INT/build/shepherd/plugins/shepherd-demos/harness/driver/Cargo.toml" "$HUB" <<'PY'
 import sys
 cu, cargo, hub = sys.argv[1:4]
