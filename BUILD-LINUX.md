@@ -1,0 +1,66 @@
+# Building on x86_64 Linux (desktop, 2026-11-27)
+
+Everything builds inside the integration dev shell:
+`nix develop path:simplicityos-zk/integration/nixenv` (Rust 1.90 default, 1.98.1 at `$RUST_1_98_BIN`).
+Sources come from the backed-up shepherd tree (read-only, never modified):
+`CS_SHEPHERD=/mnt/hdd2/asia-trip-2026/projects/cashu-simplicityos/.demo/shepherd`.
+All build output is under gitignored `build/` / `target/` dirs on /mnt/hdd2.
+
+## Done
+
+| binary | path (under `simplicityos-zk/`) |
+|---|---|
+| captaind, watchmand (shepherd-bark 5d035cdc, debug) | `integration/build/target/bark/debug/{captaind,watchmand}` |
+| demo-cosigner + ZK/blind overlay (release, 1.98.1) | `integration/build/target/demos/release/demo-cosigner` |
+| sdemo + blind custody overlay (debug) | `integration/build/target/demos/debug/sdemo` |
+| prunesrv (release) | `integration/tools/prunesrv/target/release/prunesrv` |
+| route demo-cosigner, + reserve tier (release, 1.98.1) | `integration-mint/ark/route/build/target/demos/release/demo-cosigner` |
+| simplicity-demos (srun, release) | `integration/build/shepherd/.quickstart/target/srun/release/simplicity-demos` (route symlinks to it) |
+| btcprune (release) | `tools/btcprune/target/release/btcprune` |
+| rapidsnark prover/verifier (C++, x86_64 asm) | `tools/rapidsnark/bin/{prover,verifier}` (`nix develop path:simplicityos-zk -c tools/rapidsnark/build.sh`) |
+| snarkjs/circomlib (`npm ci`) | `toolchain/node_modules` |
+
+Engine ids match `integration/env.sh` (stock 5040a12d…, ZK d8af971f…); route adds
+`simplicity-btc-zk-reserve 00259aca…`.
+
+Commands:
+```
+cd simplicityos-zk/integration
+CS_SHEPHERD=/mnt/hdd2/asia-trip-2026/projects/cashu-simplicityos/.demo/shepherd \
+  ZK_CARGO_OFFLINE= CARGO_INCREMENTAL=0 ./setup.sh
+cd ../integration-mint/ark/route && ZK_CARGO_OFFLINE= CARGO_INCREMENTAL=0 ./setup.sh
+```
+First cosigner build needs `shepherd-bithovenos` (not on gitlab: 404). Served from a local mirror:
+```
+git clone --mirror /mnt/hdd2/mac-backup-2026-11-16/asia-talks/repos/shepherd-bithovenos \
+  integration/build/git/shepherd-bithovenos.git
+export GIT_CONFIG_COUNT=1 \
+  GIT_CONFIG_KEY_0=url.file://$PWD/integration/build/git/shepherd-bithovenos.git.insteadOf \
+  GIT_CONFIG_VALUE_0=https://gitlab.com/matthewvuk/shepherd-bithovenos.git
+```
+(once it is in `~/.cargo/git/db`, later builds don't need this.)
+
+## Script changes (Linux-compat, macOS unchanged in behaviour)
+- `integration/setup.sh`: `cp -c` only on Darwin (`cp -a --reflink=auto` elsewhere), skipped when the
+  source has no target dir; builds captaind/watchmand into `build/target/bark` when the source tree has
+  none; `qs.env` points at those; lock dir `$ZK/.heavy.lock` (= `~/simplicityos-zk/.heavy.lock` on the Mac);
+  `ZK_CARGO_OFFLINE=` drops `--offline` (default stays `--offline`).
+- `integration/overlay/wallet/apply.sh`: finds the shepherd 84de67d cargo checkout via `$CARGO_HOME`,
+  `cargo fetch`es it if missing, `ZK_HUB_84DE67D` override.
+- `integration/nixenv/flake.nix`: adds `pkgs.rsync` (host rsync breaks under the shell's LD_LIBRARY_PATH).
+- New `integration-mint/ark/route/setup.sh`: route build area from integration's (copy shepherd, clone
+  target, route overlay, cosigner build with a stamp file).
+- `.gitignore`: `.rq`, `.heavy.lock/`.
+- `simplicityos-zk/flake.nix`: `nasm` on x86_64 (rapidsnark's x86 asm); `tools/rapidsnark/build.sh`:
+  `CXXFLAGS=-include cstdint` (GCC 16 rejects v0.0.8's bare uint32_t).
+
+## Failed / blockers
+- **A/K pins:** the circuits pin captaind's key A and the co-signer root K. Those come from
+  `integration/build/shepherd/.quickstart/run/{captaind/data/mnemonic,cells/zk-off/root.seed}` on the
+  Mac; `build/` was not in the Mac backup. Copy those two files from the Mac (into integration's and the
+  route's run dirs) before `up.sh`, or the Mac zkeys won't match a fresh Linux stack.
+- zkeys not generated here (by design): `integration/l2/build/*`, `integration-mint/ark/build/*.zkey`.
+- cashu-simplicityos' own `scripts/build.sh` targets (cdk-mintd, ark-cashu) not built.
+
+## Next
+- Copy mnemonic + root.seed + zkeys from the Mac, then `integration/up.sh`, `route/up.sh`, `run-ark-melt.sh`.

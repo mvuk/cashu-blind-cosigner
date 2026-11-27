@@ -26,7 +26,8 @@ case "$(uname -s)-$(uname -m)" in
 esac
 rm -rf build && mkdir build && cd build
 # no build_gmp.sh: the CMake falls back to the system (nix) libgmp
-cmake ../src -DTARGET_PLATFORM=$PLAT -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/../pkg" >cmake.log
+# -include cstdint: newer GCC no longer pulls it in transitively (v0.0.8 headers use uint32_t bare)
+CXXFLAGS="${CXXFLAGS:-} -include cstdint" cmake ../src -DTARGET_PLATFORM=$PLAT -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/../pkg" >cmake.log
 make -j"$(getconf _NPROCESSORS_ONLN)" prover verifier >make.log 2>&1 || { tail -30 make.log; exit 1; }
 mkdir -p ../bin && cp src/prover src/verifier ../bin/
 echo "built $(cd .. && pwd)/bin/prover ($PLAT, rapidsnark $REV)"
