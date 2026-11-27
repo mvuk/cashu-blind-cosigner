@@ -12,7 +12,7 @@
             # tools/rapidsnark/build.sh (native Groth16 prover): cmake + GMP (arm64 asm needs no nasm)
             pkgs.cmake pkgs.gmp pkgs.git ]
             ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isx86_64 pkgs.nasm   # x86_64 asm field arithmetic
-            ++ pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.bitcoind pkgs.sqlite ];   # integration-mint (the Mac used a store path)
+            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.bitcoind pkgs.sqlite ];   # integration-mint (the Mac used a store path)
           shellHook = ''
             export ZK_ROOT=$PWD
             export PATH=$ZK_ROOT/toolchain/node_modules/.bin:$PATH

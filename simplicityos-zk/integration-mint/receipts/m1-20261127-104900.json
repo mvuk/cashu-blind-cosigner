@@ -1,0 +1,383 @@
+{
+ "format": "simplicityos-zk/integration-mint/receipt/v1",
+ "level": "regtest",
+ "demo": "m1",
+ "backend": "onchain-dev",
+ "result": "PASS",
+ "passed": 24,
+ "total": 24,
+ "steps": [
+  {
+   "step": "deposit-1m-into-reserve",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "status": "received",
+    "amount_sat": 1000000,
+    "outpoint": "4425959251720dca79b74a23af735c1214b9db89853503f3a94dc1897310ead2:0",
+    "quote": "m1-deposit",
+    "address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+    "_rc": 0,
+    "_s": 0.4
+   }
+  },
+  {
+   "step": "drain-to-evil-no-quote-signature",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "no valid quote (Q) signature on the authorisation",
+    "quote": "",
+    "proof_s": 7.1,
+    "_rc": 3,
+    "_s": 34.6
+   }
+  },
+  {
+   "step": "quote-for-d1-replayed-to-evil",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "engine",
+    "reason": "program refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "quote": "",
+    "proof_s": 4.0,
+    "_rc": 3,
+    "_s": 48.8
+   }
+  },
+  {
+   "step": "quote-for-100k-used-for-150k",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "engine",
+    "reason": "program refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "quote": "",
+    "proof_s": 2.3,
+    "_rc": 3,
+    "_s": 34.4
+   }
+  },
+  {
+   "step": "tampered-proof",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "engine",
+    "reason": "program refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "quote": "",
+    "proof_s": 6.7,
+    "_rc": 3,
+    "_s": 38.2
+   }
+  },
+  {
+   "step": "reserve-unchanged-after-refusals",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "1000000 == 1000000"
+  },
+  {
+   "step": "melt-150k-to-d1",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "status": "paid",
+    "backend": "onchain-dev",
+    "txid": "eb76d18abd0e1c0bdca0f6860b066207937fe850c75bcd5168d331394ec1a92b",
+    "quote": "m1-q1",
+    "amount_sat": 150000,
+    "reserve_after_sat": 850000,
+    "proof_s": 1.3,
+    "total_s": 28.7,
+    "engine": {
+     "budget_wu": 60000,
+     "accepted": true,
+     "error": "",
+     "ms": 90.6
+    },
+    "cost_mwu": "48958857",
+    "_rc": 0,
+    "_s": 28.8
+   }
+  },
+  {
+   "step": "d1-received-150k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000"
+  },
+  {
+   "step": "reserve-850k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "850000 == 850000"
+  },
+  {
+   "step": "melt-200k-in-window-350k-over-300k",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "no-proof",
+    "reason": "no proof can exist: Error: Error: Assert Failed.",
+    "quote": "",
+    "_rc": 3,
+    "_s": 2.9
+   }
+  },
+  {
+   "step": "rewind-window-state-to-genesis",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "engine",
+    "reason": "program refused: Rejected(\"a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\")",
+    "quote": "",
+    "proof_s": 1.1,
+    "_rc": 3,
+    "_s": 30.6
+   }
+  },
+  {
+   "step": "melt-150k-after-window-rolled",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "status": "paid",
+    "backend": "onchain-dev",
+    "txid": "16fa76a5fc3b0233e766324072df4602cc75b3b9dd230f469bcb16b7397a4579",
+    "quote": "m1-q2",
+    "amount_sat": 150000,
+    "reserve_after_sat": 700000,
+    "proof_s": 1.1,
+    "total_s": 30.6,
+    "engine": {
+     "budget_wu": 60000,
+     "accepted": true,
+     "error": "",
+     "ms": 87.6
+    },
+    "cost_mwu": "48958857",
+    "_rc": 0,
+    "_s": 30.7
+   }
+  },
+  {
+   "step": "reserve-700k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "700000 == 700000"
+  },
+  {
+   "step": "sweep-100k-liab-650k-would-leave-600k",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "no-proof",
+    "reason": "no proof can exist: Error: Error: Assert Failed.",
+    "quote": "",
+    "_rc": 3,
+    "_s": 2.9
+   }
+  },
+  {
+   "step": "sweep-50k-to-evil",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "no-proof",
+    "reason": "no proof can exist: Error: Error: Assert Failed.",
+    "quote": "",
+    "_rc": 3,
+    "_s": 2.4
+   }
+  },
+  {
+   "step": "stale-liabilities-record-900s",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": {
+    "status": "refused",
+    "stage": "os-core",
+    "reason": "L's record is 900 s old (limit 600 s)",
+    "quote": "",
+    "proof_s": 2.0,
+    "_rc": 3,
+    "_s": 31.4
+   }
+  },
+  {
+   "step": "sweep-100k-liab-550k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "status": "paid",
+    "backend": "onchain-dev",
+    "txid": "fb3882cdd00b114b34e16cfc3a77fd120d4c87610c4d8aab09be6baa016e43d8",
+    "quote": "m1-sweep",
+    "amount_sat": 100000,
+    "reserve_after_sat": 600000,
+    "proof_s": 1.0,
+    "total_s": 25.5,
+    "engine": {
+     "budget_wu": 60000,
+     "accepted": true,
+     "error": "",
+     "ms": 50.6
+    },
+    "cost_mwu": "48958857",
+    "_rc": 0,
+    "_s": 25.5
+   }
+  },
+  {
+   "step": "cold-vault-received-100k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "100000 == 100000"
+  },
+  {
+   "step": "evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0"
+  },
+  {
+   "step": "cosigner-stopped",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "pid 3600916"
+  },
+  {
+   "step": "reserve-exits-by-presigned-claim",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "status": "recovered",
+    "txid": "35466680e8bfb83aba826ce3f001535e27e31e728209ef1a8532022239d957cf",
+    "amount_sat": 600000,
+    "to": "bcrt1ppnhhkrscywtf0rn2r9gp0562hd2fmkveu724vpmhezh5ht2j9hhqg9t7ye",
+    "_rc": 0,
+    "_s": 20.6
+   }
+  },
+  {
+   "step": "recovery-address-received-600k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "600000 == 600000"
+  },
+  {
+   "step": "reserve-empty",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0"
+  },
+  {
+   "step": "cosigner-received-no-amount-dest-liab-window-tx",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": {
+    "blind": true,
+    "requests_scanned": 26,
+    "bytes_scanned": 954925,
+    "routes": [
+     "/dev/clock",
+     "/v1/reserve/cancel",
+     "/v1/reserve/commit",
+     "/v1/reserve/register",
+     "/v1/reserve/sign"
+    ],
+    "hidden_spends_checked": 9,
+    "needles": 85,
+    "hits": {},
+    "non_blind_requests": [
+     "/v1/reserve/recovery"
+    ]
+   }
+  }
+ ],
+ "facts": {
+  "started_at": 1795794540.4966977,
+  "setup": {
+   "status": "ready",
+   "C": "26dfd07c678702e9c88efb9cf37bc28e63e29d29e9b29eb77461909919238c53",
+   "cmr": "e07f487af55b749100490fd9e2e86795275021e2a0f422ca6c6478b9dfb9a8f6",
+   "reserve_address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+   "recovery_address": "bcrt1ppnhhkrscywtf0rn2r9gp0562hd2fmkveu724vpmhezh5ht2j9hhqg9t7ye",
+   "vault_address": "bcrt1p3jhsucskfm7t6wcglsf4sqypykc8xfj4tezcfmnu8a6uuejm59cqc94zk9",
+   "_rc": 0,
+   "_s": 2.3
+  },
+  "backend": "onchain-dev",
+  "received_log_start": 4,
+  "clock": {
+   "now": 1795798464
+  },
+  "recovery_presign": {
+   "status": "presigned",
+   "locktime": 125,
+   "amount_sat": 600000,
+   "to": "bcrt1ppnhhkrscywtf0rn2r9gp0562hd2fmkveu724vpmhezh5ht2j9hhqg9t7ye",
+   "_rc": 0,
+   "_s": 0.1
+  },
+  "received_scan": {
+   "blind": true,
+   "requests_scanned": 26,
+   "bytes_scanned": 954925,
+   "routes": [
+    "/dev/clock",
+    "/v1/reserve/cancel",
+    "/v1/reserve/commit",
+    "/v1/reserve/register",
+    "/v1/reserve/sign"
+   ],
+   "hidden_spends_checked": 9,
+   "needles": 85,
+   "hits": {},
+   "non_blind_requests": [
+    "/v1/reserve/recovery"
+   ]
+  },
+  "received_lines": [
+   4,
+   30
+  ]
+ },
+ "finished_at": "2026-11-27T10:54:40-0500"
+}

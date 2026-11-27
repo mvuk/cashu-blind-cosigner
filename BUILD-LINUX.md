@@ -86,6 +86,28 @@ export GIT_CONFIG_COUNT=1 \
 - m2m3 scripts: `$HOME/simplicityos-zk` -> repo-relative `$ZK`; `lib-mint.sh` finds `cashu-simplicityos` as the sibling subtree.
 - `integration-mint/ark/setup.sh`: `ZK_HEAVY_LOCK` override (parallel setups); `ark/build-all-linux.sh`.
 
-## Running
-- level2-reserve/setup.sh (M1/M2M3 circuit `rs.zkey`; not key-pinned: the co-signer is a fixed dev key).
-- ark: compile ×3 (prod, new K/A) then setups vtxo_reserve (2^21) || cp_reserve, own_policy2 (2^20).
+## Circuit setups (all done, ~5-15 min each, run in parallel)
+- `level2-reserve/setup.sh` -> `level2-reserve/build/rs.zkey` (5 min). Not key-pinned (the M1 co-signer is a fixed dev key).
+- `nix develop path:simplicityos-zk -c integration-mint/ark/build-all-linux.sh`: prod compile with the new K/A, then
+  vtxo_reserve (2^21) || cp_reserve, own_policy2 (2^20). New VK sha256 (appended to `ark/build/SETUP.txt`):
+  vtxo_reserve 08a453bf…, cp_reserve 432a53c2…, own_policy2 e4afc503… (Mac's were ed540771…, a7e3738b…, 8a34de07…).
+- Also built: `tools/{gateexec,bip340verify,zk-engine}` (release) for cosignerd / level2-reserve.
+
+## Results
+- **M1: PASS 24/24** (backend onchain-dev): `simplicityos-zk/integration-mint/receipts/m1-20261127-104900.json`.
+  `integration-mint/up.sh` then `integration-mint/run-m1.sh`.
+- **M2/M3 with a real CDK mint: PASS 25/25**: `simplicityos-zk/integration-mint/m2m3/receipts/zk-mint-20261127-105528.json`.
+  `IDLE_S=10 integration-mint/m2m3/go.sh` (M1's stack up; cdk-mintd + ark-cashu from `cashu-simplicityos/`).
+- **Ark blind melt: PASS 7/7** on the fresh route stack (new captaind mnemonic + co-signer seed, K/A above):
+  `simplicityos-zk/integration-mint/ark/route/receipts/arkmelt-20261127-105514.json`.
+  `integration-mint/ark/route/up.sh` then `integration-mint/ark/route/run-ark-melt.sh`.
+
+All three stacks are still up (M1's on 19800-19820; the route on 19900-19939). Stop:
+`integration-mint/down.sh`, `integration-mint/ark/route/down.sh`.
+
+## Left / not done
+- `integration/l2/circuit/{ktable,atable}.circom` regenerated for the Linux K/A and left uncommitted (the
+  committed ones pin the Mac's stack). Regenerate: `python3 integration/l2/gen_tables.py <K> <A>` (values above).
+- integration/ (port 19700) Level 2 stack: `l2/setup.sh` / `setup_own.sh` (ap.zkey, op.zkey) not run; the
+  route melt did not need them.
+- m2m3 run dir `integration-mint/m2m3/run/20261127-105518/` (mint DB, wallets) not committed.

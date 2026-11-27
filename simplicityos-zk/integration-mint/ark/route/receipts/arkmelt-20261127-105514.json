@@ -1,0 +1,102 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "arkmelt",
+ "CELL": "zk-off",
+ "ENGINE": null,
+ "FROST": null,
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19939",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4XJRDCMmJh3NPwY62huj6JoHLJohUJD7M1v2JfLCYJ47hT8g5yMcwpieL9A3mpYLNwMjBAgzLDFiTYDrk2ykWa2k5vKawJAW",
+ "COSIGNER_MODE": null,
+ "ARK_URL": "http://127.0.0.1:19904",
+ "steps": [
+  {
+   "step": "reserve-setup",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"status\": \"ready\", \"C\": \"10225faa1865a320e832bf6df40f3442e1fa7e7ca765e5dc2d2cca15d7c1027a\", \"joint_key\": \"03ec943e133a5b80462fa4d1e99700e340df8524830c30f1a49d514bafc4464da3\", \"cmrs\": {\"own\": \"0ed41ed3e6bc71ae3e4ea18d75852fa6ed5843f58977c751ed8fb15204e7fd13\", \"vtxo\": \"10f9ddb3c3be0ebf7b645b0b4ac80f805c14e17c11fb147b48c9cb5ff75e052d\", \"cp\": \"f42cf62fe22c866db2b30beda1ede431e1ba87d6afbfb3a3ebc2b1f0424933f4\"}, \"program_id\": \"689cb8b91682eaa69775b26dfd63a17cad71d42c85f7a7bc8a9513871ec3529c\", \"recovery_address\": \"bcrt1pwywmemw83lwx8u8hpg3p5c3gkeehnclt805y7jmd3ye9g6fwc0aqfvk94v\", \"vault_key\": \"79b47"
+  },
+  {
+   "step": "deposit",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"status\": \"received\", \"amount_sat\": 300000, \"vtxo\": \"9c346c1537473a084516756507491d0510c25233896d5542d41a87e38baeaa72:0\", \"vtxos\": [\"9c346c1537473a084516756507491d0510c25233896d5542d41a87e38baeaa72:0\"], \"quote\": \"dep1\", \"address\": \"tark1p5mu7dkfzqqp7e9p7zva9hqzx97jdr6vhqr35phu9yjpscv835jw4zja0c3rymge52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338yunqwf0wfjkxetfwejs9fzr62\", \"backend\": \"ark\"} "
+  },
+  {
+   "step": "presign-recovery",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"status\": \"presigned\", \"bundle\": \"/mnt/hdd2/cashu-blind-cosigner/simplicityos-zk/integration-mint/ark/route/build/ark-reserve/recovery-bundle.json\", \"recoverable\": {\"all_recoverable\": true}, \"backend\": \"ark\"} "
+  },
+  {
+   "step": "melt-with-change",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"status\": \"paid\", \"quote\": \"melt1\", \"amount_sat\": 100000, \"reserve_after_sat\": 200000, \"signed\": [[\"vtxo-reserve\", 0], [\"cp-reserve\", 0], [\"cp-reserve\", 1]], \"total_s\": 138.2, \"vtxo_after\": \"fe9675d202cf442988ef6926b7a40ea1e15cee84fe02243216a52c6b6f0cb065:0\", \"backend\": \"ark\"} "
+  },
+  {
+   "step": "employee-received-100000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "100000 == 100000 "
+  },
+  {
+   "step": "reserve-change-200000",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "200000 == 200000 "
+  },
+  {
+   "step": "cosigner-blind",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "no hidden value in the request log "
+  }
+ ],
+ "facts": {
+  "run_dir": "/mnt/hdd2/cashu-blind-cosigner/simplicityos-zk/integration-mint/ark/route/build/runs/arkmelt-20261127-105514",
+  "funder_board": "b0f5f4bd4d6228cdccd035246486309029f1984d393802441ea7910648ecca62",
+  "reserve_address": "tark1p5mu7dkfzqqp7e9p7zva9hqzx97jdr6vhqr35phu9yjpscv835jw4zja0c3rymge52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338yunqwf0wfjkxetfwejs9fzr62",
+  "reserve_info": {
+   "joint_key": "03ec943e133a5b80462fa4d1e99700e340df8524830c30f1a49d514bafc4464da3",
+   "balance_sat": 200000,
+   "wallet_spendable_sat": 200000,
+   "vtxo": "fe9675d202cf442988ef6926b7a40ea1e15cee84fe02243216a52c6b6f0cb065:0",
+   "window": {
+    "melted": 100000,
+    "start": 1795795026
+   },
+   "C": "10225faa1865a320e832bf6df40f3442e1fa7e7ca765e5dc2d2cca15d7c1027a",
+   "cosigner": {
+    "S": "2cc1dbe47218ad1f8868dc0b6b5371b1fd82304c765e94a1617b781c11ecdada",
+    "cmrs": {
+     "cp": "f42cf62fe22c866db2b30beda1ede431e1ba87d6afbfb3a3ebc2b1f0424933f4",
+     "own": "0ed41ed3e6bc71ae3e4ea18d75852fa6ed5843f58977c751ed8fb15204e7fd13",
+     "vtxo": "10f9ddb3c3be0ebf7b645b0b4ac80f805c14e17c11fb147b48c9cb5ff75e052d"
+    },
+    "now": 1795795207,
+    "protocol": "simplicityos-zk/blind/1"
+   },
+   "backend": "ark"
+  }
+ },
+ "passed": 7,
+ "total": 7,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19904",
+  "bitcoind_rpc": "http://127.0.0.1:19900",
+  "captaind": "/mnt/hdd2/cashu-blind-cosigner/simplicityos-zk/integration/build/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-27T10:40:09-0500"
+ },
+ "finished_at": "2026-11-27T11:00:07-0500"
+}
