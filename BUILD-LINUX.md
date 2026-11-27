@@ -64,3 +64,28 @@ export GIT_CONFIG_COUNT=1 \
 
 ## Next
 - Copy mnemonic + root.seed + zkeys from the Mac, then `integration/up.sh`, `route/up.sh`, `run-ark-melt.sh`.
+
+# Phase 2: a runnable demo with FRESH keys (2026-11-27, Mac keys assumed lost)
+
+## Done so far
+- ptau files copied from the Mac backup into `simplicityos-zk/toolchain/ptau/` (gitignored, sizes match).
+- cdk-mintd + ark-cashu built: `cashu-simplicityos/.demo/target-cdk/release/cdk-mintd`,
+  `cashu-simplicityos/ark-cashu/target/release/ark-cashu` (cdk 8006cc30 copied from the trip archive).
+- Route stack up with fresh keys (`route/up.sh` after `touch build/shepherd/.quickstart/run/.route-fresh`):
+  K = 027d8051012857052cd3a1282a187037b4f983c08fa6a0ad6dda8470d179278a4d (co-signer root, `l2/keys.py root`),
+  A = 028f1a4c3f10cd67d741959c80a808e38c3a1a697fa18daf6c9ae2c324d0788303 (captaind, `sdemo info`).
+  `l2/gen_tables.py K A` regenerated `integration/l2/circuit/{ktable,atable}.circom` (left UNcommitted: the
+  committed ones are the Mac's K/A).
+- The shepherd-bark copy in build/ has no .git; `.quickstart/shepherd-bark/.git` is a symlink to a fresh clone
+  at 5d035cdc (`integration/build/git/shepherd-bark`, identical tree).
+
+## Linux fixes (phase 2)
+- nixenv: `LD_LIBRARY_PATH` only off Linux (nix RPATHs suffice; it broke host curl/rsync); iproute2 + lsof.
+- `integration/bin/ss`: on Linux exec the real ss.
+- root flake: bitcoind + sqlite on Linux; `integration-mint/env.sh` falls back to the flake's bitcoind.
+- m2m3 scripts: `$HOME/simplicityos-zk` -> repo-relative `$ZK`; `lib-mint.sh` finds `cashu-simplicityos` as the sibling subtree.
+- `integration-mint/ark/setup.sh`: `ZK_HEAVY_LOCK` override (parallel setups); `ark/build-all-linux.sh`.
+
+## Running
+- level2-reserve/setup.sh (M1/M2M3 circuit `rs.zkey`; not key-pinned: the co-signer is a fixed dev key).
+- ark: compile ×3 (prod, new K/A) then setups vtxo_reserve (2^21) || cp_reserve, own_policy2 (2^20).

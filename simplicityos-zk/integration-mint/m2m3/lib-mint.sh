@@ -1,7 +1,7 @@
 # m2m3/lib-mint.sh: source me. Starts zk_arkoor_processor + cdk-mintd (cashu-simplicityos' built binaries,
 # unmodified) in $RUN_DIR. Ports: processor 19850, mint 19860. Needs: BLINDPAY, RUN_DIR.
-M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CS=$HOME/cashu-simplicityos
+M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; ZK="$(cd "$M2M3/../.." && pwd)"   # ~/simplicityos-zk on the Mac
+CS=${CS:-$(cd "$ZK/.." && pwd)/cashu-simplicityos}   # ~/cashu-simplicityos on the Mac; the sibling subtree here
 export CDK_MINTD=$CS/.demo/target-cdk/release/cdk-mintd
 export ARK_CASHU=$CS/ark-cashu/target/release/ark-cashu
 export PROTO=$CS/.demo/cdk/crates/cdk-payment-processor/src/proto/payment_processor.proto

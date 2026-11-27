@@ -15,8 +15,9 @@ if [ "$POW" = 21 ]; then
 		|| { echo "ppot_0080_21.ptau missing or ETag mismatch"; exit 1; }
 fi
 mkdir -p build
-until mkdir "$ZK/.heavy.lock" 2>/dev/null; do sleep 15; done
-trap 'rmdir "$ZK/.heavy.lock"' EXIT
+LOCK=${ZK_HEAVY_LOCK:-$ZK/.heavy.lock}   # a separate lock per job runs setups in parallel (RAM permitting)
+until mkdir "$LOCK" 2>/dev/null; do sleep 15; done
+trap 'rmdir "$LOCK"' EXIT
 [ -f build/$CIRC.r1cs ] || ./compile.sh $CIRC prod
 snarkjs r1cs info build/$CIRC.r1cs | grep -i constraints
 time snarkjs groth16 setup build/$CIRC.r1cs "$PTAU" build/${CIRC}_0.zkey

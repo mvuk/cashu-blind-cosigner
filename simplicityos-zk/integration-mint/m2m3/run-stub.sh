@@ -2,8 +2,8 @@
 # m2m3/run-stub.sh: the CDK side against stub_blindpay.py (no Ark, no proofs). Plumbing check only:
 # pending melts, Paid/Failed events, ecash kept on refusal, liabilities from the mint DB.
 set -uo pipefail
-M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-[[ -n "${ZK_IN_NIX:-}" ]] || exec nix develop "path:$HOME/simplicityos-zk/integration/nixenv" -c env ZK_IN_NIX=1 bash "$0" "$@"
+M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; ZK="$(cd "$M2M3/../.." && pwd)"   # ~/simplicityos-zk on the Mac
+[[ -n "${ZK_IN_NIX:-}" ]] || exec nix develop "path:$ZK/integration/nixenv" -c env ZK_IN_NIX=1 bash "$0" "$@"
 export RUN_DIR=$M2M3/run/stub-$(date +%Y%m%d-%H%M%S); mkdir -p "$RUN_DIR/wallets"
 export STUB_DIR=$RUN_DIR/stub STUB_Q_KEY=$RUN_DIR/q.key BLINDPAY=$M2M3/stub_blindpay.py; touch "$STUB_Q_KEY"
 . "$M2M3/lib-mint.sh"; trap mint_down EXIT

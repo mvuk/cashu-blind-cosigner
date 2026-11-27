@@ -3,11 +3,11 @@
 # zk_arkoor_processor on 19850, in front of M1's blind reserve (integration-mint/blindpay.sh). Regtest only.
 # Needs M1's stack (integration-mint/up.sh). A fresh run dir each time: run/current -> run/<ts>.
 set -uo pipefail
-M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-[[ -n "${ZK_IN_NIX:-}" ]] || exec nix develop "path:$HOME/simplicityos-zk/integration/nixenv" -c env ZK_IN_NIX=1 bash "$0" "$@"
-export BLINDPAY=${BLINDPAY:-$HOME/simplicityos-zk/integration-mint/blindpay.sh}
+M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; ZK="$(cd "$M2M3/../.." && pwd)"   # ~/simplicityos-zk on the Mac
+[[ -n "${ZK_IN_NIX:-}" ]] || exec nix develop "path:$ZK/integration/nixenv" -c env ZK_IN_NIX=1 bash "$0" "$@"
+export BLINDPAY=${BLINDPAY:-$ZK/integration-mint/blindpay.sh}
 [[ -x "$BLINDPAY" ]] || { echo "FAIL up: no $BLINDPAY (M1)"; exit 1; }
-curl -s -o /dev/null http://127.0.0.1:19810/ || env -u ZK_IN_NIX "$HOME/simplicityos-zk/integration-mint/up.sh" | tail -1   # M1's stack (co-signer stopped by run-m1.sh)
+curl -s -o /dev/null http://127.0.0.1:19810/ || env -u ZK_IN_NIX "$ZK/integration-mint/up.sh" | tail -1   # M1's stack (co-signer stopped by run-m1.sh)
 curl -s -o /dev/null http://127.0.0.1:19810/ || { echo "FAIL up: the reserve co-signer (19810) is down"; exit 1; }
 "$M2M3/bp.sh" address >/dev/null 2>&1 || { echo "FAIL up: blind reserve stack down ($BLINDPAY address)"; exit 1; }
 [[ -f "$M2M3/run/mint.pid" ]] && kill -0 "$(cat "$M2M3/run/mint.pid")" 2>/dev/null && { echo "PASS up: already running"; exit 0; }

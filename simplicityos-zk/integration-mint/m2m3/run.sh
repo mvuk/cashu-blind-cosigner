@@ -8,9 +8,9 @@
 # so "Ark addresses" are bcrt1p addresses: alice pays the mint quote on chain, bob's and evil's balances are
 # scantxoutset totals.
 set -uo pipefail
-M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-[[ -n "${ZK_IN_NIX:-}" ]] || exec nix develop "path:$HOME/simplicityos-zk/integration/nixenv" -c env ZK_IN_NIX=1 bash "$0" "$@"
-export BLINDPAY=${BLINDPAY:-$HOME/simplicityos-zk/integration-mint/blindpay.sh}
+M2M3="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; ZK="$(cd "$M2M3/../.." && pwd)"   # ~/simplicityos-zk on the Mac
+[[ -n "${ZK_IN_NIX:-}" ]] || exec nix develop "path:$ZK/integration/nixenv" -c env ZK_IN_NIX=1 bash "$0" "$@"
+export BLINDPAY=${BLINDPAY:-$ZK/integration-mint/blindpay.sh}
 B=$M2M3/bp.sh   # $BLINDPAY outside our nix shell (blindpay.sh enters its own)
 RUN_DIR=$(readlink "$M2M3/run/current" 2>/dev/null) || { echo "FAIL run: m2m3/up.sh first"; exit 1; }
 export RUN_DIR
@@ -19,7 +19,7 @@ export BLINDPAY_RESERVE=$(cat "$RUN_DIR/reserve.name")
 curl -sf "$MINT/v1/info" >/dev/null || { echo "FAIL run: the mint is down (m2m3/up.sh)"; exit 1; }
 ts=$(date +%Y%m%d-%H%M%S); RCPT=$M2M3/receipts/zk-mint-$ts.json
 STEPS=$RUN_DIR/steps.tsv FACTS=$RUN_DIR/facts.jsonl; : > "$STEPS"; : > "$FACTS"
-T0=$(date +%s); RECV_LOG=$HOME/simplicityos-zk/integration-mint/build/cosigner-received.jsonl
+T0=$(date +%s); RECV_LOG=$ZK/integration-mint/build/cosigner-received.jsonl
 RECV_FROM=$( [[ -f $RECV_LOG ]] && wc -l < "$RECV_LOG" | tr -d ' ' || echo 0)
 say() { printf '\n\033[1m== %s\033[0m\n' "$*" >&2; }
 step() { local g=FAIL; [[ "$2" == "$3" ]] && g=PASS

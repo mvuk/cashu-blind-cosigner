@@ -43,11 +43,15 @@
 						pkgs.gnused pkgs.flock pkgs.coreutils pkgs.bashInteractive
 						# nix rsync: a host rsync breaks under this LD_LIBRARY_PATH on Linux
 						pkgs.rsync
+					] ++ lib.optionals pkgs.stdenv.isLinux [
+						pkgs.iproute2 pkgs.lsof   # real ss on Linux (bin/ss is the macOS stand-in)
+					] ++ [
 						# simplicityos-zk integration: snarkjs / circomlibjs (toolchain/node_modules) for the evidence provider
 						pkgs.nodejs_22
 					];
 					LIBCLANG_PATH = "${pkgs.llvmPackages.clang-unwrapped.lib}/lib/";
-					LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.gcc.cc.lib pkgs.openssl.out pkgs.sqlite ];
+					# Not on Linux: nix's linker already sets RPATH, and this path breaks host tools (curl, rsync: glibc mismatch)
+					LD_LIBRARY_PATH = lib.optionalString (!pkgs.stdenv.isLinux) (lib.makeLibraryPath [ pkgs.gcc.cc.lib pkgs.openssl.out pkgs.sqlite ]);
 					# Pinned sources, for the demo scripts.
 					SHEPHERD_SRC = "${shepherd}";
 					SHEPHERD_BARK_SRC = "${shepherd-bark}";
