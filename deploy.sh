@@ -76,7 +76,8 @@ wallet katmp >/dev/null 2>&1
 A=$(sd katmp info | python3 -c 'import json,sys; print(json.loads(sys.stdin.read().strip().splitlines()[-1])["server_pubkey"])')
 echo "$K $A"
 EOF
-	nixint bash "$ST/getka.sh" "$ROUTE" | tail -1 > "$ST/keys.new" || return 1
+	nixint bash "$ST/getka.sh" "$ROUTE" > "$ST/getka.out" 2>&1 || return 1
+	grep -E '^0[23][0-9a-f]{64} 0[23]' "$ST/getka.out" | tail -1 > "$ST/keys.new"
 	grep -qE '^0[23][0-9a-f]{64} 0[23][0-9a-f]{64}$' "$ST/keys.new" || { cat "$ST/keys.new"; return 1; }
 	"$ROUTE/down.sh" >/dev/null 2>&1 || true
 }
@@ -95,6 +96,7 @@ s_arkcircuits() {
 setup() {
 	local t0=$SECONDS
 	command -v nix >/dev/null || die "nix (with flakes) is required"
+	rmdir "$ZK"/.heavy.lock "$ZK"/.heavy.lock.* 2>/dev/null   # stale locks from an interrupted run
 	step sources s_sources
 	step integration s_integration
 	step srun s_srun
@@ -110,23 +112,29 @@ setup() {
 	say "setup complete in $(( (SECONDS - t0) / 60 )) min. Keys: $(cat "$ST/keys.new"). Next: nix run .#demo"
 }
 
+# Output goes to files, never through a pipe: a helper that `nix develop` leaves running (crashpad_handler)
+# inherits stdout, and a pipe reader would then wait for it forever.
+run() { local name=$1; shift; "$@" > "$LOG/$name.log" 2>&1; local rc=$?; tail -1 "$LOG/$name.log"; return $rc; }
 up() {
-	"$IM/up.sh" | tail -1
+	run up-m1 "$IM/up.sh"
 	[[ -f $ROUTE/build/shepherd/.quickstart/run/captaind/data/mnemonic ]] || die "no route stack keys: run setup first"
-	"$ROUTE/up.sh" | tail -1
+	run up-route "$ROUTE/up.sh"
 }
-down() { "$IM/m2m3/down.sh" >/dev/null 2>&1; "$IM/down.sh" | tail -1; "$ROUTE/down.sh" | tail -1; }
+down() { "$IM/m2m3/down.sh" >/dev/null 2>&1; run down-m1 "$IM/down.sh"; run down-route "$ROUTE/down.sh"; }
 
 demo() {
 	[[ -f $ST/arkcircuits.done ]] || die "run setup first (nix run .#setup)"
 	up
 	local t0=$SECONDS out1 out2 out3 r3
 	say "M1 (blind ZK Cashu reserve, on-chain dev backend)"
-	out1=$("$IM/run-m1.sh" 2>&1 | tee "$LOG/demo-m1.log" | grep -aE '^(PASS|FAIL) m1' | tail -1)
+	"$IM/run-m1.sh" > "$LOG/demo-m1.log" 2>&1
+	out1=$(grep -aE '^(PASS|FAIL) m1' "$LOG/demo-m1.log" | tail -1); echo "  $out1"
 	say "M2/M3 (a real cdk-mintd in front of the blind reserve)"
-	out2=$(IDLE_S=5 "$IM/m2m3/go.sh" 2>&1 | tee "$LOG/demo-m2m3.log" | grep -aE '^(PASS|FAIL) m2m3' | tail -1)
+	IDLE_S=5 "$IM/m2m3/go.sh" > "$LOG/demo-m2m3.log" 2>&1
+	out2=$(grep -aE '^(PASS|FAIL) m2m3' "$LOG/demo-m2m3.log" | tail -1); echo "  $out2"
 	say "Ark blind melt (real VTXOs, stock captaind, 4 blind co-signatures)"
-	out3=$("$ROUTE/run-ark-melt.sh" 2>&1 | tee "$LOG/demo-arkmelt.log" | grep -aE '^RESULT' | tail -1)
+	"$ROUTE/run-ark-melt.sh" > "$LOG/demo-arkmelt.log" 2>&1
+	out3=$(grep -aE '^RESULT' "$LOG/demo-arkmelt.log" | tail -1); echo "  $out3"
 	r3=$(ls -t "$ROUTE"/receipts/arkmelt-*.json 2>/dev/null | head -1)
 	echo
 	echo "== results ($(( (SECONDS - t0) / 60 )) min)"

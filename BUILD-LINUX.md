@@ -103,3 +103,14 @@ All three stacks are still up (M1's on 19800-19820; the route on 19900-19939). S
 - integration/ (port 19700) Level 2 stack: `l2/setup.sh` / `setup_own.sh` (ap.zkey, op.zkey) not run; the
   route melt did not need them.
 - m2m3 run dir `integration-mint/m2m3/run/20261127-105518/` (mint DB, wallets) not committed.
+
+# Phase 3: deploy from a clean clone (`deploy.sh` + top-level `flake.nix`)
+
+`nix run .#setup` then `nix run .#demo` (apps call `./deploy.sh setup|up|demo|down|status`; stamps + logs in `.deploy/`).
+Sources come only from public URLs: shepherd hub 7b2ce06d (+ plugin submodules) and cdk 8006cc30 via
+`cashu-simplicityos/scripts/setup.sh`, shepherd-bark 5d035cdc, shepherd-bithovenos 554eb928 (crate dep, now
+public), ptau from the PSE ppot bucket (sha256-checked: 2^20 5604125…, 2^21 b413120…).
+
+Fixes found by the clean-clone test:
+- cashu-simplicityos overlay: the BithovenOS engine dep had no rev without a local clone -> pinned 554eb928.
+- integration/setup.sh: release `.heavy.lock` on exit (a failed build left it held); deploy clears stale locks.

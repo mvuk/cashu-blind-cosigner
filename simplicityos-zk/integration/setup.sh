@@ -43,7 +43,7 @@ export BITCOIN_CLI_EXEC=$(command -v bitcoin-cli)
 export POSTGRES_BINS=$(dirname "$(command -v postgres)")
 QS
 if [[ ! -x "$INT/build/target/demos/release/demo-cosigner" || "$INT/overlay/cosigner/blind.rs" -nt "$INT/build/target/demos/release/demo-cosigner" || "$INT/overlay/cosigner/zk_engine.rs" -nt "$INT/build/target/demos/release/demo-cosigner" ]]; then
-	until mkdir "$LOCK" 2>/dev/null; do echo "waiting for .heavy.lock"; sleep 20; done
+	until mkdir "$LOCK" 2>/dev/null; do echo "waiting for .heavy.lock"; sleep 20; done; trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 	(cd "$INT/build/shepherd/plugins/shepherd-demos/harness/cosigner" && PATH=$RUST_1_98_BIN:$PATH CARGO_NET_GIT_FETCH_WITH_CLI=true \
 		CARGO_TARGET_DIR="$INT/build/target/demos" cargo build --release $OFFLINE 2>&1 | grep -E "^error|Finished" | tail -3)
 	rmdir "$LOCK"
@@ -51,7 +51,7 @@ fi
 # Level 2 wallet side: the custody overlay on a scratch hub copy, and the driver built against it
 "$INT/overlay/wallet/apply.sh"
 if [[ ! -x "$INT/build/target/demos/debug/sdemo" || "$INT/overlay/wallet/apply.sh" -nt "$INT/build/target/demos/debug/sdemo" ]]; then
-	until mkdir "$LOCK" 2>/dev/null; do echo "waiting for .heavy.lock"; sleep 20; done
+	until mkdir "$LOCK" 2>/dev/null; do echo "waiting for .heavy.lock"; sleep 20; done; trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 	(cd "$INT/build/shepherd/plugins/shepherd-demos/harness/driver" && CARGO_NET_GIT_FETCH_WITH_CLI=true \
 		CARGO_TARGET_DIR="$INT/build/target/demos" cargo build $OFFLINE 2>&1 | grep -E "^error|Finished" | tail -3)
 	rmdir "$LOCK"
