@@ -114,3 +114,16 @@ public), ptau from the PSE ppot bucket (sha256-checked: 2^20 5604125…, 2^21 b4
 Fixes found by the clean-clone test:
 - cashu-simplicityos overlay: the BithovenOS engine dep had no rev without a local clone -> pinned 554eb928.
 - integration/setup.sh: release `.heavy.lock` on exit (a failed build left it held); deploy clears stale locks.
+
+## Clean-clone result (2026-11-27, `git clone` of b43ef41 into /mnt/hdd2/cbc-clean, empty CARGO_HOME)
+`nix run .#setup`: 54 min total (sources 22 s, integration builds 515 s, srun 21 s, route 8 s, tools 54 s,
+cdk-mintd + ark-cashu 166 s, npm 3 s, rapidsnark 15 s, ptau download 1362 s, rs.zkey 258 s, route keys 36 s,
+ark circuits 781 s). Fresh keys: K 03451aad…c91a1c, A 02364847…7aafbb.
+`nix run .#demo`: 12 min. **M1 24/24, M2/M3 25/25, Ark blind melt 7/7.** Receipts (committed):
+`integration-mint/receipts/m1-20261127-122151.json`, `integration-mint/m2m3/receipts/zk-mint-20261127-122618.json`,
+`integration-mint/ark/route/receipts/arkmelt-20261127-122833.json`.
+Disk 24 GB in the checkout (ptau 3.4, integration/build 8.8, integration-mint 8.4, cashu-simplicityos 2.3).
+
+Not reproducible bit for bit: the route stack's K/A are fresh on every new checkout, so the ark zkeys/VKs differ
+per deployment (by design); rs.zkey uses fixed dev entropy. `integration-mint/m2m3/run/current` is a tracked
+symlink that every M2/M3 run moves.

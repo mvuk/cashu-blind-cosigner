@@ -1,0 +1,504 @@
+{
+ "format": "simplicityos-zk/m2m3-receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "cell": "zk-blind-reserve (single co-signer)",
+ "bar": "~/cashu-simplicityos DEMOS.md M2+M3, plain single co-signer 25/25",
+ "steps": [
+  {
+   "step": "mint-up",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "True == True "
+  },
+  {
+   "step": "m2-mint-400k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"ark_address\":\"bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3\",\"balance_sat\":400000,\"minted_sat\":400000,\"quote\":\"01a21e0b-4c71-7681-a49e-2c31a359d9f6\"} "
+  },
+  {
+   "step": "m2-minted-400k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "400000 == 400000 "
+  },
+  {
+   "step": "m2-reserve-holds-400k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "400000 == 400000 "
+  },
+  {
+   "step": "m2-reserve-recoverable",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"status\": \"presigned\", \"locktime\": 147, \"amount_sat\": 400000, \"to\": \"bcrt1pu6eh7880n7kd0x3cqylv0tsft274cyehx3mg4ysf77u7gxljmhasa8p7dl\"} "
+  },
+  {
+   "step": "m2-melt-100k-to-bob",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"amount_sat\":100000,\"balance_sat\":300000,\"fee_paid_sat\":0,\"quote\":\"01a21e0b-766e-75ef-abdb-276de45a1837\",\"state\":\"Paid\"} "
+  },
+  {
+   "step": "m2-melt-paid",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "Paid == Paid "
+  },
+  {
+   "step": "m2-bob-received-100k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "100000 == 100000 "
+  },
+  {
+   "step": "m2-alice-ecash-300k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m2-reserve-300k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m2-drain-refused",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "os-core: no valid quote (Q) signature on the authorisation "
+  },
+  {
+   "step": "m2-evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "m2-reserve-unchanged",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m3-melt-over-cap",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed. "
+  },
+  {
+   "step": "m3-refused-by-program",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed. "
+  },
+  {
+   "step": "m3-alice-ecash-kept",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m3-reserve-unchanged",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m3-melt-150k-in-window",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"amount_sat\":150000,\"balance_sat\":150000,\"fee_paid_sat\":0,\"quote\":\"01a21e0c-7de7-7326-a5de-a9ffcd3fb038\",\"state\":\"Paid\"} "
+  },
+  {
+   "step": "m3-bob-received-250k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "250000 == 250000 "
+  },
+  {
+   "step": "m3-melt-over-velocity",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed. "
+  },
+  {
+   "step": "m3-reserve-150k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "m3-alice-ecash-150k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "m3-liabilities-from-mint-db",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "m3-sweep-below-liabilities",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "no-proof: no proof can exist: Error: Error: Assert Failed. "
+  },
+  {
+   "step": "m3-reserve-still-covers-liabilities",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  }
+ ],
+ "facts": {
+  "reserve_info": {
+   "reserve_address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+   "reserve_key": "bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18",
+   "balance_sat": 0,
+   "outpoint": null,
+   "coin_onchain_sat": null,
+   "window": {
+    "melted": 0,
+    "start": 1795804071
+   },
+   "C": "26dfd07c678702e9c88efb9cf37bc28e63e29d29e9b29eb77461909919238c53",
+   "cosigner": {
+    "S": "261a27614188a7d94aaa72725db55453d2642c29769b66d133ad1a47c7f754e8",
+    "cmr": "33e6f55e282a7fa80b2eae346499f21b0b01e1ba7d66897164c4c6474ec81bcb",
+    "X": "bfc451dde2fc5a606f1e48e76e12152092d9b472318b009462d381658219bb18",
+    "now": 1795804080
+   },
+   "onchain_sat": 0
+  },
+  "mint_methods": [
+   "arkoor"
+  ],
+  "reserve_address_stray_before": {
+   "stray": []
+  },
+  "bob_address": "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+  "evil_address": "bcrt1ptyhatmykngarsnzpdx8kxzlf6kkqpv86uuarkc92ramumg9jqmdqde2uwh",
+  "m2_mint": {
+   "ark_address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+   "balance_sat": 400000,
+   "minted_sat": 400000,
+   "quote": "01a21e0b-4c71-7681-a49e-2c31a359d9f6"
+  },
+  "m2_recovery": {
+   "status": "presigned",
+   "locktime": 147,
+   "amount_sat": 400000,
+   "to": "bcrt1pu6eh7880n7kd0x3cqylv0tsft274cyehx3mg4ysf77u7gxljmhasa8p7dl"
+  },
+  "m2_melt_100k": {
+   "amount_sat": 100000,
+   "balance_sat": 300000,
+   "fee_paid_sat": 0,
+   "quote": "01a21e0b-766e-75ef-abdb-276de45a1837",
+   "state": "Paid"
+  },
+  "m2_drain": {
+   "status": "refused",
+   "stage": "os-core",
+   "reason": "no valid quote (Q) signature on the authorisation",
+   "quote": "",
+   "proof_s": 1.1
+  },
+  "m3_melt_250k": {
+   "error": "Payment failed"
+  },
+  "m3_melt_250k_reason": "reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed.",
+  "m3_melt_150k": {
+   "amount_sat": 150000,
+   "balance_sat": 150000,
+   "fee_paid_sat": 0,
+   "quote": "01a21e0c-7de7-7326-a5de-a9ffcd3fb038",
+   "state": "Paid"
+  },
+  "m3_melt_100k": {
+   "error": "Payment failed"
+  },
+  "m3_melt_100k_reason": "reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed.",
+  "mint_liabilities_sat": 150000,
+  "m3_sweep": {
+   "status": "refused",
+   "stage": "no-proof",
+   "reason": "no proof can exist: Error: Error: Assert Failed.",
+   "quote": "sweep-20261127-122618"
+  },
+  "final": {
+   "alice_ecash": 150000,
+   "bob": 250000,
+   "evil": 0,
+   "reserve": 150000
+  },
+  "processor_journal": [
+   {
+    "event": "blindpay",
+    "args": [
+     "address"
+    ],
+    "rc": 0,
+    "stdout": "{\"address\": \"bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3\"}",
+    "t": 1795800388.3830638
+   },
+   {
+    "event": "mint-quote",
+    "quote": "01a21e0b-4c71-7681-a49e-2c31a359d9f6",
+    "amount": 400000,
+    "address": "bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3",
+    "t": 1795800388.3834004
+   },
+   {
+    "event": "blindpay",
+    "args": [
+     "receive",
+     "--amount",
+     "400000",
+     "--quote",
+     "01a21e0b-4c71-7681-a49e-2c31a359d9f6",
+     "--timeout",
+     "900"
+    ],
+    "rc": 0,
+    "stdout": "{\"status\": \"received\", \"amount_sat\": 400000, \"outpoint\": \"0d69f41abc03bfbfa72b86f2c3a326e5e204309fc22d26b0aa1149c4439eed8c:0\", \"quote\": \"01a21e0b-4c71-7681-a49e-2c31a359d9f6\", \"address\": \"bcrt1phlz9rh0zl3dxqmc7frnkuys4yzfdndrjxx9sp9rz6wqktqsehvvqu935z3\"}",
+    "t": 1795800392.8658338
+   },
+   {
+    "event": "deposit",
+    "quote": "01a21e0b-4c71-7681-a49e-2c31a359d9f6",
+    "amount": 400000,
+    "t": 1795800392.86608
+   },
+   {
+    "event": "melt-start",
+    "quote": "01a21e0b-766e-75ef-abdb-276de45a1837",
+    "amount": 100000,
+    "dest": "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+    "db_liab": 400000,
+    "liab": 300000,
+    "t": 1795800398.1086576
+   },
+   {
+    "event": "blindpay",
+    "args": [
+     "pay",
+     "--path",
+     "melt",
+     "--amount",
+     "100000",
+     "--dest",
+     "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+     "--quote",
+     "01a21e0b-766e-75ef-abdb-276de45a1837",
+     "--liab",
+     "300000"
+    ],
+    "rc": 0,
+    "stdout": "{\"status\": \"paid\", \"backend\": \"onchain-dev\", \"txid\": \"f0d6d6717679d3bbfd6a7e21277d93b37d545d1ab2cd03754b8d65de52d2f49b\", \"quote\": \"01a21e0b-766e-75ef-abdb-276de45a1837\", \"amount_sat\": 100000, \"reserve_after_sat\": 300000, \"proof_s\": 1.1, \"total_s\": 24.5, \"engine\": {\"budget_wu\": 60000, \"accepted\": true, \"error\": \"\", \"ms\": 50.6}, \"cost_mwu\": \"48958857\"}",
+    "t": 1795800424.3665242
+   },
+   {
+    "event": "melt-paid",
+    "quote": "01a21e0b-766e-75ef-abdb-276de45a1837",
+    "amount": 100000,
+    "txid": "f0d6d6717679d3bbfd6a7e21277d93b37d545d1ab2cd03754b8d65de52d2f49b",
+    "secs": 26.3,
+    "t": 1795800424.366828
+   },
+   {
+    "event": "melt-start",
+    "quote": "01a21e0c-5a0b-7158-865b-a7ae5f6d56ee",
+    "amount": 250000,
+    "dest": "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+    "db_liab": 300000,
+    "liab": 50000,
+    "t": 1795800456.3693128
+   },
+   {
+    "event": "blindpay",
+    "args": [
+     "pay",
+     "--path",
+     "melt",
+     "--amount",
+     "250000",
+     "--dest",
+     "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+     "--quote",
+     "01a21e0c-5a0b-7158-865b-a7ae5f6d56ee",
+     "--liab",
+     "50000"
+    ],
+    "rc": 3,
+    "stdout": "{\"status\": \"refused\", \"stage\": \"no-proof\", \"reason\": \"no proof can exist: Error: Error: Assert Failed.\", \"quote\": \"01a21e0c-5a0b-7158-865b-a7ae5f6d56ee\"}",
+    "t": 1795800460.406243
+   },
+   {
+    "event": "melt-failed",
+    "quote": "01a21e0c-5a0b-7158-865b-a7ae5f6d56ee",
+    "amount": 250000,
+    "reason": "reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed.",
+    "secs": 4.0,
+    "t": 1795800460.4063818
+   },
+   {
+    "event": "melt-start",
+    "quote": "01a21e0c-7de7-7326-a5de-a9ffcd3fb038",
+    "amount": 150000,
+    "dest": "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+    "db_liab": 300000,
+    "liab": 150000,
+    "t": 1795800465.564506
+   },
+   {
+    "event": "blindpay",
+    "args": [
+     "pay",
+     "--path",
+     "melt",
+     "--amount",
+     "150000",
+     "--dest",
+     "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+     "--quote",
+     "01a21e0c-7de7-7326-a5de-a9ffcd3fb038",
+     "--liab",
+     "150000"
+    ],
+    "rc": 0,
+    "stdout": "{\"status\": \"paid\", \"backend\": \"onchain-dev\", \"txid\": \"c77c81874fdd0e5eaff20fcb6e170b5bd44ca4ead2e1f3a2a32db1154aaf2e6f\", \"quote\": \"01a21e0c-7de7-7326-a5de-a9ffcd3fb038\", \"amount_sat\": 150000, \"reserve_after_sat\": 150000, \"proof_s\": 1.1, \"total_s\": 24.7, \"engine\": {\"budget_wu\": 60000, \"accepted\": true, \"error\": \"\", \"ms\": 51.3}, \"cost_mwu\": \"48958857\"}",
+    "t": 1795800492.0897098
+   },
+   {
+    "event": "melt-paid",
+    "quote": "01a21e0c-7de7-7326-a5de-a9ffcd3fb038",
+    "amount": 150000,
+    "txid": "c77c81874fdd0e5eaff20fcb6e170b5bd44ca4ead2e1f3a2a32db1154aaf2e6f",
+    "secs": 26.5,
+    "t": 1795800492.0900395
+   },
+   {
+    "event": "melt-start",
+    "quote": "01a21e0c-ecf9-71fe-bf64-9113ae9bd17a",
+    "amount": 100000,
+    "dest": "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+    "db_liab": 150000,
+    "liab": 50000,
+    "t": 1795800494.107616
+   },
+   {
+    "event": "blindpay",
+    "args": [
+     "pay",
+     "--path",
+     "melt",
+     "--amount",
+     "100000",
+     "--dest",
+     "bcrt1pl2e8zsstus7rdm8hv88z4fag4yyeys2lx0vz8mgkq22rr7cra90qa4vape",
+     "--quote",
+     "01a21e0c-ecf9-71fe-bf64-9113ae9bd17a",
+     "--liab",
+     "50000"
+    ],
+    "rc": 3,
+    "stdout": "{\"status\": \"refused\", \"stage\": \"no-proof\", \"reason\": \"no proof can exist: Error: Error: Assert Failed.\", \"quote\": \"01a21e0c-ecf9-71fe-bf64-9113ae9bd17a\"}",
+    "t": 1795800498.1068769
+   },
+   {
+    "event": "melt-failed",
+    "quote": "01a21e0c-ecf9-71fe-bf64-9113ae9bd17a",
+    "amount": 100000,
+    "reason": "reserve refused (no-proof): no proof can exist: Error: Error: Assert Failed.",
+    "secs": 4.0,
+    "t": 1795800498.107032
+   }
+  ],
+  "blindness_scan": {
+   "reserve": "m2m3-20261127-122609",
+   "requests": 22,
+   "other_reserves_requests": 0,
+   "routes": {
+    "/v1/reserve/info": 9,
+    "/v1/reserve/recovery": 1,
+    "/v1/reserve/commit": 6,
+    "/v1/reserve/sign": 3,
+    "/v1/reserve/cancel": 3
+   },
+   "secrets_searched": {
+    "melt destination": 2,
+    "liabilities": 44,
+    "payment txid": 4,
+    "melt/sweep amount": 55,
+    "reserve balance / change": 55,
+    "window state (melted in window)": 22,
+    "destination x-only key": 2
+   },
+   "hits": [
+    {
+     "line": 3,
+     "route": "/v1/reserve/recovery",
+     "secret": "liabilities",
+     "match": ": 400000}"
+    },
+    {
+     "line": 3,
+     "route": "/v1/reserve/recovery",
+     "secret": "liabilities",
+     "match": "801a060000000000"
+    },
+    {
+     "line": 3,
+     "route": "/v1/reserve/recovery",
+     "secret": "reserve balance / change",
+     "match": ": 400000}"
+    },
+    {
+     "line": 3,
+     "route": "/v1/reserve/recovery",
+     "secret": "reserve balance / change",
+     "match": "801a060000000000"
+    }
+   ],
+   "hits_total": 4,
+   "hits_on_spend_routes": 0,
+   "blind": true
+  }
+ },
+ "passed": 25,
+ "total": 25,
+ "seconds": 133,
+ "finished_at": "2026-11-27T12:28:30-0500"
+}
