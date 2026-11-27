@@ -92,10 +92,9 @@ PY
 echo "overlay applied to $SHEP"
 
 # --- Bithoven 🎼 (shepherd-bithovenos) -----------------------------------------
-# The engine is not on gitlab yet: the co-signer build maps its URL to a local
-# clone (BITHOVEN_DIR, default ~/asia-talks/repos/shepherd-bithovenos) with
-# GIT_CONFIG url.insteadOf, see scripts/build.sh.
-BITHOVEN_REV="${BITHOVEN_REV:-$(git -C "${BITHOVEN_DIR:-$HOME/asia-talks/repos/shepherd-bithovenos}" rev-parse HEAD 2>/dev/null || echo "")}"
+# gitlab.com/matthewvuk/shepherd-bithovenos is public (main = 554eb928), the rev the co-signer pins. A local
+# clone (BITHOVEN_DIR) still overrides it.
+BITHOVEN_REV="${BITHOVEN_REV:-$(git -C "${BITHOVEN_DIR:-$HOME/asia-talks/repos/shepherd-bithovenos}" rev-parse HEAD 2>/dev/null || echo 554eb928158823ae35763ecd08bb7903e828158b)}"
 python3 - "$DEMOS" "$BITHOVEN_REV" <<'PY'
 import sys, json, glob, pathlib
 demos, rev = pathlib.Path(sys.argv[1]), sys.argv[2]
