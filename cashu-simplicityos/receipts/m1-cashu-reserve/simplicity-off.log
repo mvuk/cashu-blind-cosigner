@@ -1,0 +1,32 @@
+# shepherd-demos run: demo=cashu-reserve cell=simplicity-off (SimplicityOS 🌸 × FROST ❄️ off)
+# started 2026-11-02T16:00:13+09:00; co-signer http://127.0.0.1:19520 mode=local-dev root=tpubD6NzVbkrYhZ4Y7JD6eVbFH3FKG72eQSyRp2QMazesqhFTAmf6N6LZGK1CRiLULCb43uxAxgecgQfzY5uaCSMWySxyW9ri485Uv2jyyHfsEZ
+# stack: { "ark_url": "http://127.0.0.1:19504", "bitcoind_rpc": "http://127.0.0.1:19500", "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind", "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd", "up_at": "2026-11-02T16:00:12+0900"}
+# demos rev: 6fb6cd4
+[16:00:17 cashu-reserve simplicity-off] fact recur_program = {"cmr": "19d7b275d795d7a2211d1dd4660d3a4bde725cb07bfd97e99d6d8f456a6bdf2e", "parameters_hex": "73686570686572642d64656d6
+[16:00:17 cashu-reserve simplicity-off] fact reserve_states = [[0, 1800000000, 1000000], [150000, 1800000000, 850000], [150000, 1800003700, 700000], [250000, 1800003700, 600000]]
+[16:00:20 cashu-reserve simplicity-off] STEP r0-mint-quote-deposit-into-reserve: expect accept, got accept -> PASS  ({"address":"tark1pjztcuqpzqqppw9gp6a3hxeajw53xh6x885ww7pwr74xltxmu602s7f7lvxacx4p52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338y6rqvp0wfjkxe)
+[16:00:20 cashu-reserve simplicity-off] STEP r0-reserve-recoverable: expect accept, got accept -> PASS  (sd rholder recoverable)
+[16:00:21 cashu-reserve simplicity-off] STEP r1-drain-without-quote: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))
+[16:00:23 cashu-reserve simplicity-off] STEP r1-quote-for-D1-replayed-to-EVIL: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))
+[16:00:24 cashu-reserve simplicity-off] STEP r1-quote-for-100k-used-for-150k: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))
+[16:00:27 cashu-reserve simplicity-off] STEP r1-melt-150k-to-D1: expect accept, got accept -> PASS  ({"sent_sat":150000,"spendable_sat":850000,"to":"tark1pjztcuqpzqqphhxsu8jhg4wkp4g563shulflgl7pql0pk3wu89tzj8mpct8hnaupzqyp9qrq84qupetl85dsn5me9vwkjnr7m9pxu26aq70)
+[16:00:27 cashu-reserve simplicity-off] STEP r1-D1-received-150k: expect accept, got accept -> PASS  (150000 == 150000)
+[16:00:27 cashu-reserve simplicity-off] STEP r1-reserve-850k: expect accept, got accept -> PASS  (850000 == 850000)
+[16:00:29 cashu-reserve simplicity-off] STEP r2-melt-200k-over-velocity: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))
+[16:00:31 cashu-reserve simplicity-off] STEP r2-melt-150k-after-window-rolled: expect accept, got accept -> PASS  ({"sent_sat":150000,"spendable_sat":700000,"to":"tark1pjztcuqpzqqplzgf4uxgy2hvda3smulygchlxpaq359rzw8uzzx8mnn7dsgwl2xpzqyp9l3nkjcdjgkvm5elxwwsuxxakvj0ysgmf3kngcq)
+[16:00:31 cashu-reserve simplicity-off] STEP r2-reserve-700k: expect accept, got accept -> PASS  (700000 == 700000)
+[16:00:33 cashu-reserve simplicity-off] STEP r3-sweep-below-floor: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))
+[16:00:34 cashu-reserve simplicity-off] STEP r3-sweep-to-EVIL: expect refuse, got refuse -> PASS  (program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))
+[16:00:37 cashu-reserve simplicity-off] STEP r3-sweep-100k-above-floor: expect accept, got accept -> PASS  ({"sent_sat":100000,"spendable_sat":600000,"to":"tark1pjztcuqpzqqpj99j487ahntugy2u08cywws7v56kun5593dws3d99pxkn5pd57kfzqypn7n3cfg2rsz8a4ptm9mefr2q80p3tpd8ydcean2)
+[16:00:37 cashu-reserve simplicity-off] STEP r3-cold-vault-100k: expect accept, got accept -> PASS  (100000 == 100000)
+[16:00:37 cashu-reserve simplicity-off] STEP r3-reserve-600k: expect accept, got accept -> PASS  (600000 == 600000)
+[16:00:37 cashu-reserve simplicity-off] STEP r3-reserve-recoverable: expect accept, got accept -> PASS  (sd rholder recoverable)
+[16:00:38 cashu-reserve simplicity-off] fact recur_evidence_log = ["{\"path\":\"melt@s1\",\"shape\":{\"kind\":\"arkoor_checkpoint_stage1\"},\"local_verdict\":\"refuse (Simplicity program
+[cell simplicity-off] stopped cosigner-simplicity-off (88561)
+[16:00:41 cashu-reserve simplicity-off] captaind stopped
+[16:00:54 cashu-reserve simplicity-off] STEP r4-reserve-exits-offline: expect accept, got accept -> PASS  (co-signer and captaind stopped; {"done":true,"progress":[{"progress":{"state":"claimed","txid":"ab6e9671117bd21df5b259d2d3007f41d35da9b45ebbc453746d3bf90874077e)
+[16:00:54 cashu-reserve simplicity-off] fact recur_claim = {"done":true,"progress":[{"progress":{"state":"claimed","txid":"ab6e9671117bd21df5b259d2d3007f41d35da9b45ebbc453746d3bf9
+[cell simplicity-off] up: local-dev 1-of-1 tpubD6NzVbkrYhZ4Y7JD6eVb... engines=simplicityos
+[16:00:55 cashu-reserve simplicity-off] STEP r4-claim-paid-l1: expect accept, got accept -> PASS  (600000 >= 600000)
+RESULT PASS: 19/19 steps
+# exit 0 after 42s

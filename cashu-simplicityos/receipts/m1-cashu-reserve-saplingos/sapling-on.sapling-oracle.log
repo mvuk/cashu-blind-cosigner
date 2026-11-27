@@ -1,0 +1,18 @@
+# sapling-oracle cashu-reserve sapling-on  vectors sha256 6cac2a604d5ca1576c73f740b08f8aa9c0abf03844787c3d2a3529b5ae5111df
+id         level      shape                    expect     verdict   class      grade       fuel members / reason
+CR-01      normative  arkoor_direct            accept     accept    engine     PASS    46435880 {1, 2}
+CR-02      normative  arkoor_direct            refuse     refuse    engine     PASS      104452 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-03      normative  arkoor_direct            refuse     refuse    engine     PASS      104452 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-04      normative  arkoor_direct            refuse     refuse    engine     PASS      104452 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-05      normative  arkoor_direct            refuse     refuse    engine     PASS      104464 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-06      normative  arkoor_direct            refuse     refuse    engine     PASS      104505 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-07      normative  arkoor_direct            accept     accept    engine     PASS    46284720 {1, 2}
+CR-08      normative  arkoor_direct            refuse     refuse    engine     PASS    46435880 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-09      normative  arkoor_direct            refuse     refuse    engine     PASS    46435880 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-10      normative  arkoor_direct            refuse     refuse    engine     PASS      104452 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-11      normative  arkoor_direct            accept     accept    engine     PASS    46539454 {1, 2}
+CR-12      normative  arkoor_direct            refuse     refuse    engine     PASS      156139 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-13      normative  arkoor_direct            refuse     refuse    engine     PASS      155397 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-14      normative  arkoor_direct            refuse     refuse    engine     PASS      156117 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+CR-15      normative  arkoor_direct            refuse     refuse    engine     PASS    46487779 {1, 2} co-signer topology refused: panel below threshold: 1 approving/reachable of 2 needed; member 1 refused: author
+# tally {"PASS": 15}

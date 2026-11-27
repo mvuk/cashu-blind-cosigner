@@ -1,0 +1,279 @@
+{
+ "format": "shepherd-demos/oracle/v1",
+ "level": "oracle",
+ "result": "PASS",
+ "demo": "cashu-reserve",
+ "cell": "bithoven-on",
+ "engines": [
+  "bithovenos"
+ ],
+ "interface": "engine-api/1",
+ "live": [
+  "member-1",
+  "member-2",
+  "member-3"
+ ],
+ "sources": [
+  "demos/cashu-reserve/bithoven/requests.json"
+ ],
+ "tally": {
+  "PASS": 15
+ },
+ "engine_calls": 15,
+ "fail": 0,
+ "disagree": 0,
+ "cosigner": {
+  "exec": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/demos-bithoven/release/demo-cosigner",
+  "identity": null
+ },
+ "plugins": {
+  "shepherd-cosigner": "381b289",
+  "shepherd-saplingos": "6cb60eb",
+  "shepherd-simplicityos": "6e320e6",
+  "shepherd-frost": "009a330"
+ },
+ "rows": [
+  {
+   "id": "CR-01",
+   "engine": "bithovenos",
+   "expect": "accept",
+   "reference": "accept",
+   "live": {
+    "member-1": "accept",
+    "member-2": "accept",
+    "member-3": "accept"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "",
+   "class": "engine"
+  },
+  {
+   "id": "CR-02",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "OP_VERIFY failed",
+   "class": "engine"
+  },
+  {
+   "id": "CR-03",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "CHECKSIGFROMSTACK signature does not verify",
+   "class": "engine"
+  },
+  {
+   "id": "CR-04",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "CHECKSIGFROMSTACK signature does not verify",
+   "class": "engine"
+  },
+  {
+   "id": "CR-05",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  },
+  {
+   "id": "CR-06",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  },
+  {
+   "id": "CR-07",
+   "engine": "bithovenos",
+   "expect": "accept",
+   "reference": "accept",
+   "live": {
+    "member-1": "accept",
+    "member-2": "accept",
+    "member-3": "accept"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "",
+   "class": "engine"
+  },
+  {
+   "id": "CR-08",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  },
+  {
+   "id": "CR-09",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  },
+  {
+   "id": "CR-10",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "CHECKSIGFROMSTACK signature does not verify",
+   "class": "engine"
+  },
+  {
+   "id": "CR-11",
+   "engine": "bithovenos",
+   "expect": "accept",
+   "reference": "accept",
+   "live": {
+    "member-1": "accept",
+    "member-2": "accept",
+    "member-3": "accept"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "",
+   "class": "engine"
+  },
+  {
+   "id": "CR-12",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  },
+  {
+   "id": "CR-13",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  },
+  {
+   "id": "CR-14",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  },
+  {
+   "id": "CR-15",
+   "engine": "bithovenos",
+   "expect": "refuse",
+   "reference": "refuse",
+   "live": {
+    "member-1": "refuse",
+    "member-2": "refuse",
+    "member-3": "refuse"
+   },
+   "agree": true,
+   "grade": "PASS",
+   "cost": 345,
+   "reason": "script evaluated to false",
+   "class": "engine"
+  }
+ ],
+ "not_engine_rows": [],
+ "finished_at": "2026-11-04T22:02:52+0900"
+}

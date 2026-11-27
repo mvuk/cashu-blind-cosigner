@@ -1,0 +1,238 @@
+{
+ "format": "shepherd-demos/receipt/v1",
+ "level": "regtest",
+ "result": "PASS",
+ "DEMO_ID": "cashu-mint",
+ "CELL": "simplicity-off",
+ "ENGINE": "simplicityos",
+ "FROST": "off",
+ "FROST_KEYGEN": null,
+ "COSIGNER_URL": "http://127.0.0.1:19520",
+ "COSIGNER_ROOT": "tpubD6NzVbkrYhZ4Y7JD6eVbFH3FKG72eQSyRp2QMazesqhFTAmf6N6LZGK1CRiLULCb43uxAxgecgQfzY5uaCSMWySxyW9ri485Uv2jyyHfsEZ",
+ "COSIGNER_MODE": "local-dev",
+ "ARK_URL": "http://127.0.0.1:19504",
+ "steps": [
+  {
+   "step": "mint-up",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "curl -sf http://127.0.0.1:19494/v1/info "
+  },
+  {
+   "step": "m2-mint-400k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"ark_address\":\"tark1pjztcuqpzqqphrk6a0dv62sddmanl0pz5jckgxmt0z07mhekz5s07gurfvad30te52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338y6r2wf0wfjkxetfwejspr2n0u\",\"balance_sat\":400000,\"minted_sat\":400000,\"quote\":\"01a19b1c-9f23-779a-a907-8203acae1ddf\"} "
+  },
+  {
+   "step": "m2-minted-400k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "400000 == 400000 "
+  },
+  {
+   "step": "m2-reserve-holds-400k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "400000 == 400000 "
+  },
+  {
+   "step": "m2-reserve-recoverable",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "sd reserve recoverable "
+  },
+  {
+   "step": "m2-melt-100k-to-bob",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"amount_sat\":100000,\"balance_sat\":300000,\"fee_paid_sat\":0,\"quote\":\"01a19b1c-cf49-77a9-9462-04d6c52f5a73\",\"state\":\"Paid\"} "
+  },
+  {
+   "step": "m2-melt-paid",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "Paid == Paid "
+  },
+  {
+   "step": "m2-bob-received-100k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "100000 == 100000 "
+  },
+  {
+   "step": "m2-alice-ecash-300k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m2-reserve-300k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m2-drain-refused",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "m2-evil-got-nothing",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "0 == 0 "
+  },
+  {
+   "step": "m2-reserve-unchanged",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m3-melt-over-cap",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"Payment failed\"} "
+  },
+  {
+   "step": "m3-refused-by-program",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "co-signer: program refused "
+  },
+  {
+   "step": "m3-alice-ecash-kept",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m3-reserve-unchanged",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "300000 == 300000 "
+  },
+  {
+   "step": "m3-melt-150k-in-window",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "{\"amount_sat\":150000,\"balance_sat\":150000,\"fee_paid_sat\":0,\"quote\":\"01a19b1c-edb9-74b1-a697-29c00976c957\",\"state\":\"Paid\"} "
+  },
+  {
+   "step": "m3-bob-received-250k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "250000 == 250000 "
+  },
+  {
+   "step": "m3-melt-over-velocity",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "{\"error\":\"Payment failed\"} "
+  },
+  {
+   "step": "m3-reserve-150k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "m3-alice-ecash-150k",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "m3-liabilities-from-mint-db",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  },
+  {
+   "step": "m3-sweep-below-liabilities",
+   "expect": "refuse",
+   "got": "refuse",
+   "grade": "PASS",
+   "detail": "program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET) "
+  },
+  {
+   "step": "m3-reserve-still-covers-liabilities",
+   "expect": "accept",
+   "got": "accept",
+   "grade": "PASS",
+   "detail": "150000 == 150000 "
+  }
+ ],
+ "facts": {
+  "reserve_program": {
+   "cmr": "bc01604047fa49a64b5748ee84c3169dd119cc0a7779f346c31f97cba5481ad8",
+   "program_file": "/Users/matthew/cashu-simplicityos/.demo/run/cashu-mint/simplicity-off-20261102-161455/state/rprog.json"
+  },
+  "mint_methods": [
+   "arkoor"
+  ],
+  "mint_liabilities_sat": 150000,
+  "processor_log": [
+   "[arkoor-processor] listening on 127.0.0.1:19484; reserve wallet /Users/matthew/cashu-simplicityos/.demo/run/cashu-mint/simplicity-off-20261102-161455/wallets/reserve; program bc01604047fa",
+   "I1102 16:15:06.660520 2648856 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:07.012006 2648856 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "[arkoor-processor] mint quote 01a19b1c-9f23-779a-a907-8203acae1ddf: 400000 sat to tark1pjztcuqpzqqphrk6a0dv62sddmanl0pz5jckgxmt0z07mhekz5s07gurfvad30te52dshy6edwpex7emjv9kj6un9vdjkjan9qqqksar5wqaz7te3xgmjuvpwxqhrzw338y6r2wf0wfjkxetfwejspr2n0u",
+   "[arkoor-processor] deposit 01a19b1c-9f23-779a-a907-8203acae1ddf: 400000 sat landed in the reserve, state [0, 1793603706, 400000]",
+   "I1102 16:15:18.995627 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:19.157470 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:19.506755 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:19.688985 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "[arkoor-processor] melt 01a19b1c-cf49-77a9-9462-04d6c52f5a73: paid 100000 sat to tark1pjztcuqpzqqpar4nd8erjyfdtmhuaggpuzyz9vy0l52s5sv54xwpzt7wdm8y3t7pzqypcnnrakcsm8ar4saqxkd7crvgt6dqhjegq64p7h6mdpgk0sgvm43s77fydn; reserve state [0, 1793603706, 400000] -> [100000, 1793603706, 300000]",
+   "I1102 16:15:24.715547 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:24.882766 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:25.227510 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:25.415219 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "[arkoor-processor] melt 01a19b1c-e5a1-7196-8ed8-a09671d6f9ba FAILED: co-signer refused or send failed: {\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/prepare: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"}",
+   "I1102 16:15:26.787248 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:26.961091 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:27.217477 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:27.415336 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "[arkoor-processor] melt 01a19b1c-edb9-74b1-a697-29c00976c957: paid 150000 sat to tark1pjztcuqpzqqpzagfjcjy7f9gjy2an90fwdl54ns9x0uq746asmrwxdftfjtl0erezqypuxlj58gus4r47058fc0aanqvu9499mc4r08s7va6svaqk96cqpwq80py82; reserve state [100000, 1793603706, 300000] -> [250000, 1793603706, 150000]",
+   "I1102 16:15:30.160019 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:30.344483 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:30.603491 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "I1102 16:15:30.806203 2648855 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers",
+   "[arkoor-processor] melt 01a19b1c-fae6-728c-879f-c07988c8fa8b FAILED: co-signer refused or send failed: {\"error\":\"failed to prepare Arkoor package with custody: signer refused the request: co-signer Refused at /v1/prepare: program refused: Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET)\"}"
+  ]
+ },
+ "passed": 25,
+ "total": 25,
+ "stack": {
+  "ark_url": "http://127.0.0.1:19504",
+  "bitcoind_rpc": "http://127.0.0.1:19500",
+  "captaind": "/Users/matthew/cashu-simplicityos/.demo/shepherd/.quickstart/target/bark/debug/captaind",
+  "captaind_version": "captaind 0.7.1-dev+5d035cdcd035f519119e2359d6c9971ac572d4fd",
+  "up_at": "2026-11-02T16:00:56+0900"
+ },
+ "finished_at": "2026-11-02T16:15:34+0900"
+}

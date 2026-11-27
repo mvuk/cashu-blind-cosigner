@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Minimal `ss` for macOS: supports only what shepherd's harness calls,
+#   ss -ltnH "sport = :PORT"
+# and prints one line per listening TCP socket on that port.
+port=""
+for a in "$@"; do [[ $a =~ :([0-9]+) ]] && port=${BASH_REMATCH[1]}; done
+if [[ -n $port ]]; then
+	lsof -nP -iTCP:"$port" -sTCP:LISTEN 2>/dev/null | tail -n +2
+else
+	lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | tail -n +2
+fi

@@ -1,0 +1,671 @@
+{
+  "demo": "cashu-reserve",
+  "engine": "SimplicityOS 🌸 / engine-api/1 SimplicityBtc (libsimplicity C, Bitcoin jets)",
+  "env": "btc-env",
+  "date": "2026-10-17",
+  "bindings": [
+    {
+      "name": "recur",
+      "cmr": "69931727c02590314f788e08034f8bb5f93b2f90b64af88abd6ec31acebf93a0",
+      "admission_bound_milliweight": 2314625,
+      "commit_program_bytes": 3511,
+      "variants": {
+        "state": "ACTIVE",
+        "key_model": "joint",
+        "paths": [
+          "melt",
+          "sweep",
+          "recover"
+        ],
+        "clock_source": "attestor"
+      }
+    }
+  ],
+  "summary": {
+    "total": 15,
+    "na": 0,
+    "info": 0,
+    "simplicity-off": {
+      "pass": 15,
+      "fail": 0,
+      "level": "ORACLE"
+    },
+    "simplicity-on": {
+      "pass": 15,
+      "fail": 0,
+      "level": "ORACLE"
+    }
+  },
+  "rows": [
+    {
+      "id": "CR-01",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "accept",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "accept",
+        "engine_verdict": "accept",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "accept",
+        "engine_verdict": "accept",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "accept",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "accept",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "accept",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "valid"
+      }
+    },
+    {
+      "id": "CR-02",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2392,
+      "witness_bytes": 331,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-03",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-04",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-05",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-06",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 403,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-07",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "accept",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 403,
+      "off": {
+        "verdict": "accept",
+        "engine_verdict": "accept",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "accept",
+        "engine_verdict": "accept",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "accept",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "accept",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "accept",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "valid"
+      }
+    },
+    {
+      "id": "CR-08",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-09",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-10",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-11",
+      "path": "sweep",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "accept",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2743,
+      "witness_bytes": 475,
+      "off": {
+        "verdict": "accept",
+        "engine_verdict": "accept",
+        "cost_milliweight": 2088000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "accept",
+        "engine_verdict": "accept",
+        "cost_milliweight": 2088000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "accept",
+            "cost": 2088000
+          },
+          {
+            "member": 2,
+            "verdict": "accept",
+            "cost": 2088000
+          },
+          {
+            "member": 3,
+            "verdict": "accept",
+            "cost": 2088000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "valid"
+      }
+    },
+    {
+      "id": "CR-12",
+      "path": "sweep",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2743,
+      "witness_bytes": 475,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 2088000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 2088000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-13",
+      "path": "sweep",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2743,
+      "witness_bytes": 475,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 2088000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 2088000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-14",
+      "path": "sweep",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2743,
+      "witness_bytes": 475,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 2088000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 2088000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 2088000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    },
+    {
+      "id": "CR-15",
+      "path": "melt",
+      "shape": "arkoor_direct",
+      "level": "normative",
+      "expected": "refuse",
+      "class": "engine",
+      "binding": "recur",
+      "program_bytes": 2393,
+      "witness_bytes": 395,
+      "off": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS"
+      },
+      "on": {
+        "verdict": "refuse",
+        "engine_verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+        "cost_milliweight": 1958000,
+        "grade": "PASS",
+        "members": [
+          {
+            "member": 1,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 2,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          },
+          {
+            "member": 3,
+            "verdict": "refuse (Simplicity program rejected the spend: a jet failed (assertion/verify) (SIMPLICITY_ERR_EXEC_JET))",
+            "cost": 1958000
+          }
+        ],
+        "members_agree": true,
+        "frost_signature": "none"
+      }
+    }
+  ]
+}

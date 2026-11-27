@@ -1,0 +1,8 @@
+.direnv/
+result*
+target/
+.demo/
+ark-cashu/target/
+__pycache__/
+.signet/
+.sapling/

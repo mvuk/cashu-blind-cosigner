@@ -1,0 +1,18 @@
+[package]
+name = "ark-cashu"
+version = "0.1.0"
+edition = "2021"
+description = "A minimal Cashu wallet that mints and melts over the `arkoor` custom payment method (cashu-simplicityos demo)"
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+# The pinned CDK checkout (scripts/setup.sh clones cashubtc/cdk at 8006cc30 into .demo/cdk).
+cdk = { path = "../.demo/cdk/crates/cdk", default-features = false, features = ["wallet"] }
+cdk-sqlite = { path = "../.demo/cdk/crates/cdk-sqlite", default-features = false, features = ["wallet"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process"] }
+serde_json = "1"
+anyhow = "1"
+rand = "0.9"
+hex = "0.4"
